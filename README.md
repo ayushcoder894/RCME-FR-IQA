@@ -53,6 +53,35 @@ Pretrained weights (CLIP ViT-L/14 and ViT-B/16, DINOv2 ViT-L/14, LPIPS, PieAPP, 
 CLIP-IQA, NLPD) are downloaded automatically by `open_clip`, `timm` and `pyiqa` on first use.
 We used Python 3.11, one RTX 4060 Laptop GPU (8 GB) and a 14-core laptop CPU.
 
+## Datasets
+
+The images are **not** included in this repository. All four benchmark databases are public:
+
+| Database | References | Distorted images | Distortion types | Official page | Folder under `data/` |
+|---|---|---|---|---|---|
+| LIVE IQA Release 2 | 29 | 779 | 5 | [live.ece.utexas.edu](https://live.ece.utexas.edu/research/quality/subjective.htm) | `LIVEIQA_release2/` |
+| CSIQ | 30 | 866 | 6 | [s2.smu.edu/~eclarson/csiq.html](https://s2.smu.edu/~eclarson/csiq.html) | `CSIQ/` |
+| TID2013 | 25 | 3000 | 24 | [ponomarenko.info/tid2013.htm](https://www.ponomarenko.info/tid2013.htm) | `tid2013/` |
+| KADID-10k | 81 | 10125 | 25 | [database.mmsp-kn.de](https://database.mmsp-kn.de/kadid-10k-database.html) | `kadid10k/` |
+
+The easiest way to get all four in the layout the loaders expect is the
+[IQA-PyTorch mirror on Hugging Face](https://huggingface.co/datasets/chaofengc/IQA-PyTorch-Datasets)
+(`live.tgz`, `csiq.tgz`, `tid2013.tgz`, `kadid10k.tgz`):
+
+```bash
+python code/download_data.py data/raw data     # downloads and extracts into data/
+```
+
+Another location can be used with `IQA_DATA=/path/to/data`. If you download from the official pages
+instead, the label files expected by [`code/datasets.py`](code/datasets.py) are the ones shipped in the mirror
+(`CSIQ/csiq_label.txt`, `LIVEIQA_release2/dmos_realigned.mat` and `refnames_all.mat`,
+`tid2013/mos_with_names.txt`, `kadid10k/dmos.csv`).
+
+The SeIQA dataset of the LoViF 2026 challenge is distributed by the challenge organisers and is not needed
+for the benchmark experiments. It is used only by `final_code_8711.py`.
+
+Please cite the original papers of the databases you use.
+
 ## Reproduce
 
 ```bash
@@ -105,6 +134,4 @@ A BibTeX entry will be added once the paper is published.
 
 ## License
 
-[MIT](LICENSE). The benchmark databases have their own licences. They are downloaded from the
-[IQA-PyTorch mirror](https://huggingface.co/datasets/chaofengc/IQA-PyTorch-Datasets) and are not
-redistributed here.
+[MIT](LICENSE) for the code. The benchmark databases have their own licences (see [Datasets](#datasets)) and are not redistributed here.
