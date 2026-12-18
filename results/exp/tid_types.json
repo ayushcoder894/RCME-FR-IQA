@@ -1,0 +1,122 @@
+{
+ "15": {
+  "name": "Local block-wise distortions",
+  "base": 0.643,
+  "rcme": 0.6250250788513252
+ },
+ "4": {
+  "name": "Masked noise",
+  "base": 0.79,
+  "rcme": 0.7841748512662953
+ },
+ "16": {
+  "name": "Mean shift (intensity)",
+  "base": 0.818,
+  "rcme": 0.7992119418280652
+ },
+ "17": {
+  "name": "Contrast change",
+  "base": 0.835,
+  "rcme": 0.8750994646935083
+ },
+ "14": {
+  "name": "Non-eccentricity pattern noise",
+  "base": 0.842,
+  "rcme": 0.8619779413310338
+ },
+ "23": {
+  "name": "Chromatic aberrations",
+  "base": 0.864,
+  "rcme": 0.8850287631776234
+ },
+ "6": {
+  "name": "Impulse noise",
+  "base": 0.871,
+  "rcme": 0.8881976098211286
+ },
+ "7": {
+  "name": "Quantisation noise",
+  "base": 0.891,
+  "rcme": 0.9015484010444811
+ },
+ "2": {
+  "name": "Noise in colour components",
+  "base": 0.895,
+  "rcme": 0.894123587660702
+ },
+ "19": {
+  "name": "Multiplicative Gaussian noise",
+  "base": 0.896,
+  "rcme": 0.9007242637323681
+ },
+ "18": {
+  "name": "Change of colour saturation",
+  "base": 0.907,
+  "rcme": 0.9128701043127008
+ },
+ "12": {
+  "name": "JPEG transmission errors",
+  "base": 0.915,
+  "rcme": 0.9157779656822853
+ },
+ "22": {
+  "name": "Colour quantisation with dither",
+  "base": 0.923,
+  "rcme": 0.9374833756743424
+ },
+ "5": {
+  "name": "High-frequency noise",
+  "base": 0.94,
+  "rcme": 0.9474146910395344
+ },
+ "3": {
+  "name": "Spatially correlated noise",
+  "base": 0.944,
+  "rcme": 0.9658020437473677
+ },
+ "20": {
+  "name": "Comfort noise",
+  "base": 0.944,
+  "rcme": 0.9485415448061612
+ },
+ "13": {
+  "name": "JPEG2000 transmission errors",
+  "base": 0.946,
+  "rcme": 0.9497753743790035
+ },
+ "10": {
+  "name": "JPEG",
+  "base": 0.953,
+  "rcme": 0.949443673107234
+ },
+ "1": {
+  "name": "Additive Gaussian noise",
+  "base": 0.957,
+  "rcme": 0.9561093266315925
+ },
+ "9": {
+  "name": "Image denoising",
+  "base": 0.959,
+  "rcme": 0.9610051779395421
+ },
+ "21": {
+  "name": "Lossy compression of noisy images",
+  "base": 0.962,
+  "rcme": 0.9673481075696156
+ },
+ "8": {
+  "name": "Gaussian blur",
+  "base": 0.97,
+  "rcme": 0.975373344666065
+ },
+ "11": {
+  "name": "JPEG2000",
+  "base": 0.97,
+  "rcme": 0.9691540584804323
+ },
+ "24": {
+  "name": "Sparse sampling and reconstruction",
+  "base": 0.973,
+  "rcme": 0.9726413074723157
+ }
+}

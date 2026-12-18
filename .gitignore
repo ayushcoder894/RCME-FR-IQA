@@ -1,0 +1,31 @@
+# Whitelist: ignore everything, then re-include only what belongs in the public repository.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE
+!/requirements.txt
+!/final_code_8711.py
+
+# code
+!/code/
+/code/__pycache__/
+/code/catboost_info/
+/code/run_all_exps.sh
+/code/run_lanes.sh
+/code/profile_features.py
+
+# results: metrics, per-split predictions, labels and the one log read by make_tables.py
+!/results/
+/results/*
+!/results/exp/
+!/results/labels/
+!/results/logs/
+/results/logs/*
+!/results/logs/types_tid_challenge.log
+
+# never commit
+__pycache__/
+*.pyc
+catboost_info/
+*.pkl
