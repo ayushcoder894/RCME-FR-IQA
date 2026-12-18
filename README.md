@@ -3,7 +3,7 @@
 Code and results for the paper
 
 > **Rank-Consistent Multi-Feature Ensemble for Semantic and Perceptual Full-Reference Image Quality Assessment**
-> M. P. S. Bhatia, Ayush Gupta, Jaynab, Tanish and Dishant Saini. Netaji Subhas University of Technology, New Delhi. Manuscript, 2026.
+> M. P. S. Bhatia, Ayush Gupta, Jaynab and Tanish. Netaji Subhas University of Technology, New Delhi. Manuscript, 2026.
 
 The paper extends RCME, our 2nd-place entry in the LoViF 2026 Challenge on Human-oriented Semantic Image Quality
 Assessment (CVPR 2026 Workshops; final score 0.8711, 0.0013 behind the winner). The original challenge
