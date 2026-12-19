@@ -49,7 +49,8 @@ def same(a, b):
 
 # ------------------------------------------------------------------ Table: intra-database comparison
 # Learned FR-IQA numbers (PLCC, SRCC) as reported in the original papers / TOPIQ Table II.
-# MR-IQA uses the same 80/20 reference-disjoint 10-split protocol as ours (marked ddagger).
+# The recent ones train on 60 % of the references (6:2:2 train/validation/test), YOTO on 80 % (FR-only model, Table II). JSPL: CVPR 2022, Table 5. BPCLIP: ICME
+# 2025, Table II. BiRQA: ICML 2026 (PMLR 306), Table 6; its KADID-10k figure (section mark) is from its ablation, Table 4.
 PUBLISHED = {
     'WaDIQaM-FR~\\cite{bosse2018wadiqam}': {'live': (0.980, 0.970), 'csiq': (None, None), 'tid2013': (0.946, 0.940)},
     'DeepQA~\\cite{kim2017deepqa}': {'live': (0.982, 0.981), 'csiq': (0.965, 0.961), 'tid2013': (0.947, 0.939)},
@@ -57,17 +58,23 @@ PUBLISHED = {
     'LPIPS-VGG~\\cite{zhang2018lpips}': {'live': (0.978, 0.972), 'csiq': (0.970, 0.967), 'tid2013': (0.944, 0.936)},
     'DISTS~\\cite{ding2022dists}': {'live': (0.980, 0.975), 'csiq': (0.973, 0.965), 'tid2013': (0.947, 0.943)},
     'JND-SalCAR~\\cite{seo2021jndsalcar}': {'live': (0.987, 0.984), 'csiq': (0.977, 0.976), 'tid2013': (0.956, 0.949), 'kadid10k': (0.960, 0.959)},
-    'MR-IQA$^\\ddagger$~\\cite{xiao2023mriqa}': {'live': (0.980, 0.977), 'csiq': (0.952, 0.947), 'tid2013': (0.930, 0.912), 'kadid10k': (0.955, 0.952)},
     'AHIQ~\\cite{lao2022ahiq}': {'live': (0.989, 0.984), 'csiq': (0.978, 0.975), 'tid2013': (0.968, 0.962)},
+    'JSPL~\\cite{cao2022jspl}': {'live': (0.983, 0.980), 'csiq': (0.970, 0.977), 'tid2013': (0.949, 0.940), 'kadid10k': (0.963, 0.961)},
     'TOPIQ~\\cite{chen2024topiq}': {'live': (0.984, 0.984), 'csiq': (0.980, 0.978), 'tid2013': (0.958, 0.954)},
+    'YOTO~\\cite{yun2026yoto}': {'live': (0.989, 0.988), 'csiq': (0.979, 0.979), 'tid2013': (0.965, 0.963), 'kadid10k': (0.950, 0.943)},
+    'BPCLIP~\\cite{song2025bpclip}': {'live': (0.985, 0.985), 'csiq': (0.982, 0.982), 'tid2013': (0.969, 0.967), 'kadid10k': (0.964, 0.963)},
+    'BiRQA$^\\S$~\\cite{gushchin2026birqa}': {'live': (0.989, 0.988), 'csiq': (0.981, 0.979), 'tid2013': (0.964, 0.959), 'kadid10k': (0.938, 0.942)},
 }
-PREPRINTS = {  # arXiv preprints (not yet peer reviewed), (PLCC, SRCC)
-    'BiRQA~\\cite{gushchin2026birqa}': {'live': (0.989, 0.988), 'csiq': (0.981, 0.979), 'tid2013': (0.964, 0.959), 'kadid10k': (0.938, 0.942)},
+PREPRINTS = {  # arXiv preprints (no peer-reviewed version found), (PLCC, SRCC)
+    # MR-IQA: 80/20 reference-disjoint, 10 splits, as ours (ddagger).
+    # MQAF-R: VGG16 variant (its ResNet-50 variant: TID2013 0.964/0.966, KADID-10k 0.964/0.963).
+    'VTAMIQ~\\cite{chubarau2021vtamiq}': {'live': (0.984, 0.982), 'csiq': (0.982, 0.979), 'tid2013': (0.954, 0.950), 'kadid10k': (0.964, 0.963)},
+    'MR-IQA$^\\ddagger$~\\cite{xiao2023mriqa}': {'live': (0.980, 0.977), 'csiq': (0.952, 0.947), 'tid2013': (0.930, 0.912), 'kadid10k': (0.955, 0.952)},
     'MQAF-R~\\cite{lan2026mqaf}': {'live': (0.988, 0.983), 'csiq': (0.978, 0.978), 'tid2013': (0.965, 0.964), 'kadid10k': (0.966, 0.965)},
 }
 STAT = 'mean'  # published methods report the mean over splits
 ZS = [('pix_psnr', 'PSNR'), ('pix_ssim', 'SSIM~\\cite{wang2004ssim}'), ('pix_ms_ssim', 'MS-SSIM~\\cite{wang2003msssim}'),
-      ('pix_vif', 'VIF~\\cite{sheikh2006vif}'), ('pix_fsim', 'FSIM~\\cite{zhang2011fsim}'), ('pix_gmsd', 'GMSD~\\cite{xue2014gmsd}'),
+      ('pix_vif', 'VIF~\\cite{sheikh2006vif}'), ('pix_fsim', 'FSIMc~\\cite{zhang2011fsim}'), ('pix_gmsd', 'GMSD~\\cite{xue2014gmsd}'),
       ('pix_vsi', 'VSI~\\cite{zhang2014vsi}'), ('pix_haarpsi', 'HaarPSI~\\cite{reisenhofer2018haarpsi}'),
       ('pix_nlpd', 'NLPD~\\cite{laparra2016nlpd}'), ('pix_dss', 'DSS~\\cite{balanov2015dss}'),
       ('dfr_lpips_vgg', 'LPIPS-VGG$^\\dagger$~\\cite{zhang2018lpips}'), ('dfr_pieapp', 'PieAPP$^\\dagger$~\\cite{prashnani2018pieapp}'),
@@ -102,7 +109,7 @@ def table_intra():
     for lab, vals in pub:
         L.append(' & '.join([lab] + fm(vals)) + r' \\')
     if pre:
-        L += [r'\midrule', r'\multicolumn{9}{l}{\emph{(c) Recent arXiv preprints (as reported)}} \\']
+        L += [r'\midrule', r'\multicolumn{9}{l}{\emph{(c) arXiv preprints (as reported)}} \\']
         for lab, vals in pre:
             L.append(' & '.join([lab] + [fmt(v) for v in vals]) + r' \\')
     L += [r'\midrule', r'\multicolumn{9}{l}{\emph{(d) Ours, mean of 10 reference-disjoint 80/20 splits}} \\']
@@ -112,17 +119,31 @@ def table_intra():
         s = (intra[d] or {}).get('summary')
         row += [f"$\\pm${s['srocc_std']:.3f}" if s else '--', f"$\\pm${s['plcc_std']:.3f}" if s else '--']
     L.append(' & '.join(row) + r' \\')
+    i60 = {d: J(f'intra60_{d}.json') for d in DS}
+    if all(v and v['summary']['n'] == 10 for v in i60.values()):  # only once all four databases are complete
+        row = ['RCME, 60\\% training references']
+        for d in DS:
+            q = i60[d]['summary']
+            row += [fmt(q[f'srocc_{STAT}']), fmt(q[f'plcc_{STAT}'])]
+        L.append(' & '.join(row) + r' \\')
     L += [r'\bottomrule', r'\end{tabularx}']
     open(os.path.join(TAB, 'intra.tex'), 'w').write('\n'.join(L))
 
 
-CROSS_PUB = {  # KADID-10k -> LIVE / CSIQ / TID2013, (PLCC, SRCC) as reported in TOPIQ Table III
+CROSS_PUB = {  # KADID-10k -> LIVE / CSIQ / TID2013, (PLCC, SRCC): TOPIQ Table III, BPCLIP Table III, BiRQA Table 2
     'WaDIQaM-FR~\\cite{bosse2018wadiqam}': {'live': (0.940, 0.947), 'csiq': (0.901, 0.909), 'tid2013': (0.834, 0.831)},
     'PieAPP~\\cite{prashnani2018pieapp}': {'live': (0.908, 0.919), 'csiq': (0.877, 0.892), 'tid2013': (0.859, 0.876)},
     'LPIPS-VGG~\\cite{zhang2018lpips}': {'live': (0.934, 0.932), 'csiq': (0.896, 0.876), 'tid2013': (0.749, 0.670)},
     'DISTS~\\cite{ding2022dists}': {'live': (0.954, 0.954), 'csiq': (0.928, 0.929), 'tid2013': (0.855, 0.830)},
     'AHIQ~\\cite{lao2022ahiq}': {'live': (0.952, 0.970), 'csiq': (0.955, 0.951), 'tid2013': (0.899, 0.901)},
     'TOPIQ~\\cite{chen2024topiq}': {'live': (0.957, 0.974), 'csiq': (0.963, 0.969), 'tid2013': (0.916, 0.915)},
+    'BPCLIP~\\cite{song2025bpclip}': {'live': (0.961, 0.975), 'csiq': (0.965, 0.970), 'tid2013': (0.922, 0.918)},
+    'BiRQA~\\cite{gushchin2026birqa}': {'live': (0.967, 0.977), 'csiq': (0.966, 0.967), 'tid2013': (0.925, 0.921)},
+}
+
+CROSS_PRE = {  # arXiv preprints, (PLCC, SRCC); VTAMIQ reports SROCC only
+    'VTAMIQ~\\cite{chubarau2021vtamiq}': {'live': (None, 0.974), 'csiq': (None, 0.967), 'tid2013': (None, 0.897)},
+    'MQAF-R~\\cite{lan2026mqaf}': {'live': (0.913, 0.941), 'csiq': (0.903, 0.910), 'tid2013': (0.845, 0.847)},
 }
 
 
@@ -135,11 +156,14 @@ def table_cross():
     best = {t: max([v[t][1] for v in CROSS_PUB.values()] + ([c[t]['srocc']] if c else [])) for t in T}
     for label, vals in CROSS_PUB.items():
         L.append(' & '.join([label] + sum([[fmt(vals[t][1], same(vals[t][1], best[t])), fmt(vals[t][0])] for t in T], [])) + r' \\')
+    L += [r'\midrule', r'\multicolumn{7}{l}{\emph{arXiv preprints}} \\']
+    for label, vals in CROSS_PRE.items():
+        L.append(' & '.join([label] + sum([[fmt(vals[t][1]), fmt(vals[t][0])] for t in T], [])) + r' \\')
     if c:
         L.append(r'\midrule')
         L.append(' & '.join(['\\textbf{RCME (ours)}'] + sum([[fmt(c[t]['srocc'], same(c[t]['srocc'], best[t])), fmt(c[t]['plcc'])] for t in T], [])) + r' \\')
         for fn, lab in [('cross_kadid10k_pix-dfr-nr-col-err.json', '\\quad w/o semantic groups (clip, dino)'),
-                        ('cross_kadid10k_pix-dfr-nr-clip-dino.json', '\\quad challenge features only (w/o col, err)')]:
+                        ('cross_kadid10k_pix-dfr-nr-clip-dino.json', '\\quad w/o col and err')]:
             v = J(fn)
             if v:
                 L.append(' & '.join([lab] + sum([[fmt(v[t]['srocc']), fmt(v[t]['plcc'])] for t in T], [])) + r' \\')
@@ -148,7 +172,7 @@ def table_cross():
 
 
 FEAT_ROWS = [('pix', 'pix'), ('pix+dfr', 'pix + dfr'), ('pix+dfr+nr', 'pix + dfr + nr'), ('clip+dino', 'clip + dino (semantic only)'),
-             ('challenge', 'pix + dfr + nr + clip + dino (challenge entry)'), ('all-clip', 'all $-$ clip'), ('all-dino', 'all $-$ dino'),
+             ('challenge', 'pix + dfr + nr + clip + dino (challenge groups)'), ('all-clip', 'all $-$ clip'), ('all-dino', 'all $-$ dino'),
              ('all-col', 'all $-$ col'), ('all-err', 'all $-$ err'), ('all+vgg', 'all $+$ VGG (untrained DISTS)'),
              ('all, no meta', 'all, w/o dense meta-features'), ('all', 'all seven groups')]
 MODEL_ROWS = [('bagged greedy (RCME)', 'Full RCME (bagged ensemble selection)'), ('greedy', 'Plain ensemble selection'),
@@ -242,7 +266,7 @@ def fig_ablation(vals):
         ax.bar(np.arange(len(keys)) + (i - 1.5) * w, y, w, label=DSN[d], color=colors[i])
     ax.set_xticks(np.arange(len(keys)))
     ax.set_xticklabels(labels, rotation=20, ha='right', fontsize=8)
-    ax.set_ylabel('SROCC (median)')
+    ax.set_ylabel('SROCC (mean)')
     lo = np.nanmin([vals[k][d][0] for k in keys for d in DS if vals[k].get(d)])
     ax.set_ylim(max(0.5, lo - 0.03), 1.0)
     ax.grid(axis='y', alpha=0.3)
@@ -307,18 +331,21 @@ TID_NAMES = ['Additive Gaussian noise', 'Noise in colour components', 'Spatially
              'Colour quantisation with dither', 'Chromatic aberrations', 'Sparse sampling and reconstruction']
 
 
-def table_tid_types():
-    """Within-type SROCC on TID2013: challenge features (single CatBoost head) vs full RCME, both from
-    predictions pooled over the 10 reference-disjoint test splits (each row averaged over the splits
-    in which its reference was in the test set)."""
-    import pickle
+def _types_log(name):
+    """type -> SROCC from an analyze_types.py log (one CatBoost head)."""
     import re
+    f = os.path.join(ROOT, 'results', 'logs', name)
+    txt = open(f, encoding='utf-8-sig').read()
+    return {m.group(1): float(m.group(2)) for m in re.finditer(r'^(tid_\d+)\s+(-?[\d.]+)', txt, re.M)}
+
+
+def table_tid_types():
+    """Within-type SROCC on TID2013: one CatBoost head on the challenge groups, the same head on all groups
+    (effect of the new features) and the full RCME (effect of the ensemble). Test predictions of the 10
+    reference-disjoint splits are averaged per image; 22 of the 25 references occur in at least one test set."""
     from scipy.stats import spearmanr
-    logf = os.path.join(ROOT, 'results', 'logs', 'types_tid_challenge.log')
     r = J('intra_tid2013.json')
-    if not (os.path.exists(logf) and r):
-        return
-    base = {m.group(1): float(m.group(2)) for m in re.finditer(r'^(tid_\d+)\s+(-?[\d.]+)', open(logf).read(), re.M)}
+    base, allf = _types_log('types_tid_challenge.log'), _types_log('types_tid_all.log')
     data = labels('tid2013')
     acc, cnt = np.zeros(len(data['y'])), np.zeros(len(data['y']))
     for sp in r['splits']:
@@ -330,15 +357,19 @@ def table_tid_types():
     for k in range(1, 25):
         t = f'tid_{k:02d}'
         mk = ok & (data['dtype'] == t)
-        rows.append((k, TID_NAMES[k - 1], base.get(t, np.nan), spearmanr(P[mk], data['y'][mk])[0]))
+        rows.append((k, TID_NAMES[k - 1], base[t], allf[t], float(spearmanr(P[mk], data['y'][mk])[0])))
     rows.sort(key=lambda x: x[2])
-    L = [r'\begin{tabularx}{\textwidth}{clCCC}', r'\toprule',
-         r'\textbf{\#} & \textbf{Distortion type} & \textbf{Challenge features} & \textbf{RCME} & \textbf{$\Delta$} \\', r'\midrule']
-    for k, nm, b, f in rows:
-        L.append(f'{k} & {nm} & {b:.3f} & {f:.3f} & {f - b:+.3f} \\\\')
+    L = [r'\begin{tabularx}{\textwidth}{clCCCC}', r'\toprule',
+         r' & & \multicolumn{3}{c}{\textbf{Single CatBoost head}} & \textbf{Full} \\', r'\cmidrule(lr){3-5}',
+         r'\textbf{\#} & \textbf{Distortion type} & \textbf{Challenge} & \textbf{+ col, err} & \textbf{$\Delta$} & \textbf{RCME} \\', r'\midrule']
+    for k, nm, b, a, f in rows:
+        L.append(f'{k} & {nm} & {b:.3f} & {a:.3f} & {a - b:+.3f} & {f:.3f} \\\\')
+    mean = [np.mean([x[j] for x in rows]) for j in (2, 3, 4)]
+    L += [r'\midrule', f' & Mean over types & {mean[0]:.3f} & {mean[1]:.3f} & {mean[1] - mean[0]:+.3f} & {mean[2]:.3f} \\\\']
     L += [r'\bottomrule', r'\end{tabularx}']
     open(os.path.join(TAB, 'tid_types.tex'), 'w').write('\n'.join(L))
-    json.dump({str(k): dict(name=nm, base=b, rcme=f) for k, nm, b, f in rows}, open(os.path.join(EXP, 'tid_types.json'), 'w'), indent=1)
+    json.dump({str(k): dict(name=nm, challenge=b, all_features=a, rcme=f) for k, nm, b, a, f in rows},
+              open(os.path.join(EXP, 'tid_types.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':

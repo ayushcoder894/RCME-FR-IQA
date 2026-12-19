@@ -34,7 +34,7 @@ PLCC is computed after a 4-parameter logistic mapping.
 | TID2013 | 0.963 | 0.968 | 0.007 / 0.007 |
 | KADID-10k | 0.966 | 0.968 | 0.002 / 0.002 |
 
-Cross-database, trained on all of KADID-10k and tested without adaptation (SROCC / PLCC):
+Cross-database, trained on all of KADID-10k and tested without retraining (SROCC / PLCC):
 LIVE 0.969 / 0.955, CSIQ 0.963 / 0.963, TID2013 0.912 / 0.919.
 
 Comparisons with published methods, ablations and per-distortion analyses are in the paper. All numbers
@@ -113,20 +113,22 @@ python code/make_tables.py      # writes paper/tables/*.tex and paper/figures/*.
 | `results/exp/tid_types.json`, `per_distortion.json` | per-distortion summaries written by `make_tables.py` |
 | `results/exp/diag_*.json`, `cmp_tid2013.json`, `fusion_csiq.json`, `fusion_tid2013.json`, `intra_csiq_v1challenge.json` | development runs (see the protocol notes below) |
 | `results/labels/<db>.npz` | subjective scores, distortion types, reference ids and file names |
-| `results/logs/types_tid_challenge.log` | per-type baseline on TID2013 (challenge features only) |
+| `results/logs/types_tid_challenge.log`, `types_tid_all.log` | per-type SROCC of a single CatBoost head on TID2013 (challenge groups / all groups) |
 
 The cached features (1.4 GB) are not in the repository. `code/reproduce.sh` recreates them.
 
 ## Protocol notes
 
 * All learned parts (meta-features, quantile scaling, regressors, view heads, MLP early stopping, ensemble
-  weights) are fitted on the training portion of each split, with reference-disjoint inner folds. The test
-  split is used once, for scoring.
+  weights) are fitted on the training portion of each split, with reference-disjoint inner folds. Test
+  labels are used only for scoring and for the logistic mapping before PLCC.
+* We train on 80 % of the references. Most published FR-IQA models train on 60 % and validate on 20 %, so compare
+  small differences with care.
 * DISTS and the default TOPIQ-FR checkpoint were trained on KADID-10k, so we exclude them from the features.
   We use the PIPAL-trained TOPIQ-FR checkpoint instead.
 * The `col` and `err` groups, the view heads and the fusion rule were designed after diagnostics on splits
-  0-4 of the same protocol (`code/diag.py`, `code/cmp_cfg.py`, `code/cmp_fusion.py`). The paper discloses
-  this.
+  0-4 of the same protocol (`code/diag.py`, `code/cmp_cfg.py`, `code/cmp_fusion.py`). The intra-database
+  numbers are therefore not an untouched test of the final design; the paper discloses this.
 
 ## Citation
 

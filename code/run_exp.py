@@ -37,6 +37,8 @@ def load(name):
             d['X'] = np.hstack([d['X'], e['X']])
             d['names'] = list(d['names']) + list(e['names'])
             d['dense'].update(e['dense'])
+        elif os.environ.get('USE_EXTRA', '1') == '1':
+            raise FileNotFoundError(f'{ep} is missing: run extract_{suf}.py first (USE_EXTRA=0 runs without it)')
     d['X'] = np.nan_to_num(d['X'], nan=0.0, posinf=0.0, neginf=0.0)
     for k in d['dense']:
         d['dense'][k] = np.nan_to_num(d['dense'][k].astype(np.float64))

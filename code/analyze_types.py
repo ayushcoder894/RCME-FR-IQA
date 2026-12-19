@@ -22,7 +22,7 @@ if __name__ == '__main__':
     cover = np.zeros(len(y))
     acc = np.zeros(len(y))
     for i, (tr, te) in enumerate(sp):
-        m = RCME(groups=groups, heads=['CatBoost'], fusion='mean', seed=i).fit(data, tr)
+        m = RCME(groups=groups, heads=['CatBoost'], views={}, fusion='mean', seed=i).fit(data, tr)
         acc[te] += m.predict(data, te)
         cover[te] += 1
     ok = cover > 0

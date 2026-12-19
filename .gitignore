@@ -15,7 +15,7 @@
 /code/run_lanes.sh
 /code/profile_features.py
 
-# results: metrics, per-split predictions, labels and the one log read by make_tables.py
+# results: metrics, per-split predictions, labels and the two logs read by make_tables.py
 !/results/
 /results/*
 !/results/exp/
@@ -23,6 +23,7 @@
 !/results/logs/
 /results/logs/*
 !/results/logs/types_tid_challenge.log
+!/results/logs/types_tid_all.log
 
 # never commit
 __pycache__/

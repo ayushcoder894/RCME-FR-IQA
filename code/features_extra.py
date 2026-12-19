@@ -67,6 +67,8 @@ def col_features(d_img, r_img):
     s['col_dL_mean'] = float(Ld.mean() - Lr.mean())                       # brightness shift (signed)
     s['col_lr_L_std'] = _lr(Ld.std(), Lr.std())                           # global contrast change (signed)
     s['col_da_mean'] = float(labd[..., 1].mean() - labr[..., 1].mean())   # colour cast
+    # The RGB loop below reuses this key (c = 'b'), so the cached value is the blue-channel shift, not the b* shift. Kept
+    # as is: it is the feature behind all reported results, and the paper describes the 29 features as implemented.
     s['col_db_mean'] = float(labd[..., 2].mean() - labr[..., 2].mean())
     Cd, Cr = np.hypot(labd[..., 1], labd[..., 2]), np.hypot(labr[..., 1], labr[..., 2])
     s['col_lr_chroma_mean'] = _lr(Cd.mean(), Cr.mean())                   # saturation change (signed)

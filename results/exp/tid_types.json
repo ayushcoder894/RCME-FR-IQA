@@ -1,122 +1,146 @@
 {
  "15": {
   "name": "Local block-wise distortions",
-  "base": 0.643,
+  "challenge": 0.583,
+  "all_features": 0.587,
   "rcme": 0.6250250788513252
- },
- "4": {
-  "name": "Masked noise",
-  "base": 0.79,
-  "rcme": 0.7841748512662953
  },
  "16": {
   "name": "Mean shift (intensity)",
-  "base": 0.818,
+  "challenge": 0.811,
+  "all_features": 0.824,
   "rcme": 0.7992119418280652
  },
- "17": {
-  "name": "Contrast change",
-  "base": 0.835,
-  "rcme": 0.8750994646935083
- },
- "14": {
-  "name": "Non-eccentricity pattern noise",
-  "base": 0.842,
-  "rcme": 0.8619779413310338
- },
- "23": {
-  "name": "Chromatic aberrations",
-  "base": 0.864,
-  "rcme": 0.8850287631776234
+ "4": {
+  "name": "Masked noise",
+  "challenge": 0.818,
+  "all_features": 0.81,
+  "rcme": 0.7841748512662953
  },
  "6": {
   "name": "Impulse noise",
-  "base": 0.871,
+  "challenge": 0.825,
+  "all_features": 0.882,
   "rcme": 0.8881976098211286
- },
- "7": {
-  "name": "Quantisation noise",
-  "base": 0.891,
-  "rcme": 0.9015484010444811
  },
  "2": {
   "name": "Noise in colour components",
-  "base": 0.895,
+  "challenge": 0.831,
+  "all_features": 0.885,
   "rcme": 0.894123587660702
  },
- "19": {
-  "name": "Multiplicative Gaussian noise",
-  "base": 0.896,
-  "rcme": 0.9007242637323681
+ "23": {
+  "name": "Chromatic aberrations",
+  "challenge": 0.839,
+  "all_features": 0.881,
+  "rcme": 0.8850287631776234
+ },
+ "14": {
+  "name": "Non-eccentricity pattern noise",
+  "challenge": 0.843,
+  "all_features": 0.878,
+  "rcme": 0.8619779413310338
+ },
+ "17": {
+  "name": "Contrast change",
+  "challenge": 0.844,
+  "all_features": 0.89,
+  "rcme": 0.8750994646935083
  },
  "18": {
   "name": "Change of colour saturation",
-  "base": 0.907,
+  "challenge": 0.848,
+  "all_features": 0.896,
   "rcme": 0.9128701043127008
  },
- "12": {
-  "name": "JPEG transmission errors",
-  "base": 0.915,
-  "rcme": 0.9157779656822853
+ "19": {
+  "name": "Multiplicative Gaussian noise",
+  "challenge": 0.857,
+  "all_features": 0.899,
+  "rcme": 0.9007242637323681
+ },
+ "7": {
+  "name": "Quantisation noise",
+  "challenge": 0.87,
+  "all_features": 0.894,
+  "rcme": 0.9015484010444811
  },
  "22": {
   "name": "Colour quantisation with dither",
-  "base": 0.923,
+  "challenge": 0.904,
+  "all_features": 0.931,
   "rcme": 0.9374833756743424
  },
  "5": {
   "name": "High-frequency noise",
-  "base": 0.94,
+  "challenge": 0.91,
+  "all_features": 0.943,
   "rcme": 0.9474146910395344
- },
- "3": {
-  "name": "Spatially correlated noise",
-  "base": 0.944,
-  "rcme": 0.9658020437473677
  },
  "20": {
   "name": "Comfort noise",
-  "base": 0.944,
+  "challenge": 0.914,
+  "all_features": 0.934,
   "rcme": 0.9485415448061612
+ },
+ "12": {
+  "name": "JPEG transmission errors",
+  "challenge": 0.915,
+  "all_features": 0.914,
+  "rcme": 0.9157779656822853
+ },
+ "3": {
+  "name": "Spatially correlated noise",
+  "challenge": 0.92,
+  "all_features": 0.961,
+  "rcme": 0.9658020437473677
+ },
+ "1": {
+  "name": "Additive Gaussian noise",
+  "challenge": 0.923,
+  "all_features": 0.947,
+  "rcme": 0.9561093266315925
  },
  "13": {
   "name": "JPEG2000 transmission errors",
-  "base": 0.946,
+  "challenge": 0.928,
+  "all_features": 0.949,
   "rcme": 0.9497753743790035
  },
  "10": {
   "name": "JPEG",
-  "base": 0.953,
+  "challenge": 0.944,
+  "all_features": 0.949,
   "rcme": 0.949443673107234
- },
- "1": {
-  "name": "Additive Gaussian noise",
-  "base": 0.957,
-  "rcme": 0.9561093266315925
  },
  "9": {
   "name": "Image denoising",
-  "base": 0.959,
+  "challenge": 0.946,
+  "all_features": 0.959,
   "rcme": 0.9610051779395421
  },
  "21": {
   "name": "Lossy compression of noisy images",
-  "base": 0.962,
+  "challenge": 0.953,
+  "all_features": 0.963,
   "rcme": 0.9673481075696156
+ },
+ "24": {
+  "name": "Sparse sampling and reconstruction",
+  "challenge": 0.956,
+  "all_features": 0.97,
+  "rcme": 0.9726413074723157
  },
  "8": {
   "name": "Gaussian blur",
-  "base": 0.97,
+  "challenge": 0.96,
+  "all_features": 0.974,
   "rcme": 0.975373344666065
  },
  "11": {
   "name": "JPEG2000",
-  "base": 0.97,
+  "challenge": 0.961,
+  "all_features": 0.967,
   "rcme": 0.9691540584804323
- },
- "24": {
-  "name": "Sparse sampling and reconstruction",
-  "base": 0.973,
-  "rcme": 0.9726413074723157
  }
 }

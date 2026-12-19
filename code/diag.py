@@ -1,6 +1,8 @@
 """Quick feature-set diagnostic: python diag.py <db> [n_splits] [head]
 Fits a single fast head (default CatBoost, with dense meta-features) per feature set on the
-same reference-disjoint splits and prints mean SROCC/PLCC. Used to decide which groups help."""
+same reference-disjoint splits and prints mean SROCC/PLCC. Used to decide which groups help.
+Note: the shipped results/exp/diag_*.json are development runs made before `views={}` was added here, so they may
+include the six view heads. The feature ablation in the paper comes from abl_feat.py, not from these files."""
 import os
 import sys
 import time
@@ -28,7 +30,7 @@ if __name__ == '__main__':
         t = time.time()
         r = []
         for i, (tr, te) in enumerate(sp):
-            m = RCME(groups=g, heads=[head], fusion='mean', seed=i).fit(data, tr)
+            m = RCME(groups=g, heads=[head], views={}, fusion='mean', seed=i).fit(data, tr)
             r.append(metrics(m.predict(data, te), data['y'][te], mapped=True))
         s = np.mean([x['srocc'] for x in r]); p = np.mean([x['plcc'] for x in r])
         out[k] = dict(srocc=float(s), plcc=float(p), per_split=[x['srocc'] for x in r])

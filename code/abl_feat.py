@@ -1,5 +1,6 @@
 """Feature-group ablation with a single CatBoost head (with dense meta-features):
-python abl_feat.py <db> [n_splits]   -> results/exp/ablate_feat_<db>.json
+python abl_feat.py <db> [n_splits] [--fresh]   -> results/exp/ablate_feat_<db>.json
+Configurations already in the output file are skipped (resume); --fresh recomputes all of them.
 Isolates the contribution of each feature group from the ensemble; same splits as intra."""
 import os
 import sys
@@ -27,12 +28,13 @@ SETS = {
 }
 
 if __name__ == '__main__':
-    db = sys.argv[1]
-    n = int(sys.argv[2]) if len(sys.argv) > 2 else 10
+    args = [a for a in sys.argv[1:] if a != '--fresh']
+    db = args[0]
+    n = int(args[1]) if len(args) > 1 else 10
     data = load(db)
     sp = splits(data, n)
     path = os.path.join(OUT, f'ablate_feat_{db}.json')
-    out = json.load(open(path)) if os.path.exists(path) else {}
+    out = json.load(open(path)) if os.path.exists(path) and '--fresh' not in sys.argv else {}
     for k, g in SETS.items():
         if k in out and out[k]['n'] >= n:
             continue
