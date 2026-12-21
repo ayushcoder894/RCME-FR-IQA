@@ -1,0 +1,5 @@
+# TabICLv2 head (code/tabicl_head.py). Install it in a separate environment that also has the packages of requirements.txt:
+#   python -m venv .venv_tabicl --system-site-packages
+#   .venv_tabicl/Scripts/python -m pip install tabicl==2.1.0      (Linux: .venv_tabicl/bin/python)
+# Version 2.1.0 is pinned: the results were computed with it. The model weights are downloaded on first use. Licence: BSD-3-Clause.
+tabicl==2.1.0

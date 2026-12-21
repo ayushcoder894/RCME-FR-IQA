@@ -1,8 +1,8 @@
 """Experiment runner.
 python run_exp.py intra   <dataset> [n_splits]
-python run_exp.py ablate  <dataset> [n_splits]
 python run_exp.py cross   <train_dataset> <test1,test2,...>
 python run_exp.py zeroshot <dataset>
+Ablations: abl_feat.py (feature groups) and refuse.py (fusion rules and heads).
 """
 import os
 import sys
@@ -20,7 +20,8 @@ from model import RCME, GROUPS
 
 ROOT = os.environ.get('RCME_ROOT', os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repository root
 FEAT = os.environ.get('RCME_FEATURES', os.path.join(ROOT, 'results', 'features'))
-OUT = os.path.join(ROOT, 'results', 'exp')
+SEED0 = int(os.environ.get('RCME_SEED0', 0))  # first split seed; another value gives fresh splits with their own output folder
+OUT = os.path.join(ROOT, 'results', 'exp', *([f'seeds{SEED0}'] if SEED0 else []))
 TAG = os.environ.get('EXP_TAG', '')  # suffix for output files
 os.makedirs(os.path.join(OUT, 'preds'), exist_ok=True)
 SAVE_TAG = 'run'
@@ -39,6 +40,14 @@ def load(name):
             d['dense'].update(e['dense'])
         elif os.environ.get('USE_EXTRA', '1') == '1':
             raise FileNotFoundError(f'{ep} is missing: run extract_{suf}.py first (USE_EXTRA=0 runs without it)')
+    for suf in ('more', 'vis'):  # optional groups (mor, kad, vis): used only by experiments that name them
+        ep = os.path.join(FEAT, f'{name}_{suf}.pkl')
+        if os.path.exists(ep) and os.environ.get('USE_EXTRA', '1') == '1':
+            e = pickle.load(open(ep, 'rb'))
+            assert e['files'] == d['files'], f'{suf} features are not row-aligned'
+            d['X'] = np.hstack([d['X'], e['X']])
+            d['names'] = list(d['names']) + list(e['names'])
+            d['dense'].update(e['dense'])
     d['X'] = np.nan_to_num(d['X'], nan=0.0, posinf=0.0, neginf=0.0)
     for k in d['dense']:
         d['dense'][k] = np.nan_to_num(d['dense'][k].astype(np.float64))
@@ -64,7 +73,7 @@ def metrics(p, y, mapped=False):
     return dict(srocc=float(s), plcc=float(pl), krocc=float(kendalltau(p, y)[0]))
 
 
-def splits(data, n, seed0=0, frac=0.8):
+def splits(data, n, seed0=SEED0, frac=0.8):
     ug = np.unique(data['groups'])
     out = []
     for s in range(n):
@@ -102,29 +111,6 @@ def summary(res):
                 plcc_mean=float(p.mean()), srocc_std=float(s.std()), plcc_std=float(p.std()), n=len(res))
 
 
-ABL_FEATS = {
-    'pix': ('pix',),
-    'pix+dfr': ('pix', 'dfr'),
-    'pix+dfr+nr': ('pix', 'dfr', 'nr'),
-    'clip+dino': ('clip', 'dino'),
-    'all-clip': ('pix', 'dfr', 'nr', 'dino', 'col', 'vgg'),
-    'challenge (pix+dfr+nr+clip+dino)': ('pix', 'dfr', 'nr', 'clip', 'dino'),
-    'all-dino': ('pix', 'dfr', 'nr', 'clip', 'col', 'vgg'),
-    'all-col': ('pix', 'dfr', 'nr', 'clip', 'dino', 'vgg'),
-    'all-vgg': ('pix', 'dfr', 'nr', 'clip', 'dino', 'col'),
-    'all': GROUPS,
-}
-ABL_MODEL = {
-    'CatBoost only': dict(heads=['CatBoost'], views={}, fusion='mean'),
-    'RankMLP only': dict(heads=['RankMLP'], views={}, fusion='mean'),
-    'uniform fusion': dict(fusion='mean'),
-    'SLSQP fusion': dict(fusion='opt'),
-    'w/o view heads': dict(views={}),
-    'w/o RankMLP': dict(use_rank=False),
-    'w/o meta-features': dict(use_meta=False),
-}
-
-
 def main():
     exp = sys.argv[1]
     if exp == 'intra':
@@ -136,22 +122,6 @@ def main():
         res = run_config(data, splits(data, n), {}, with_heads=True)
         json.dump(dict(summary=summary(res), splits=res), open(os.path.join(OUT, f'intra_{name}{TAG}.json'), 'w'), indent=1)
         print('SUMMARY', summary(res), flush=True)
-    elif exp == 'ablate':
-        name, n = sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 5
-        data = load(name)
-        sp = splits(data, n)
-        path = os.path.join(OUT, f'ablate_{name}{TAG}.json')
-        out = json.load(open(path)) if os.path.exists(path) else {}
-        todo = [('feat:' + k, dict(groups=v)) for k, v in ABL_FEATS.items() if k != 'all'] + \
-               [('model:' + k, v) for k, v in ABL_MODEL.items()]
-        for key, cfg in todo:
-            if key in out:
-                continue
-            print(f'[ablate] {name} {key}', flush=True)
-            res = run_config(data, sp, cfg)
-            out[key] = dict(summary=summary(res), splits=res)
-            json.dump(out, open(path, 'w'), indent=1)
-            print('  ->', out[key]['summary'], flush=True)
     elif exp == 'cross':
         src, tgts = sys.argv[2], sys.argv[3].split(',')
         groups = tuple(sys.argv[4].split('+')) if len(sys.argv) > 4 else GROUPS
@@ -163,11 +133,12 @@ def main():
         out = {}
         for tg in tgts:
             dt = load(tg)
-            assert dt['names'] == data['names']
+            assert [dt['names'][c] for c in m.cols] == [data['names'][c] for c in m.cols]  # optional groups may exist for one database only
             p, P = m.predict(dt, np.arange(len(dt['y'])), return_heads=True)
             out[tg] = metrics(p, dt['y'], mapped=True)
             out[tg]['heads'] = {n: metrics(P[:, j], dt['y'], mapped=True) for j, n in enumerate(m.l1['names'])}
             print(f'  {src}->{tg}: {out[tg]["srocc"]:.4f} / {out[tg]["plcc"]:.4f}', flush=True)
+            np.savez(os.path.join(OUT, 'preds', f'cross_{src}{TAG}{gtag}_{tg}.npz'), pred=p, P=P, names=np.array(m.l1['names']), y=dt['y'])
         json.dump(out, open(os.path.join(OUT, f'cross_{src}{TAG}{gtag}.json'), 'w'), indent=1)
     elif exp == 'zeroshot':
         name = sys.argv[2]
@@ -182,6 +153,8 @@ def main():
         json.dump(out, open(os.path.join(OUT, f'zeroshot_{name}{TAG}.json'), 'w'), indent=1)
         for n, r in sorted(out.items(), key=lambda kv: -kv[1]['srocc'])[:15]:
             print(f'  {n:28s} {r["srocc"]:.4f} {r["plcc"]:.4f}')
+    else:
+        raise SystemExit(__doc__)
 
 
 if __name__ == '__main__':

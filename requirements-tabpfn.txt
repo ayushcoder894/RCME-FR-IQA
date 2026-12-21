@@ -1,0 +1,7 @@
+# TabPFN v2 head (code/tabpfn_head.py, code/cross_net.py tabpfn). Install it in a separate environment that also has the
+# packages of requirements.txt, because it may change the versions of shared packages:
+#   python -m venv .venv_tabpfn --system-site-packages
+#   .venv_tabpfn/Scripts/python -m pip install --no-deps tabpfn==2.1.0      (Linux: .venv_tabpfn/bin/python)
+# Version 2.1.0 is pinned: the results were computed with it. The model weights are downloaded on first use.
+# TabPFN is distributed under the Prior Labs License 1.1 (Apache 2.0 with an additional attribution requirement).
+tabpfn==2.1.0

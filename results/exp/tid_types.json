@@ -3,144 +3,144 @@
   "name": "Local block-wise distortions",
   "challenge": 0.583,
   "all_features": 0.587,
-  "rcme": 0.6250250788513252
+  "rcme": 0.6654118141135998
  },
  "16": {
   "name": "Mean shift (intensity)",
   "challenge": 0.811,
   "all_features": 0.824,
-  "rcme": 0.7992119418280652
+  "rcme": 0.8355176255015955
  },
  "4": {
   "name": "Masked noise",
   "challenge": 0.818,
   "all_features": 0.81,
-  "rcme": 0.7841748512662953
+  "rcme": 0.7985383986946144
  },
  "6": {
   "name": "Impulse noise",
   "challenge": 0.825,
   "all_features": 0.882,
-  "rcme": 0.8881976098211286
+  "rcme": 0.9135705624741312
  },
  "2": {
   "name": "Noise in colour components",
   "challenge": 0.831,
   "all_features": 0.885,
-  "rcme": 0.894123587660702
+  "rcme": 0.9109126936803285
  },
  "23": {
   "name": "Chromatic aberrations",
   "challenge": 0.839,
   "all_features": 0.881,
-  "rcme": 0.8850287631776234
+  "rcme": 0.8980127315844878
  },
  "14": {
   "name": "Non-eccentricity pattern noise",
   "challenge": 0.843,
   "all_features": 0.878,
-  "rcme": 0.8619779413310338
+  "rcme": 0.881179795276516
  },
  "17": {
   "name": "Contrast change",
   "challenge": 0.844,
   "all_features": 0.89,
-  "rcme": 0.8750994646935083
+  "rcme": 0.8959774584959052
  },
  "18": {
   "name": "Change of colour saturation",
   "challenge": 0.848,
   "all_features": 0.896,
-  "rcme": 0.9128701043127008
+  "rcme": 0.9058777120890953
  },
  "19": {
   "name": "Multiplicative Gaussian noise",
   "challenge": 0.857,
   "all_features": 0.899,
-  "rcme": 0.9007242637323681
+  "rcme": 0.9198801686359867
  },
  "7": {
   "name": "Quantisation noise",
   "challenge": 0.87,
   "all_features": 0.894,
-  "rcme": 0.9015484010444811
+  "rcme": 0.9196495193520121
  },
  "22": {
   "name": "Colour quantisation with dither",
   "challenge": 0.904,
   "all_features": 0.931,
-  "rcme": 0.9374833756743424
+  "rcme": 0.9518378093645654
  },
  "5": {
   "name": "High-frequency noise",
   "challenge": 0.91,
   "all_features": 0.943,
-  "rcme": 0.9474146910395344
+  "rcme": 0.956440393102667
  },
  "20": {
   "name": "Comfort noise",
   "challenge": 0.914,
   "all_features": 0.934,
-  "rcme": 0.9485415448061612
+  "rcme": 0.9615436637400808
  },
  "12": {
   "name": "JPEG transmission errors",
   "challenge": 0.915,
   "all_features": 0.914,
-  "rcme": 0.9157779656822853
+  "rcme": 0.9302992392814042
  },
  "3": {
   "name": "Spatially correlated noise",
   "challenge": 0.92,
   "all_features": 0.961,
-  "rcme": 0.9658020437473677
+  "rcme": 0.9657344187594753
  },
  "1": {
   "name": "Additive Gaussian noise",
   "challenge": 0.923,
   "all_features": 0.947,
-  "rcme": 0.9561093266315925
+  "rcme": 0.9619340659951634
  },
  "13": {
   "name": "JPEG2000 transmission errors",
   "challenge": 0.928,
   "all_features": 0.949,
-  "rcme": 0.9497753743790035
+  "rcme": 0.9609108553125647
  },
  "10": {
   "name": "JPEG",
   "challenge": 0.944,
   "all_features": 0.949,
-  "rcme": 0.949443673107234
+  "rcme": 0.95035435422466
  },
  "9": {
   "name": "Image denoising",
   "challenge": 0.946,
   "all_features": 0.959,
-  "rcme": 0.9610051779395421
+  "rcme": 0.9673889767965729
  },
  "21": {
   "name": "Lossy compression of noisy images",
   "challenge": 0.953,
   "all_features": 0.963,
-  "rcme": 0.9673481075696156
+  "rcme": 0.976923892198556
  },
  "24": {
   "name": "Sparse sampling and reconstruction",
   "challenge": 0.956,
   "all_features": 0.97,
-  "rcme": 0.9726413074723157
+  "rcme": 0.9735519865368988
  },
  "8": {
   "name": "Gaussian blur",
   "challenge": 0.96,
   "all_features": 0.974,
-  "rcme": 0.975373344666065
+  "rcme": 0.9730019724483883
  },
  "11": {
   "name": "JPEG2000",
   "challenge": 0.961,
   "all_features": 0.967,
-  "rcme": 0.9691540584804323
+  "rcme": 0.9720844680167039
  }
 }

@@ -64,4 +64,19 @@ def live():
     return items
 
 
-LOADERS = {'csiq': csiq, 'kadid10k': kadid10k, 'tid2013': tid2013, 'live': live}
+def livem():
+    """LIVE Multiply Distorted database (blur + JPEG, blur + noise). Used only to take development decisions, never as a benchmark.
+    The reference "wheel" is left out because KADID-10k contains the same photograph."""
+    import scipy.io as sio
+    items = []
+    for part, folder in (('Part 1', 'blurjpeg'), ('Part 2', 'blurnoise')):
+        root = os.path.join(DATA, 'livem', part)
+        m, q = sio.loadmat(os.path.join(root, 'Imagelists.mat')), sio.loadmat(os.path.join(root, 'Scores.mat'))['DMOSscores'].ravel()
+        refs, dist = [str(x[0][0]) for x in m['refimgs']], [str(x[0][0]) for x in m['distimgs']]
+        for n, r, v in zip(dist, m['ref4dist'].ravel(), q):
+            items.append(dict(dist=os.path.join(root, folder, n), ref=os.path.join(root, folder, refs[r - 1]), ref_id=refs[r - 1].split('.')[0],
+                              score=-float(v), dtype=folder))
+    return [i for i in items if i['ref_id'] != 'wheel']
+
+
+LOADERS = {'csiq': csiq, 'kadid10k': kadid10k, 'tid2013': tid2013, 'live': live, 'livem': livem}

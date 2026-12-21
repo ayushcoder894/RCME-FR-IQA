@@ -8,7 +8,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 from scipy.optimize import minimize
-from scipy.stats import spearmanr, pearsonr
+from scipy.stats import spearmanr, pearsonr, rankdata
 from sklearn.base import clone
 from sklearn.model_selection import GroupKFold
 from sklearn.preprocessing import QuantileTransformer
@@ -225,17 +225,19 @@ class RCME:
         K = P.shape[1]
         allowed = np.arange(K) if mask is None else np.where(mask)[0]
         Pz = (P - P.mean(0)) / (P.std(0) + 1e-8)
-        sc = lambda p: 0.6 * spearmanr(p, y)[0] + 0.4 * pearsonr(p, y)[0]
+        unit = lambda v: (v - v.mean(0)) / np.linalg.norm(v - v.mean(0), axis=0)
+        yr, yu = unit(rankdata(y)), unit(y)  # SROCC is the correlation of ranks; all candidates are scored at once
         counts, cur = np.zeros(K), np.zeros(len(y))
         best, best_counts = -np.inf, None
         for t in range(iters):
             n = counts.sum()
-            cand = {j: sc((cur * n + Pz[:, j]) / (n + 1)) for j in allowed}
-            j = max(cand, key=cand.get)
-            counts[j] += 1
-            cur = (cur * n + Pz[:, j]) / (n + 1)
-            if cand[j] > best + 1e-6:
-                best, best_counts = cand[j], counts.copy()
+            C = (cur[:, None] * n + Pz[:, allowed]) / (n + 1)
+            cand = 0.6 * (yr @ unit(rankdata(C, axis=0))) + 0.4 * (yu @ unit(C))
+            k = int(np.argmax(cand))
+            counts[allowed[k]] += 1
+            cur = C[:, k]
+            if cand[k] > best + 1e-6:
+                best, best_counts = cand[k], counts.copy()
         return best_counts / best_counts.sum()
 
     def _bagged_greedy_weights(self, P, y, g, bags=25, frac=0.7, iters=50):
