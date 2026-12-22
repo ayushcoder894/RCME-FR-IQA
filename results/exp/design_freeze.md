@@ -317,3 +317,47 @@ not been opened, no PIPAL image or score has been read, and no PIPAL result exis
 - Expectation written before the run: SROCC between 0.6 and 0.75, possibly below a single released metric. Whatever the outcome, it is
   reported in the transfer table and discussed as a limit. Scored once.
 - Place in the queue: after E17 and E3 kadid10k.
+
+## Additions after the second internal review (2026-12-22 21:09)
+
+State when this was written: E7 had produced its first lines. The permutation control of FF-TabPFN (one permutation, seed 0, split 0)
+gave a test SROCC of 0.637 on TID2013 and -0.062 on KADID-10k; in both runs the predictions were nearly constant (SD 0.006 in units
+of the SD of the scores). The removal of test scores changed predictions by at most 0.005 SD (GPU non-determinism), and repeated
+prediction was identical. E3 was running; E9a, E4 (TID2013, KADID-10k), E5, E6, E8, E10-E13 and E17 had no result. The experiments
+below were proposed by an internal review of the first complete draft. None of them changes a model; every listed row is reported.
+
+E18 Permutation null distribution (extends E7 (ii); made because of the 0.637 above, which stays in the paper). FF-TabPFN, split 0:
+100 permutations on TID2013 (RandomState(0)...RandomState(99); seed 0 is the run already made) and 25 on KADID-10k (seeds 0-24).
+Report for the test SROCC: signed mean, SD, range, share of |SROCC| > 0.3; the SD of the predictions; and the Spearman correlation
+between the test SROCC and the (chance) correlation of the permuted with the true training scores. Reading fixed now: no leak is
+indicated if the signed mean lies within three standard errors of zero. If it does not, the cause is investigated before submission
+and reported.
+
+E19 FF-TabPFN without the TOPIQ-FR feature (118 features; dfr_topiq_pipal removed, nothing else changed): five databases, ten splits.
+Reason: the fine-tuned TOPIQ-FR baseline starts from the checkpoint that produces this feature. Report the paired difference to
+FF-TabPFN and, on the databases with a same-split TOPIQ-FR baseline, to that baseline (descriptive, next to the primary comparison).
+
+E20 Transfer with other regressors and feature sets (explains where transfer fails; targets were scored before, so all rows are
+reported and none becomes a model): fitted on all of KADID-10k, applied to LIVE, CSIQ, TID2013, VCL@FER (and LIVE Multiply Distorted
+once E17 is scored): CatBoost, ExtraTrees and the mean of five conventional regressors with the fixed settings of label_scarcity.py on
+the 119 features; TabPFN on the sets pix, pix+dfr and pix+dfr+nr+clip+dino. SROCC, PLCC, bootstrap over references as in E1 (e).
+
+E21 Few ratings of the target (VCL@FER; its scores were used before only for the single scorings of the seventh and eighth stage).
+For draw s = 0..9: p = RandomState(s).permutation(sorted references); the last 5 references are the test set, the first k of the
+other 18 are rated, k in {0, 1, 2, 3, 5, 9, 18}. Models, all on the 119 features with the settings of FF-TabPFN:
+(a) TabPFN with the rows of the k rated references as context (k >= 1);
+(b) TabPFN with all KADID-10k rows plus the rows of the k rated references as context. Scores are standardised per database (KADID-10k
+    with its own mean and SD; the target rows with the mean and SD of the k rated references; for k = 0 only KADID-10k rows are
+    used). Above 3,000 rows the rule of tabpfn_head.py applies (16 members of 2,500 rows); the target rows are part of every member;
+(c) ExtraTrees with fixed settings and (d) the support vector regression on the 18 pix and dfr scores (settings by inner folds over
+    the rated references when k >= 3, else the default of E4's grid centre), both on the rated target rows only;
+(e) HaarPSI on the same test rows.
+Report mean SROCC and PLCC over the ten draws per k with the SD, and the smallest k at which (a) and (b) exceed HaarPSI in the mean.
+No test rating is used for fitting or scaling. Scored once.
+
+Post hoc summaries from stored per-split scores (no new fits, labelled post hoc in the paper): averages over the four databases of the
+paired differences of E1; the smallest equivalence margin delta for which the 90 % corrected interval of FF-TabPFN minus TOPIQ-FR lies
+inside (-delta, +delta); paired differences on the ten further splits.
+
+Not done, although proposed: scoring the ConvNeXt-T split networks on TID2013 (the earlier written decision not to score them stays),
+AutoGluon, a newer TabPFN version, five-fold cross-fitting.
