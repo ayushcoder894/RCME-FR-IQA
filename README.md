@@ -58,7 +58,9 @@ split of KADID-10k (chosen on training data only, scored once) is better than th
 0.008 / 0.009 above BPCLIP; the networks alone already reach 0.970 / 0.971. Paired over the ten splits
 (`code/paired_tests.py`, corrected resampled t-test), the variant beats the networks alone (p = 0.035 / 0.025) and the
 frozen-feature model (p < 0.001), while the networks alone are not significantly better than the frozen-feature model
-(p = 0.11 / 0.17). A same-split TOPIQ-FR baseline is being run (`net_head.py --test-only`).
+(p = 0.11 / 0.17). A same-split baseline, TOPIQ-FR fine-tuned from its PIPAL checkpoint on each of our ten
+splits (`net_head.py --test-only`), reaches 0.966 / 0.967: the variant beats it on all ten splits (p = 0.002 / 0.001), the
+frozen-feature model on eight of ten (not significant, p = 0.16 / 0.12).
 
 Cross-database, trained on all of KADID-10k and tested without retraining (SROCC / PLCC):
 LIVE 0.975 / 0.958, CSIQ 0.970 / 0.967, TID2013 0.922 / 0.926. This model is the equal-weight mean of TabPFN, TabICL and three

@@ -130,6 +130,9 @@ def table_intra():
     L.append(' & '.join(row) + r' \\')
     if fs:
         L.append(' & '.join(['RCME + network trained on each split$^\\P$'] + fm(ours_fs)) + r' \\')
+    pt = (J('paired_tests.json') or {}).get('mean', {}).get('topiq')  # same-split baseline, all ten splits (paired_tests.py)
+    if pt:
+        L.append(' & '.join(['TOPIQ-FR fine-tuned on each split$^\\ast$'] + ['--'] * 6 + [fmt(pt['srocc']), fmt(pt['plcc'])]) + r' \\')
     fa = J('fusion_ablation.json') or {}
     row = ['RCME, no auxiliary data']  # KADID-10k never uses auxiliary data, so its value is that of the full model
     for j, d in enumerate(DS):

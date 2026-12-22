@@ -106,3 +106,15 @@ It is a baseline only; it is NOT added to RCME, and nothing below is selected on
 - Command: `python code/net_head.py kadid10k all pipal 6 320 --freeze=2 --test-only`
 - Report: mean/SD of SROCC/PLCC over the 10 splits, plus paired tests against RCME (frozen) and RCME + split network
   (code/paired_tests.py: Nadeau-Bengio corrected t, Wilcoxon). Whatever the outcome, it is reported.
+
+## Sixth stage: network trained on each split of TID2013 (written 2026-12-22 05:45, before any run)
+
+Inner-fold check of fusion rules first (CPU, .work/dev/fusion_inner.py, no test reference): bagged greedy is equal to or better than
+uniform, top-5, NNLS and blends on LIVE, CSIQ, TID2013 and KADID-10k (with network) inner folds (KADID-10k: bagged = NNLS .9691, uniform .9648) -> fusion rule unchanged.
+
+Candidate: the KADID-10k variant applied unchanged to TID2013: `python code/fr_split.py tid2013 all cnxt 6 320`
+(ConvNeXt-T, ImageNet init, 6 epochs, 320 crops, one network per inner fold, test = mean of 3; no setting tuned for TID2013).
+Rule (inner folds only, all 10 splits, `stack_net.py tid2013 intra tabpfn-kad-emb3p16,tabicl-kad,emb-cnxt3[,fs-cnxt-e6-c320]` without --final):
+adopt the network column only if the mean inner-fold SROCC rises by at least 0.0005 and PLCC does not fall. If adopted, score the
+test references once with `--final --out=intranet_fs_tid2013`; otherwise the test references are not scored with it and the
+attempt is reported as rejected.
