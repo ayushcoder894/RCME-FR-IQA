@@ -285,3 +285,7 @@ E17 Second target outside the development set: LIVE Multiply Distorted (written 
    (b) Within the database, secondary and noisy (three test references per split): FF-TabPFN and TabICL on the 119 features, ten
    reference-disjoint 80/20 splits, existing scripts and settings.
    Place in the GPU order: after E9a for tid2013 and the small databases of E3.
+
+Correction (2026-12-22 20:33): the background paragraph of the eighth stage says that FF-TabPFN scores below RCME, RCME-Aux and RCME-Net on all
+four databases. This is true for the models that were the main results before (RCME-Aux on LIVE, CSIQ and TID2013; RCME and RCME-Net
+on KADID-10k), but not for RCME (19 heads, no KADID-10k features) on LIVE: 0.9837 against 0.9843 for FF-TabPFN.
