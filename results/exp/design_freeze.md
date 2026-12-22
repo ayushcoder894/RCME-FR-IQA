@@ -361,3 +361,16 @@ inside (-delta, +delta); paired differences on the ten further splits.
 
 Not done, although proposed: scoring the ConvNeXt-T split networks on TID2013 (the earlier written decision not to score them stays),
 AutoGluon, a newer TabPFN version, five-fold cross-fitting.
+
+Wording rule for the primary comparison E9 (written 2026-12-22 21:10; the KADID-10k result is known: FF-TabPFN minus TOPIQ-FR +0.0015 SROCC,
+not resolved; no test score of the baseline on TID2013, CSIQ or LIVE exists). The value 0.005 is a wording rule chosen after the
+KADID-10k result was seen, not a pre-specified equivalence margin; the tables give the smallest margin instead.
+- No database with a resolved difference (Holm over the four databases) and no mean of FF-TabPFN more than 0.005 SROCC lower:
+  "no difference to a fine-tuned TOPIQ-FR is resolved on identical splits of four databases", with the range of the differences.
+- A mean 0.005 or more lower on one database, or one resolved loss: "comes within x of a fine-tuned TOPIQ-FR on y databases and is
+  lower on z"; the wording "most of the training" may stay.
+- Resolved losses on two or more databases: the result is stated as a cost of x SROCC, and "most of the training can be replaced"
+  is removed from title-level statements, abstract and conclusions.
+E6: the paired differences of each tuned regressor to FF-TabPFN form one Holm family per metric (four regressors x four databases;
+fewer if a regressor is reported as unfinished). If a tuned tree ensemble reaches the four-database mean SROCC of FF-TabPFN, the
+title is changed to one that does not stress the in-context model.
