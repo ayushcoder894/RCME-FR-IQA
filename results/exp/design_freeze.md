@@ -120,3 +120,7 @@ test references once with `--final --out=intranet_fs_tid2013`; otherwise the tes
 attempt is reported as rejected.
 - Result (2026-12-22 11:45, inner folds, 10 splits): without network SROCC .9650 / PLCC .9708; with fs-cnxt-e6-c320 .9648 / .9705
   (network alone ~.929 per fold). Rule not met -> REJECTED; TID2013 test references not scored with it.
+
+- Correction (2026-12-22 12:30): the fifth-stage protocol above says "mirror averaging at test", but the rule was "exactly the
+  net_head.py defaults", and net_head.predict scores each test image once, without its mirror image. The run used the defaults
+  as stated in the command; the protocol text was wrong on this detail. The paper states that the baseline is applied once per image.
