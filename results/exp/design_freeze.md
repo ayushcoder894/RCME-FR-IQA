@@ -124,3 +124,164 @@ attempt is reported as rejected.
 - Correction (2026-12-22 12:30): the fifth-stage protocol above says "mirror averaging at test", but the rule was "exactly the
   net_head.py defaults", and net_head.predict scores each test image once, without its mirror image. The run used the defaults
   as stated in the command; the protocol text was wrong on this detail. The paper states that the baseline is applied once per image.
+
+## Seventh stage: label efficiency and an untouched database (written 2026-12-22 13:00, before any run)
+
+A. Label efficiency (analysis, all results reported, nothing selected): `code/label_scarcity.py` on all four databases, ten splits,
+   10/25/50/100 % of the training references (nested, seed 1000+s, at least 3 references), 119 frozen features only.
+   TabPFN v2 vs CatBoost, LightGBM, ExtraTrees, SVR, ridge (RCME settings) and their mean; scored on the unchanged test references.
+B. Untouched database: VCL@FER (23 references, 575 images; never used in this work). The frozen final designs are applied without
+   any change: (i) the intra-database model of LIVE/CSIQ/TID2013 (FULL heads, kad + emb from KADID-10k) on ten reference-disjoint
+   80/20 splits; (ii) the cross-database model trained on KADID-10k. Reference overlap with KADID-10k is checked first
+   (check_overlap.py); overlapping references would be removed. Scored once; reported whatever the outcome.
+- 2026-12-22 14:50 VCL@FER overlap (check_overlap.py vclfer): 0/23 shared with KADID-10k (max 15 inliers), LIVE (10), CSIQ (22); TID2013 1 at threshold (IMG_09 vs I18, 25 inliers) = visually different scenes (bridge vs portrait), spurious. No reference removed.
+
+## Notes added 2026-12-22 19:51 (the entries above are left as they were)
+
+- Seventh stage, results (each scored once, 2026-12-22 afternoon/evening). VCL@FER has 23 references and 552 distorted images
+  (the "575" above counts the 23 references as well).
+  B(i) intra-database, frozen design of LIVE/CSIQ/TID2013 (`stack_net.py vclfer intra tabpfn-kad-emb3p16,tabicl-kad,emb-cnxt3 --final`):
+  mean SROCC/PLCC over ten splits 0.9763/0.9758 (SD 0.0042/0.0047); 17 conventional heads alone 0.9743/0.9741.
+  B(ii) cross-database model trained on KADID-10k (`cross_extra.py vclfer combine`): SROCC/PLCC 0.9362/0.9270. Its parts: ConvNeXt-T
+  0.9421, TabPFN 0.9325, DINOv2 ViT-S 0.9316, TabICL 0.9297, TOPIQ-FR 0.9283 (retrained, because the checkpoints of the cross-database
+  model had not been kept; KADID-10k out-of-fold 0.9623 against 0.9625 before). UNFAVOURABLE: the training-free HaarPSI alone reaches
+  0.9465 on VCL@FER, and the ConvNeXt-T part alone is above the five-part mean. Reported as it is; the design is not changed.
+  A. label efficiency: `results/exp/label_scarcity.json`, all 40 split keys.
+- Time stamps in this file were typed by hand. The git history confirms "plan before result" only for the fifth and sixth stages;
+  the plans of stages two to four entered git together with their results, and the seventh stage was written before its runs but
+  committed after them. This file is a dated working record, not a formal pre-registration.
+- Names: from the eighth stage on, "FF-TabPFN" = TabPFN on the 119 frozen features (files `*_tabpfn-base_*`), "RCME" = 19 heads on the
+  same features (no KADID-10k-trained features), "RCME-Aux" = the model called RCME above for LIVE/CSIQ/TID2013/VCL@FER (kad + emb),
+  "RCME-Net" = the KADID-10k variant with a network trained in each split, "RCME-X" = the cross-database model.
+
+## Eighth stage: evidence for a simpler main model, baselines and controls (written 2026-12-22 19:51, before any run of it)
+
+Background. An internal audit of draft v18 (2026-12-22) found that TabPFN alone on the 119 frozen features is within about 0.002 SROCC
+of the full ensemble. From v19 on, this simplest configuration (FF-TabPFN) is the MAIN model of the paper and the ensembles are
+reported as steps above it. This choice was made after all test scores above were known; FF-TabPFN scores below RCME, RCME-Aux and
+RCME-Net on all four databases (0.9843/0.9745/0.9641/0.9672 SROCC on LIVE/CSIQ/TID2013/KADID-10k), so the choice lowers the headline.
+It must be disclosed in the paper. No model is changed by anything below.
+
+Rules for every run of this stage
+1. No existing result file is overwritten; new scripts write new files.
+2. FF-TabPFN and all variants stay as defined. The runs are baselines, controls, ablations and tests on new data. No row becomes a
+   model because of its test score; settings of baselines are fixed here or chosen on inner folds of training references only.
+3. A test set is scored once per listed model; every row is reported, also unfavourable ones; an unfinished run is reported as unfinished.
+4. Statistics: per-split paired differences over the ten splits, Nadeau-Bengio corrected resampled t-test (ratio n_test/n_train),
+   95 % interval from the same corrected standard error, Holm correction within the families named below, Wilcoxon as a description
+   only. "Better" is written only for Holm-corrected p < 0.05. Cross-database: 10,000 bootstrap resamples of reference images (seed 0).
+   PRIMARY comparison of the paper: FF-TabPFN against TOPIQ-FR fine-tuned on the same splits (E9; KADID-10k exists).
+5. One GPU job at a time; all runs resume.
+
+E1 Statistics from saved predictions (CPU, `code/paired_all.py`, read-only on old files). (a) per-split SROCC/PLCC/KROCC/RMSE of
+   FF-TabPFN, TabICL on the same features and their plain mean (the mean is post hoc, descriptive); (b) per-split values of every row
+   of the fusion ablation (same weights as refuse.py; means must reproduce fusion_ablation.json); (c) paired tests, families:
+   F1 FF-TabPFN against CatBoost, LightGBM, ExtraTrees, SVR, ridge and their mean on the same 119 features (label_scarcity.json, 100 %),
+   four databases; F2 steps: RCME - FF-TabPFN, 17 conventional heads - FF-TabPFN, RCME-Aux - RCME, RCME-Net - RCME; F3 KADID-10k:
+   FF-TabPFN, RCME, RCME-Net, ConvNeXt-T networks, TOPIQ-FR, pairwise; (d) training-free metrics on the same test splits (HaarPSI,
+   VSI, and the single feature with the highest |SROCC| on the training references of each split); (e) bootstrap intervals for
+   RCME-X, its five parts, HaarPSI and VSI on LIVE, CSIQ, TID2013 and VCL@FER, and for the differences to RCME-X.
+E2 FF-TabPFN on data it has not been scored on (GPU about 1.5 h; existing scripts, BASE = pix+dfr+nr+clip+dino+col+err):
+   `tabpfn_head.py` and `tabicl_head.py` with BASE on (a) vclfer, ten splits; (b) live, csiq, tid2013 with RCME_SEED0=10 (ten further
+   splits); (c) live, csiq, tid2013 with --train60. Then, CPU: RCME (19 heads) on the same sets with
+   `stack_net.py <db> <tab> tabpfn-base[-t60],tabicl-base[-t60] --final --out=intranet_base[60]_<db>` (also seeds 0-9 of LIVE, CSIQ,
+   TID2013, which so far exist only as an ablation row). FF-TabPFN = the test predictions of tabpfn-base, scored once by E1.
+E3 Feature-group ablation with FF-TabPFN (GPU about 5 h, `code/abl_tabpfn.py`): live, csiq, tid2013, kadid10k, vclfer; ten splits;
+   settings of tabpfn_head.fit_predict, all training rows as context, seed = split, no inner folds. Fixed list of group sets:
+   pix; pix+dfr; pix+col+err; pix+dfr+col+err; clip+dino; pix+dfr+nr+clip+dino (challenge groups); all-dfr; all-nr;
+   all-dfr-nr (no feature from a model trained on human quality or similarity judgements; CLIP-IQA goes with its group);
+   all-clip; all-dino; all-clip-dino; all-col; all-err; all (= existing tabpfn-base, not re-run). Report every row with its paired
+   difference to "all" (Holm per database). "all" stays the input of the main model whatever comes out. On VCL@FER the rows with
+   and without col/err are the only test of these groups that is free of the TID2013 error analysis.
+E4 Metric-fusion and frozen-activation baselines on our splits (CPU, `code/fusion_baselines.py`): four databases + vclfer, ten splits.
+   Inputs: (a) the 14 pix scores; (b) pix+dfr (18 scores). Fusers: non-negative linear regression on scores oriented by their sign on
+   the training rows; ridge; RBF-SVR (the regressor of multi-method fusion). (c) PCA (95 % variance, at most 256 components, fitted on
+   training rows) + RBF-SVR on the VGG statistics block vgg_s and on the CLIP ViT-L/14 difference block. Settings by 0.6 SROCC + 0.4 PLCC
+   on the three inner folds of each split: SVR C in {1, 5, 20, 100}, gamma in {0.25, 1, 4} x scale, epsilon 0.05; ridge alpha in
+   {1, 10, 100, 1000}. Standardisation on training rows. They are baselines "in the style of" MMF and ActMapFeat/CONTRIQUE-FR, not
+   reproductions. Paired differences to FF-TabPFN on the same inputs (E3) and on all features.
+E5 Equal-input comparison (CPU + little GPU, `code/equal_input.py`): live, csiq, tid2013. Inputs (i) 119 features, (ii) + kad,
+   (iii) + kad + emb (per network 16 principal components fitted on the fitting rows, and its score). Regressors with RCME settings,
+   no meta-features: TabPFN, TabICL, CatBoost, LightGBM, ExtraTrees, SVR, ridge, mean of the five conventional ones. Existing
+   predictions are reused (TabPFN i-iii, TabICL i-ii). Report input x regressor; statements about the tabular transformers quote only
+   differences within one input set.
+E6 Tuned conventional regressors (CPU about 15 h, `code/tuned_heads.py`): 119 features; CatBoost, LightGBM, ExtraTrees, SVR; random
+   search with RandomState(7000+s), 30 configurations (15 on KADID-10k), configuration 0 = the RCME setting; selection by
+   0.6 SROCC + 0.4 PLCC on the three inner folds; refit on all training rows; test scored once. Spaces: CatBoost iterations
+   {300, 600, 1200}, depth 4-8, learning rate log-uniform 0.02-0.15, l2 1-20; LightGBM trees {300, 600, 1200}, leaves {7, 15, 31, 63},
+   learning rate log-uniform 0.01-0.1, column share 0.3-1, minimum leaf {5, 20, 50}; ExtraTrees 300 trees, depth {8, 12, 20, none},
+   features {sqrt, 0.3, 0.6, 1.0}, minimum leaf {1, 2, 5}; SVR C log-uniform 0.5-200, gamma scale x log-uniform 0.05-5, epsilon
+   {0.02, 0.05, 0.1}. FF-TabPFN stays untuned. If one KADID-10k split needs more than 1.2 h, 8 configurations there (decided on time alone).
+E7 Controls (`code/controls.py`, log kept in results/logs): (i) kadid10k split 0 and tid2013 split 0: test labels replaced by NaN
+   before anything is fitted; FF-TabPFN, TabICL and the 17 conventional heads are refitted and compared with the stored predictions;
+   (ii) training labels permuted (seed 0) on the same two splits: test |SROCC| expected near 0; (iii) batch independence of FF-TabPFN on
+   live split 0 and tid2013 split 0: test rows predicted together, one by one and in shuffled order, largest absolute difference;
+   (iv) nested selection: the choice among the recorded designs repeated with the inner folds of each split only.
+E8 CLIP activation, sensitivity only (GPU about 3 h). The OpenAI CLIP weights were run with GELU instead of QuickGELU (features.py
+   loads ViT-L-14 / ViT-B-16 'openai' without force_quick_gelu). `code/extract_clipq.py` re-extracts the clip group (11 scalars, image
+   and text embeddings) with force_quick_gelu=True for the five databases into new files; FF-TabPFN and TabICL are fitted on the 119
+   features with these columns replaced (final fits, splits 0-9). Both variants are reported whatever the change. The as-run features
+   stay those of every model. If a database mean moves by more than 0.002 SROCC, this is said in the main text and the authors decide in
+   writing, before any further run, whether the pipeline is repeated.
+E9 Same-split TOPIQ-FR on TID2013, CSIQ and LIVE (GPU up to about 15 h for a; baseline only, never part of a model).
+   (a) PRIMARY: initialised from the PIPAL checkpoint, stem and first stage frozen, 320 crops, batch 8, all other settings the
+   net_head.py defaults = the KADID-10k baseline of the fifth stage. Epochs: tid2013 6 or 20; csiq and live 20 or 60, chosen per
+   database by the mean SROCC over the three inner folds of split 0 (`--inner-only`); a difference below 0.0005 -> the larger number.
+   This choice can only favour the baseline (training references of split 0 are test references of other splits). Then one network
+   per split on all training references (`--test-only`, seed 100*s+9), applied once per image, scored once.
+   (b) the same with the released KADID-10k checkpoint as initialisation and the epochs chosen in (a), for tid2013 first, then csiq and
+   live if time allows (decided by time alone); it is compared with RCME-Aux, which also uses KADID-10k labels.
+   Order: tid2013, csiq, live. Paired tests FF-TabPFN - (a) and RCME-Aux - (b), Holm over the databases. The retrained values are
+   printed next to the published TOPIQ-FR values as a check of the retraining.
+E10 Matched TOPIQ-FR on KADID-10k (GPU about 10 h, `code/topiq_split.py`): per split three TOPIQ-FR networks, one on each pair of the
+   three inner folds (as fr_split.py), settings of the fifth stage, seeds 1000+100*s+f; test prediction = mean of the three networks,
+   each averaged over the image and its mirror image. Stored: each network's test predictions with and without mirror. Reported:
+   single network (fifth stage), three without mirror, three with mirror; paired tests against FF-TabPFN, the ConvNeXt-T networks and
+   RCME-Net.
+E11 Label efficiency against a fine-tuned network (GPU about 7 h, `code/label_scarcity_net.py`): kadid10k, ten splits, the reference
+   subsets of label_scarcity.py (10, 25, 50 %); TOPIQ-FR from PIPAL, freeze 2, 320 crops, exactly 3,000 steps for every subset, seed
+   100*s+9, applied once per image; 100 % = the fifth-stage baseline. No selection.
+E12 PIPAL: not started. It needs the owner's approval of a 5.84 GB download; its protocol will be written here before the data are opened.
+E13 Measured cost (`code/cost.py`, machine otherwise idle): 20 fixed pairs of KADID-10k and of LIVE, warm-up 5 pairs, median of 3 runs;
+   seconds per pair for every feature group, fitting time, prediction time for 1 and for 155 pairs, peak GPU memory, for FF-TabPFN,
+   RCME, RCME-Aux, RCME-Net, one TOPIQ-FR and the ConvNeXt-T networks.
+E14 FF-TabPFN + networks trained in the split, KADID-10k (CPU): mean with weights 1/2 of tabpfn-base and fs-cnxt-e6-c320, each
+   standardised with the mean and SD of its inner out-of-fold predictions; scored once. It counts as one more model scored on the
+   KADID-10k test references (so far: RCME after stages 1, 2 and 3, RCME-Net, and the baselines TOPIQ-FR and ConvNeXt-T alone).
+E15 KROCC and RMSE for the main rows (in E1).
+
+Order of the GPU runs: E2, E7, E3 (small databases, then kadid10k), E9a tid2013, E8, E9a csiq and live, E10, E9b, E11, E13 at a
+quiet moment. If time runs out, cut in this order: E11, E9b for csiq and live, E10. E1-E4 and E9a are never cut.
+
+### Additions to the eighth stage (written 2026-12-22 20:06; the text above is unchanged, its SHA-256 at 19:51 is kept in the working notes)
+
+Order of the GPU runs, changed for a practical reason only: E9a for tid2013 is queued directly after E2, before E7 and E3, because
+the scripts of E3 and E7 were still being written and reviewed when the GPU became free. No result of the eighth stage was known
+when this was decided (E2 was running; none of its test predictions had been scored).
+
+E16 Descriptive analyses of the main model (CPU, from saved predictions; nothing is selected, every number is reported):
+   (a) SROCC within each distortion type for FF-TabPFN on every database that has type labels: the test predictions of the ten
+   splits are averaged per image (as in the per-type table of the earlier stages) and Spearman's coefficient is computed per type;
+   on TID2013 and KADID-10k also for the E3 sets "pix+dfr+nr+clip+dino" (the five challenge groups) and "all-col", "all-err", so that
+   the effect of the col and err groups per type is measured with the main regressor instead of the CatBoost head.
+   (b) Residuals of FF-TabPFN on training references (inner out-of-fold predictions only, as code/residuals.py): share of the
+   residual variance explained by the mean residual per reference and per distortion type (R^2 and adjusted R^2), for the five
+   databases; correlation of the mean residual per reference with that of the TOPIQ-FR network trained on KADID-10k only, for the
+   databases other than KADID-10k.
+
+E17 Second target outside the development set: LIVE Multiply Distorted (written 2026-12-22 20:12, before any feature of this database is
+   extracted; GPU about 2.5 h, of which about 2 h for retraining the three TOPIQ-FR fold networks of the cross-database model, whose
+   checkpoints are not kept by cross_extra.py). Reason: the statement on transfer rests on VCL@FER alone (23 references, four types).
+   Data: as loaded by datasets.livem(): 14 references (the 15th, "wheel", is in KADID-10k and is left out), 420 distorted images, two
+   parts from two separate rating sessions (blur followed by JPEG; blur followed by noise), DMOS.
+   Earlier use, to be disclosed: sixth stage, the mean of the network parts with saved checkpoints was scored on it once to decide on a
+   candidate network (rejected; ConvNeXt-T + DINOv2 0.9164/0.9232 pooled). It is therefore not untouched. No feature of the
+   descriptor and no tabular model has been computed on it.
+   (a) Transfer, primary: same pipeline as for VCL@FER, unchanged (extract.py, extract_extra.py, extract_err.py 4, extract_more.py,
+   apply_nets.py livem cnxt-e6-c320,dinos-e6-c320; cross_extra.py livem tabpfn | tabicl | net | combine). Reported: RCME-X, its five
+   parts (the TabPFN part is FF-TabPFN fitted on all of KADID-10k), HaarPSI, VSI and the best single feature; SROCC/PLCC pooled over
+   the 420 images (as in the sixth stage) and for each of the two parts separately; bootstrap over the 14 references as in E1(e).
+   Scored once, reported whatever the outcome; no model is changed.
+   (b) Within the database, secondary and noisy (three test references per split): FF-TabPFN and TabICL on the 119 features, ten
+   reference-disjoint 80/20 splits, existing scripts and settings.
+   Place in the GPU order: after E9a for tid2013 and the small databases of E3.
