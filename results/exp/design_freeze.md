@@ -289,3 +289,31 @@ E17 Second target outside the development set: LIVE Multiply Distorted (written 
 Correction (2026-12-22 20:33): the background paragraph of the eighth stage says that FF-TabPFN scores below RCME, RCME-Aux and RCME-Net on all
 four databases. This is true for the models that were the main results before (RCME-Aux on LIVE, CSIQ and TID2013; RCME and RCME-Net
 on KADID-10k), but not for RCME (19 heads, no KADID-10k features) on LIVE: 0.9837 against 0.9843 for FF-TabPFN.
+
+E12 PIPAL as a transfer target (protocol written 2026-12-22 20:39; the download was approved by the owner today and is running; the archive has
+not been opened, no PIPAL image or score has been read, and no PIPAL result exists).
+- Data: the public training part of PIPAL from `pipal.tar` (IQA-PyTorch collection): expected 200 references and 23,200 distorted
+  images of 288 x 288 with Elo-based scores. Counts and the direction of the scores are confirmed on arrival from the files and
+  documentation only. It is not the official test set (its scores are not public); the paper says so. PIPAL was not used at any
+  earlier point of this work; two parts of our models have seen it through released weights, see the exclusion below.
+- Overlap: `check_overlap.py pipal` against KADID-10k before anything is scored; references shared with KADID-10k are removed and
+  their number is reported.
+- Fixed exclusion: everything that has seen PIPAL ratings. That is the feature TOPIQ-FR (PIPAL weights) in group dfr, and the
+  TOPIQ-FR network part (initialised from the PIPAL checkpoint). 118 features remain.
+- Models, fixed now, fitted on KADID-10k only, no PIPAL score used except for the logistic mapping of PLCC:
+  (a) PRIMARY: FF-TabPFN on the 118 features (full KADID-10k as context);
+  (b) TabICL on the same 118 features;
+  (c) the two ConvNeXt-T and DINOv2-S networks trained on KADID-10k (existing checkpoints, as for VCL@FER);
+  (d) RCME-X without the PIPAL parts: equal-weight mean of (a), (b) and the two network parts of (c), each standardised with its
+      KADID-10k out-of-fold statistics.
+- Comparison on the same images: HaarPSI and VSI (no ratings), every single feature of the 118 (reported as a list, the best one
+  named), LPIPS, DISTS, PieAPP and the released TOPIQ-FR trained on KADID-10k where their weights are on disk. Models trained on
+  PIPAL (TOPIQ-FR-PIPAL, AHIQ) are shown only as marked upper references, not as comparisons. Published KADID-10k -> PIPAL values are
+  cited as context only, with their test set named.
+- Report: pooled SROCC, PLCC, KROCC; bootstrap over reference images (10,000 resamples, seed 0) with paired differences of (a) and (d)
+  to HaarPSI and to the best part; SROCC per distortion family if the files of the archive give the family of each image.
+- Subsampling rule, fixed before any score: time the feature extraction on the first 250 pairs. If the rate is above 1.1 s per pair,
+  use the first 100 references of `RandomState(0).permutation(sorted(references))`.
+- Expectation written before the run: SROCC between 0.6 and 0.75, possibly below a single released metric. Whatever the outcome, it is
+  reported in the transfer table and discussed as a limit. Scored once.
+- Place in the queue: after E17 and E3 kadid10k.
