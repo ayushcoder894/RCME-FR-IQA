@@ -390,3 +390,19 @@ Notes (2026-12-22 21:43), before the runs of E12 and E18-E21:
 - E7 (iv), nested selection: the first run stopped after four LIVE splits with a file-access error on Windows (no result was
   reported from it); it is run again with a retry on the file write. Finished units are kept.
 - Feature extraction scripts now pause when the GPU is above 83 degrees C (no effect on values).
+
+E18 result and investigation (2026-12-23 01:29). Result: the mean test SROCC under permuted training scores is not within three standard errors
+of zero: TID2013 +0.120 (SD 0.343, SE 0.034, 100 permutations, 67 positive), KADID-10k +0.233 (SD 0.323, SE 0.065, 25 permutations,
+18 positive). Predictions are nearly constant (mean SD 0.012 and 0.008 of the SD of the scores; R^2 0.002 and 0.004). The test SROCC
+follows the chance correlation between permuted and true training scores (r = 0.76 and 0.77), with a positive intercept (0.115 and
+0.219). As the protocol requires, the cause is investigated before anything is concluded. No test score enters the fit (they are NaN
+in the fitting code, checked by E7 (i)), so the working hypothesis is a property of the model under uninformative labels (for
+example a dependence of the nearly constant prediction on the position of a row in feature space combined with the skew of the
+scores), not a leak. Checks, fixed now, FF-TabPFN on TID2013 split 0 unless stated, 30 seeds each, all outcomes reported:
+(a) training scores replaced by independent Gaussian noise (no relation to any image): if the positive mean stays, it cannot come from
+    the scores;
+(b) permuted training scores with reversed sign: a leak of true scores would keep the sign of the test correlation with the true
+    scores, a property of the model under skewed labels would reverse it;
+(c) permuted scores after a rank-Gaussian transform (no skew);
+(d) the same 100 permutations with ridge regression and ExtraTrees on the 119 features (CPU), which have no pre-training;
+(e) Spearman correlation of the permuted-label predictions with the distance of a test row to the training rows in feature space.
