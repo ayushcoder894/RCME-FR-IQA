@@ -118,3 +118,5 @@ Rule (inner folds only, all 10 splits, `stack_net.py tid2013 intra tabpfn-kad-em
 adopt the network column only if the mean inner-fold SROCC rises by at least 0.0005 and PLCC does not fall. If adopted, score the
 test references once with `--final --out=intranet_fs_tid2013`; otherwise the test references are not scored with it and the
 attempt is reported as rejected.
+- Result (2026-12-22 11:45, inner folds, 10 splits): without network SROCC .9650 / PLCC .9708; with fs-cnxt-e6-c320 .9648 / .9705
+  (network alone ~.929 per fold). Rule not met -> REJECTED; TID2013 test references not scored with it.

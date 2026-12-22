@@ -60,7 +60,8 @@ split of KADID-10k (chosen on training data only, scored once) is better than th
 frozen-feature model (p < 0.001), while the networks alone are not significantly better than the frozen-feature model
 (p = 0.11 / 0.17). A same-split baseline, TOPIQ-FR fine-tuned from its PIPAL checkpoint on each of our ten
 splits (`net_head.py --test-only`), reaches 0.966 / 0.967: the variant beats it on all ten splits (p = 0.002 / 0.001), the
-frozen-feature model on eight of ten (not significant, p = 0.16 / 0.12).
+frozen-feature model on eight of ten (not significant, p = 0.16 / 0.12). The same per-split network recipe applied to TID2013
+lowered the inner-fold score (0.9650 -> 0.9648 SROCC) and was rejected without scoring the test references.
 
 Cross-database, trained on all of KADID-10k and tested without retraining (SROCC / PLCC):
 LIVE 0.975 / 0.958, CSIQ 0.970 / 0.967, TID2013 0.922 / 0.926. This model is the equal-weight mean of TabPFN, TabICL and three
