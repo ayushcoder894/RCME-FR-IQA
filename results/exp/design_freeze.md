@@ -374,3 +374,19 @@ KADID-10k result was seen, not a pre-specified equivalence margin; the tables gi
 E6: the paired differences of each tuned regressor to FF-TabPFN form one Holm family per metric (four regressors x four databases;
 fewer if a regressor is reported as unfinished). If a tuned tree ensemble reaches the four-database mean SROCC of FF-TabPFN, the
 title is changed to one that does not stress the in-context model.
+
+Notes (2026-12-22 21:43), before the runs of E12 and E18-E21:
+- E21, deviation from "scored once": while the script was written, a first test run fitted models (c) ExtraTrees and (d) the support
+  vector regression on real VCL@FER ratings and displayed their scores and those of HaarPSI (e). Models (a) and (b), the subject of
+  E21, were not fitted or scored. The script was then changed so that test runs use synthetic scores. Nothing in the script or the
+  protocol was changed after these scores were seen. The paper states that (c), (d) and (e) were seen once before the final run.
+- E21 (d), "default of E4's grid centre" for k < 3: read as C = 5 and gamma = 1 x scale (the C grid has four values, so there is no
+  unique centre); fixed in the script before any score of (d) at k = 1 or 2 was used for anything.
+- E12, points the protocol left open, fixed now before any PIPAL score is computed: (1) references shared with KADID-10k are removed
+  first, the subsampling rule is applied to the rest; (2) "best part" for the paired difference of FF-TabPFN means the best of the
+  other three parts on PIPAL (chosen on PIPAL scores, so optimistic for that part); (3) the distortion family of an image is inferred
+  from the file-name code and the group sizes in the dataset documentation, and the paper says "inferred"; (4) AHIQ is not computed
+  (about 13 h of GPU time); the released TOPIQ-FR trained on PIPAL is the only marked upper reference.
+- E7 (iv), nested selection: the first run stopped after four LIVE splits with a file-access error on Windows (no result was
+  reported from it); it is run again with a retry on the file write. Finished units are kept.
+- Feature extraction scripts now pause when the GPU is above 83 degrees C (no effect on values).
