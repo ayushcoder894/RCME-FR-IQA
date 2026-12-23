@@ -474,3 +474,28 @@ Literature (two reading reports of today, `.work/audit/v21/`): that TID2013 scor
 - The transfer to the PIPAL training set (E12, not yet scored) will also be given in pool mode. Because point 3 above already looked at single features on these ratings, that number counts as expected, not as a test.
 
 **What is not claimed.** Pool mode is a different inference setting (it needs the pool). No result of pool mode will be put next to a pair-mode result of another paper without that statement. Development continues on the development data named above; the protocol of every final test of the new model will be written here before it is run.
+
+### 2026-12-23 15:27 — Pool-relative ratings: results of E22a, E22b and of the sixth exploration script; pilot P1 fixed before it is run
+
+**Sixth exploration script** (`code/explore/pool_explore5.py`, inner folds only; announced in the entry before). ExtraTrees, pooled SROCC of inner-fold predictions; features X, pool z-scored copies Xz, both together:
+TID2013 (10 splits) .9582, .9654, .9659 (both forms above X in 10 of 10 splits; X with the pool mean of the predictions removed: .9646). CSIQ .9775, .9722, .9773. LIVE .9816, .9774, .9812. KADID-10k (2 splits) .9629, .9624, .9632. So pool-relative copies help where ratings are pool-relative and cost nothing where they are not, when the regressor may choose.
+
+**E22a, run once at 15:22 after commit 43f6498** (`results/exp/stage9/pipal_val_check.json`).
+- 1,000 images, 25 references, 40 images each, all with distortion code 10.
+- (1) Version. PSNR .255 (published: .255 for 2021, .234 for 2022); SSIM .389 (published .340 and .319). Sum of absolute differences .049 against .090, so by the rule the file is the **NTIRE 2021 validation set**. PSNR matches the 2021 value to three decimals; our SSIM (scikit-image on grey levels) is higher than both published values, so SSIM alone would not have decided.
+- (2) Ratio of the SD of the per-reference mean rating to the SD of all ratings: **0.176**. By the reading fixed in advance, the validation ratings are not pool-relative among the 40 released images of a reference; they belong to a larger rated pool.
+- (3) Pool mode: PSNR .255 to .412 (pool mean removed) and .387 (pool z-score); SSIM .389 to .583 and .576. Mean SROCC inside a reference: .379 and .597. No prediction had been made for a ratio of 0.05 or more.
+- Reading, written after the result. The between-pool share of the rating variance is 0.176 squared, about 3 %. The pool means of PSNR and SSIM are mostly effects of the image content. Removing them therefore helps these two metrics although the ratings are not strictly pool-relative. This says nothing yet about a trained model. The published bars on this set are those of the 2021 validation set (best single model that we know: JSPL .874 with extra unlabelled data, .868 without).
+
+**E22b, run once at 15:20 after commit 43f6498** (`results/exp/stage9/pool_transfer.json`). The pair-mode numbers were reproduced exactly (assertion in the script).
+- KADID-10k to TID2013, pooled SROCC, pair mode to pool mode (pool mean removed), change, 95 % interval of the change:
+  FF-TabPFN .9169 to .9363, +.0195 [+.0102, +.0280] (the main number); TabICL .9179 to .9359, +.0180 [+.0086, +.0271]; TOPIQ-FR .9131 to .9357, +.0226 [+.0116, +.0332]; ConvNeXt-T .9189 to .9380, +.0190 [+.0104, +.0268]; DINOv2 ViT-S .9108 to .9314, +.0206 [+.0102, +.0299]; RCME-X .9223 to .9419, +.0196 [+.0103, +.0279]. With the pool z-score: .9367, .9370, .9365, .9382, .9319, .9426.
+- Prediction "positive for every trained head": held (6 of 6). Prediction "positive for every classical metric": **failed for 3 of 14** with the pool mean removed (FSIM −.0047, MS-SSIM −.0012, VSI −.0065; these three gain with the pool z-score: +.0155, +.0267, +.0047). The other 11 gain +.002 to +.034. The four learned single metrics gain +.004 to +.062.
+- Controls. LIVE: all six heads lose, −.0137 to −.0156, as predicted. CSIQ: all six lose, −.0188 to −.0218, as predicted. Single features do not all follow: on LIVE four of 18 gain (PSNR +.049, FFT phase +.008, LPIPS-VGG +.002, TOPIQ-FR +.001), on CSIQ one (PSNR +.007).
+- Against the published value: RCME-X in pool mode has .942 and the single ConvNeXt-T .938; the best published pair-mode value known to us is .921. The wording rule of the entry before applies.
+
+**Pilot P1 (development data only): does training inside pools carry over to a network?** Script `code/pool_pilot.py`.
+- Network and optimiser of `fr_nets.py` (ConvNeXt-T), 2 epochs, crop 256, seed 0. Training: 158 of the 198 PIPAL training references; 40 held out (RandomState(0)). Variants: std (random batches, usual loss), stdp (batches of 2 references x 4 versions, usual loss), pool (same batches, loss on scores and ratings minus their pool mean in the batch), anch (as pool, score = s(D,R) − s(R,R)).
+- Main number: SROCC on KADID-10k in pair mode, pool minus std. Reading fixed now: +.02 or more: the principle carries over, the full design uses it. Between −.01 and +.02: undecided; both variants are run with a second seed before anything is concluded. −.01 or less: it does not carry over to this network; the training claim then rests on the linear result of the entry before, and the design is changed.
+- Side numbers: the 40 held-out PIPAL references in pair and pool mode; stdp separates the effect of the batches from the effect of the loss; anch is kept if it is not more than .005 below pool on KADID-10k.
+- KADID-10k is a development target here. LIVE, CSIQ and TID2013 are not read by the script.

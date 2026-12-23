@@ -1,0 +1,33 @@
+{
+ "images": 1000,
+ "references": 25,
+ "images_per_reference": [
+  40
+ ],
+ "distortion_codes": [
+  "10"
+ ],
+ "ratio_sd_reference_means_to_sd_all": 0.17610822901177467,
+ "metrics": {
+  "psnr": {
+   "pair_srocc": 0.2547583467583468,
+   "pair_plcc": 0.28902426488595967,
+   "centre_srocc": 0.4122187362187363,
+   "z_srocc": 0.3874620154620155,
+   "within_reference_srocc": 0.37943714821763613
+  },
+  "ssim": {
+   "pair_srocc": 0.38866201666201666,
+   "pair_plcc": 0.4239671263044388,
+   "centre_srocc": 0.5834248034248035,
+   "z_srocc": 0.5760096960096961,
+   "within_reference_srocc": 0.597125703564728
+  }
+ },
+ "version_distance": {
+  "NTIRE 2021 validation": 0.048903669903669844,
+  "NTIRE 2022 validation": 0.09042036342036344
+ },
+ "version": "NTIRE 2021 validation",
+ "pool_relative_among_released_images": false
+}
