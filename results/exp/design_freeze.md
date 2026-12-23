@@ -629,3 +629,16 @@ Run once at 17:13, after commit 2c683c1 (`code/pool_size.py`; output `results/ex
 - A trial run of 5 steps (`tq_drygpu`) tries the command out first; it is not a result. If the memory of the laptop GPU does not allow 4 pools x 4 versions at 224, the batch is reduced to 2 x 4 for both runs and that is noted with the result.
 
 **Order on the laptop GPU after P2:** P1c, trial run, P3a, P3b (usual, then within), variant stdp of P1, the three mixed pilots, feature extraction of E12.
+
+### 2026-12-23 18:15 — Results of P2, P1c and P3a (each run once, readings as fixed before)
+
+**P2** (`results/exp/stage9/pool_feats_inner.json`; inner folds, ten splits, TabPFN). Mean pooled SROCC, 119 features against 119 features plus their pool z-scores: TID2013 .9593 against .9620 (+.0027, higher in 10 of 10 splits); CSIQ .9750 against .9749; LIVE .9805 against .9807. By the reading of 15:46 the gain on TID2013 is below .004, so the pool-relative copies do **not** go into the in-context model; on CSIQ and LIVE they cost nothing (inside ±.002). Side numbers: pool mean of the predictions removed, without the copies: TID2013 .9635 (+.0042), CSIQ .9574 (−.018), LIVE .9753 (−.005). Removing the pool mean of the predictions does on TID2013 all that the copies do, and it is the simpler form; it stays the only pool-aware step of the feature model inside a database.
+
+**P1c** (`p1-within`, `results/exp/poolfr/score_p1-within_*.json`).
+- Code check: KADID-10k, pair mode, form s(D, R): .8590, against .8645 of the variant pool of `pool_pilot.py`; inside the .015 fixed in advance. PLCC .8592, pool mode .8688, inside a reference .8790; predicted against rated pool means +.168.
+- Anchor at prediction (not trained): s(D, R) − s(R, R) gives **.8702**, +.0112 over the plain form; predicted against rated pool means +.209. The prediction (not lower) held, and by the reading (gain of at least .005) models trained on pool-relative databases alone are reported with the anchor. On the 40 held-out PIPAL references: pair mode .7662 (anchored .7758), pool mode .8305, inside a reference .8204.
+
+**P3a** (`tq-public`: the public TOPIQ-FR weights trained on PIPAL, through our prediction code, KADID-10k; `results/exp/poolfr/score_tq-public_kadid10k.json`).
+- Code check: pair mode .8945 (PLCC .8956), against .8947 of the stored feature; inside .002. Pool mode .9173, inside a reference .9275; predicted against rated pool means −.02.
+- Anchor: s(D, R) − s(R, R) gives **.9194**, a gain of **+.0249** without any training; predicted against rated pool means +.366. By the reading (gain of at least .010) "public PIPAL weights with the anchor" is a candidate for the final tests; its protocol is written here before LIVE, CSIQ or TID2013 are scored. Of the two mechanisms named in advance this speaks for the additive one: a good part of what the usual loss did to the level of a pool sits in the score that the network gives the reference against itself.
+- What this number is and is not. It is a development number on KADID-10k, one run. It is .025 above the highest value known to us for a PIPAL-trained model on KADID-10k (.895), with the published weights themselves and one extra forward pass per reference. It is not yet a test result.
