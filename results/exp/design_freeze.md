@@ -664,3 +664,18 @@ The differences to the authors' recipe that stay in both arms: batches of whole 
 - Not tried, and named as open: MSE alone in place of smooth L1 plus the correlation term, 32-bit floats in the backbone during training, all 200 references, more than 18 epochs. Whatever gap to the public weights remains is a gap of our training pipeline for this architecture and is reported as such; the anchored public weights (P3a) do not depend on it.
 
 **Order:** the three mixed pilots (first one running), `tq-usual-r18`, `tq-within-e18`, E12.
+
+### 2026-12-24 01:10 — Results of the three mixed pilots (each run once; readings as fixed on 23 December)
+
+Training on 65 KADID-10k references (absolute) and 157 PIPAL references (pool-relative), 2 epochs, seed 0. Development targets: 16 KADID-10k references of split 0 (2,000 rows) and the 40 held-out PIPAL references. SROCC; `results/exp/poolfr/score_mx-*_*.json`.
+
+| run | KADID-10k pair | KADID-10k inside a reference | KADID-10k predicted against rated pool means | PIPAL pair | PIPAL pool | PIPAL inside a reference |
+|---|---|---|---|---|---|---|
+| `mx-usual-a0` (usual loss) | .9571 | .9673 | +.056 | .8099 | .8217 | .8119 |
+| `mx-split-a0` (split loss) | .9613 | .9663 | +.548 | .7558 | .8262 | .8179 |
+| `mx-split-a1` (split loss, anchor: the approved design) | .9595 | .9655 | +.469 | .7590 | .8240 | .8159 |
+
+- **Go for the large runs:** `mx-split-a1` is not below `mx-usual-a0` on KADID-10k in pair mode (+.0024) nor on PIPAL in pool mode (+.0023). The condition (not more than .010 below) holds.
+- **Anchor:** `mx-split-a1` is .0018 below `mx-split-a0` on KADID-10k; inside the .005 fixed in advance, so the anchor stays in the main model. In this pilot it brings no gain of its own (the differences of all three runs on KADID-10k are within .005, one seed).
+- **Predictions:** all three held. PIPAL in pair mode: usual .8099 above split .7558/.7590 (the usual loss also fits the equal pool means; the split loss leaves the level of a PIPAL pool free, and in pair mode on PIPAL that level counts against it). PIPAL in pool mode: within .005. KADID-10k: within .010.
+- **Level check, the clearest difference:** on the KADID-10k development references the predicted pool means follow the rated ones with +.55 / +.47 under the split loss and +.06 under the usual loss, with the same data and batches. In joint training the usual loss on the PIPAL part flattens the levels that the KADID-10k part teaches; the split loss keeps them. On these 16 references this is worth little in SROCC (+.002 to +.004), because ordering inside a reference dominates there. Whether it is worth more on other databases is what the final test F2 has to show; as stated before the run, no choice between the losses is made from these pilots.
