@@ -2,10 +2,12 @@
 
 python poolfr.py train --data=pipal:rel[,kadid10k:abs,...] [--loss=split|usual|within] [--anchor=1] [--bb=cnxt] [--epochs=6]
        [--crop=256] [--pools=2] [--per=4] [--seed=0] [--holdout=pipal:40] [--split=tid2013:3] [--predict=kadid10k,live]
-       [--lr=3e-4] [--lr_bb=3e-5] [--lr_j=10*lr] [--tag=name] [--overwrite=1]
+       [--lr=3e-4] [--lr_bb=3e-5] [--lr_j=10*lr] [--wd=0.02] [--tag=name] [--overwrite=1]       (--bb=topiq: the TOPIQ-FR network)
 python poolfr.py predict <tag> <db,db,...>     scores of further databases from the saved weights (no rating is read)
 python poolfr.py score <tag> <db> [--final]    reads the ratings of <db>; see the guard in score()
-python poolfr.py selftest                      checks of the parts on the CPU (no training)
+python poolfr.py selftest [topiq]              checks of the parts on the CPU (no training)
+python poolfr.py adopt <tag> cfanet_fr_pipal_res50    the public TOPIQ-FR weights as a run, for predict and score (--bb=topiq trains
+                                               the same architecture from ImageNet weights)
 
 Terms. A pool is the set of distorted versions of one reference image in a database. A database is 'abs' when its ratings are on
 one scale for all pools (LIVE, CSIQ, KADID-10k) and 'rel' when every pool has the same mean rating by the way the ratings were
@@ -61,8 +63,9 @@ DRY = int(os.environ.get('POOLFR_DRY', 0))  # > 0: that many steps per epoch and
 PIPAL_DROP = ('A0028', 'A0218')  # the photographs of KADID-10k I71 and I38: never loaded
 SHARED = {'pipal': ('A0165',)}  # 26 consistent keypoints with CSIQ aerial_city: never trained on
 NOT_TOGETHER = [{'tid2013', 'live'}]  # both hold Kodak photographs: one is not trained on when the other is predicted
-KNOWN = ('data', 'loss', 'anchor', 'bb', 'epochs', 'crop', 'pools', 'per', 'seed', 'lr', 'lr_bb', 'lr_j', 'holdout', 'split',
+KNOWN = ('data', 'loss', 'anchor', 'bb', 'epochs', 'crop', 'pools', 'per', 'seed', 'lr', 'lr_bb', 'lr_j', 'wd', 'holdout', 'split',
          'predict', 'tag', 'overwrite')
+PUBLIC = {'cfanet_fr_pipal_res50': [('pipal', 'rel')], 'cfanet_fr_kadid_res50': [('kadid10k', 'abs')]}  # public TOPIQ-FR weights: trained on
 
 
 def load_db(name):
@@ -119,6 +122,66 @@ class PoolFRNet(FRNet):
             s = s - self.compare(Tr, Tr).repeat_interleave(per)
         return s
 
+    def rep(self, T, n):
+        """The tokens of one reference for n distorted images."""
+        return [(v.expand(n, -1, -1), p.expand(n, -1, -1)) for v, p in T]
+
+
+class PoolTOPIQ(nn.Module):
+    """The TOPIQ-FR network (class CFANet of the pyiqa package, ResNet50) with the same two halves as PoolFRNet. Without `weights`
+    the backbone starts from ImageNet and the rest is new; with weights='cfanet_fr_pipal_res50' the public weights trained on PIPAL
+    are loaded. compare() repeats CFANet.forward_cross_attention after the backbone step by step; `selftest topiq` checks that both
+    give the same score. As in the TOPIQ code the batch norm of the backbone is fixed."""
+
+    def __init__(self, weights=None):
+        super().__init__()
+        from pyiqa.archs.topiq_arch import CFANet
+        c = CFANet(semantic_model_name='resnet50', model_name=weights or 'cfanet_fr_pipal_res50', backbone_pretrain=weights is None,
+                   use_ref=True, pretrained=weights is not None)
+        self.bb = c.semantic_model
+        del c.semantic_model
+        self.cfa = c
+        self.train(False)
+
+    def train(self, mode=True):
+        super().train(mode)
+        self.bb.eval()
+        return self
+
+    def tokens(self, x):
+        return self.bb(self.cfa.preprocess(x))
+
+    def compare(self, Fd, Fr):
+        c = self.cfa
+        th, tw = Fd[-1].shape[2:]
+        pos = torch.cat((c.h_emb.repeat(1, 1, 1, c.w_emb.shape[3]), c.w_emb.repeat(1, 1, c.h_emb.shape[2], 1)), 1)
+        toks = []
+        for i in reversed(range(len(Fd))):
+            diff = c.dist_func(Fd[i], Fr[i])
+            f = torch.cat([Fd[i], Fr[i], diff], 1) * c.weight_pool[i](diff)
+            if f.shape[2] > th and f.shape[3] > tw:
+                f = F.adaptive_avg_pool2d(f, (th, tw))
+            pe = F.interpolate(pos, size=f.shape[2:], mode='bicubic', align_corners=False).flatten(2).permute(2, 0, 1)
+            toks.append(c.sa_attn_blks[i](c.dim_reduce[i](f).flatten(2).permute(2, 0, 1) + pe))
+        q = toks[0]
+        for i in range(len(toks) - 1):
+            q = c.attn_blks[i](q, toks[i + 1])
+        z = c.attn_pool(q).mean(0).float()
+        with torch.autocast(z.device.type, enabled=False):
+            return c.score_linear(z).view(-1)
+
+    def pool_scores(self, d, r, per, anchor):
+        n = len(d)
+        T = self.tokens(torch.cat([d, r]))
+        Td, Tr = [f[:n] for f in T], [f[n:] for f in T]
+        s = self.compare(Td, [f.repeat_interleave(per, 0) for f in Tr])
+        if anchor:
+            s = s - self.compare(Tr, Tr).repeat_interleave(per)
+        return s
+
+    def rep(self, T, n):
+        return [f.expand(n, -1, -1, -1) for f in T]
+
 
 class Judge(nn.Module):
     """Offset and scale between q and the standardised ratings of each database: p = a + b * q. The first database gives the unit
@@ -136,9 +199,9 @@ class Judge(nn.Module):
 
 
 class Model(nn.Module):
-    def __init__(self, bb, n_db, anchor=0, a0=None):
+    def __init__(self, bb, n_db, anchor=0, a0=None, weights=None):
         super().__init__()
-        self.net, self.judge = PoolFRNet(bb), Judge(n_db, anchor, a0)
+        self.net, self.judge = PoolTOPIQ(weights) if bb == 'topiq' else PoolFRNet(bb), Judge(n_db, anchor, a0)
 
 
 def corr_loss(p, t):
@@ -273,7 +336,7 @@ def train(cfg):
     jd = list(model.judge.parameters())
     assert len(bb) + len(hd) + len(jd) == len(list(model.parameters()))
     opt = torch.optim.AdamW([dict(params=bb, lr=cfg['lr_bb']), dict(params=hd, lr=cfg['lr']), dict(params=jd, lr=cfg['lr_j'], weight_decay=0.0)],
-                            weight_decay=0.02)
+                            weight_decay=cfg.get('wd', 0.02))
     steps = len(epoch_plan(by_ref, per, pools, np.random.default_rng(0)))
     steps = min(steps, DRY) if DRY else steps
     total = cfg['epochs'] * steps
@@ -335,7 +398,7 @@ def predict(net, items, anchor, bs=8):
                 for a in range(0, len(js), bs):
                     part = js[a:a + bs]
                     Td = net.tokens(to_dev([got[j][0] for j in part]))
-                    s = net.compare(Td, [(v.expand(len(part), -1, -1), p.expand(len(part), -1, -1)) for v, p in Tr])
+                    s = net.compare(Td, net.rep(Tr, len(part)))
                     out[[rows[j] for j in part]] = (s - srr if anchor else s).cpu().numpy()
             rr[[rows[j] for j in js]] = float(srr)
         if COOL and n % 3 == 2:
@@ -364,7 +427,7 @@ def judge(q, g, mode='pool', lam=1.0, mu=None):
 def tag_of(cfg):
     d = '+'.join(f'{n}_{k}' for n, k in cfg['data'])
     h = ''.join(f'-ho{n}{v}' for n, v in cfg['holdout'].items()) + ''.join(f'-sp{n}{v}' for n, v in cfg['split'].items())
-    extra = ''.join(f'-{k.replace("_", "")}{cfg[k]:g}' for k, v in (('lr', 3e-4), ('lr_bb', 3e-5), ('lr_j', 10 * cfg['lr'])) if cfg[k] != v)
+    extra = ''.join(f'-{k.replace("_", "")}{cfg[k]:g}' for k, v in (('lr', 3e-4), ('lr_bb', 3e-5), ('lr_j', 10 * cfg['lr']), ('wd', 0.02)) if cfg[k] != v)
     return f'{d}{h}-{cfg["loss"]}{"-anch" if cfg["anchor"] else ""}-{cfg["bb"]}-e{cfg["epochs"]}-c{cfg["crop"]}-p{cfg["pools"]}x{cfg["per"]}{extra}-s{cfg["seed"]}'
 
 
@@ -522,6 +585,42 @@ def selftest():
     print('SELFTEST PASSED')
 
 
+def selftest_topiq():
+    """The split form of the TOPIQ network against the class of the pyiqa package, with the public PIPAL weights, random images, CPU."""
+    from pyiqa.archs.topiq_arch import CFANet
+    torch.manual_seed(0)
+    ref = CFANet(semantic_model_name='resnet50', model_name='cfanet_fr_pipal_res50', use_ref=True, pretrained=True).eval()
+    net = PoolTOPIQ('cfanet_fr_pipal_res50').eval()
+    pools, per = 2, 3
+    d, r = torch.rand(pools * per, 3, 160, 224), torch.rand(pools, 3, 160, 224)
+    with torch.no_grad():
+        a = net.pool_scores(d, r, per, False)
+        b = ref(d, r.repeat_interleave(per, 0)).view(-1)
+        c = net.pool_scores(r.repeat_interleave(per, 0), r, per, True)
+        e = net.compare(net.rep(net.tokens(d[:1]), 3), net.rep(net.tokens(r[:1]), 3))
+    print(f'1. pool scores equal the scores of the pyiqa class: max difference {float((a - b).abs().max()):.2e} (scores {np.round(a.tolist(), 4).tolist()})')
+    print(f'2. anchored score of a reference against itself: max |q| {float(c.abs().max()):.2e}; repeated tokens give one score: {float((e - a[0]).abs().max()):.2e}')
+    assert float((a - b).abs().max()) < 1e-5 and float(c.abs().max()) < 1e-5 and float((e - a[0]).abs().max()) < 1e-5
+    model = Model('topiq', 2, 1, [1.5, 2.0])
+    model.train()
+    bn = [m.training for m in model.net.bb.modules() if isinstance(m, nn.BatchNorm2d)]
+    n_bb = sum(p.numel() for n, p in model.named_parameters() if n.startswith('net.bb.') and p.requires_grad)
+    n_hd = sum(p.numel() for n, p in model.named_parameters() if n.startswith('net.cfa.') and p.requires_grad)
+    print(f'3. training mode: {len(bn)} batch-norm layers of the backbone, in training mode {sum(bn)}; trainable parameters backbone {n_bb / 1e6:.1f} M, rest {n_hd / 1e6:.1f} M')
+    assert not any(bn) and all(n.startswith(('net.bb.', 'net.cfa.', 'judge.')) for n, _ in model.named_parameters())
+    q = model.net.pool_scores(d, r, per, True)
+    t = torch.randn(pools * per)
+    ja, jb = model.judge(torch.tensor([0, 1]))
+    loss_fn(q, t, ja, jb, torch.tensor([0.0, 1.0]), pools, per).backward()
+    g = [n for n, p in model.named_parameters() if p.requires_grad and p.grad is None]
+    print(f'4. one backward pass with the split loss: parameters without a gradient {len(g)} {g[:4]}')
+    w = PoolTOPIQ()
+    same = all(torch.equal(x, y) for x, y in zip(w.cfa.score_linear.parameters(), net.cfa.score_linear.parameters()))
+    print(f'5. without weights the comparison part is new (differs from the public weights): {not same}')
+    assert not same
+    print('SELFTEST TOPIQ PASSED')
+
+
 def parse(argv):
     bad = [x for x in argv if not (x.startswith('--') and '=' in x and x[2:].split('=', 1)[0] in KNOWN)]
     assert not bad, f'not understood: {bad} (options are --name=value with name in {KNOWN})'
@@ -531,7 +630,7 @@ def parse(argv):
     cfg = dict(data=[tuple(a.split(':')) for a in o['data'].split(',')], loss=o.get('loss', 'split'), anchor=int(o.get('anchor', 1)),
                bb=o.get('bb', 'cnxt'), epochs=int(o.get('epochs', 6)), crop=int(o.get('crop', 256)), pools=int(o.get('pools', 2)),
                per=int(o.get('per', 4)), seed=int(o.get('seed', 0)), lr=lr, lr_bb=float(o.get('lr_bb', 3e-5)),
-               lr_j=float(o.get('lr_j', 10 * lr)), holdout=pairs(o.get('holdout', '')), split=pairs(o.get('split', '')))
+               lr_j=float(o.get('lr_j', 10 * lr)), wd=float(o.get('wd', 0.02)), holdout=pairs(o.get('holdout', '')), split=pairs(o.get('split', '')))
     names = [n for n, *_ in cfg['data']]
     assert all(len(x) == 2 and x[0] in LOADERS and x[1] in ('abs', 'rel') for x in cfg['data']) and len(set(names)) == len(names), '--data=db:abs|rel,...'
     assert cfg['loss'] in ('split', 'usual', 'within') and cfg['anchor'] in (0, 1)
@@ -546,7 +645,19 @@ if __name__ == '__main__':
     os.makedirs(CKPT, exist_ok=True)
     if cmd == 'selftest':
         DEV = 'cpu'
-        selftest()
+        selftest_topiq() if sys.argv[2:] == ['topiq'] else selftest()
+    elif cmd == 'adopt':  # public weights in the form of a training run, so that predict and score work on them
+        tag, weights = sys.argv[2], sys.argv[3]
+        assert weights in PUBLIC and not tag.startswith('dry-')
+        files = [os.path.join(OUT, tag + '.json'), os.path.join(OUT, tag + '.npz'), os.path.join(CKPT, tag + '.pt')]
+        assert not any(os.path.exists(f) for f in files), f'{tag} exists already'
+        cfg = dict(data=PUBLIC[weights], loss='usual', anchor=0, bb='topiq', epochs=0, crop=0, pools=0, per=0, seed=0, lr=0.0, lr_bb=0.0, lr_j=0.0,
+                   wd=0.0, holdout={}, split={}, public=weights, run=time.strftime('%Y%m%d-%H%M%S-') + os.urandom(3).hex())
+        model = Model('topiq', 1, 0, weights=weights)
+        torch.save(model.state_dict(), files[2])
+        _, _, _, key, _, hd = gather(cfg['data'], {}, {})
+        json.dump(dict(cfg, tag=tag, held=held_hash(key, hd), judge=dict(a=[0.0], b=[1.0]), time=time.strftime('%Y-%m-%d %H:%M:%S')), open(files[0], 'w'), indent=1)
+        print(f'{tag}: public weights {weights} (trained by their authors on {PUBLIC[weights][0][0]}; no row of it is held out)', flush=True)
     elif cmd == 'train':
         cfg, o = parse(sys.argv[2:])
         tag = ('dry-' if DRY else '') + o.get('tag', tag_of(cfg))
