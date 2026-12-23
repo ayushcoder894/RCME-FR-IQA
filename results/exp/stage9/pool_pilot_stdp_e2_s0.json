@@ -1,0 +1,19 @@
+{
+ "variant": "stdp",
+ "epochs": 2,
+ "crop": 256,
+ "seed": 0,
+ "train_rows": 18328,
+ "pipal_dev": {
+  "pair_srocc": 0.8176411935709151,
+  "pair_plcc": 0.8392106333923435,
+  "pool_srocc": 0.8263825230312657,
+  "within_srocc": 0.8153181295729925
+ },
+ "kadid10k": {
+  "pair_srocc": 0.8194133597895069,
+  "pair_plcc": 0.7984874544055757,
+  "pool_srocc": 0.8488715217125843,
+  "within_srocc": 0.8590761796198303
+ }
+}
