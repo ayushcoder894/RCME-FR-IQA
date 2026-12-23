@@ -406,3 +406,20 @@ scores), not a leak. Checks, fixed now, FF-TabPFN on TID2013 split 0 unless stat
 (c) permuted scores after a rank-Gaussian transform (no skew);
 (d) the same 100 permutations with ridge regression and ExtraTrees on the 119 features (CPU), which have no pre-training;
 (e) Spearman correlation of the permuted-label predictions with the distance of a test row to the training rows in feature space.
+
+### 2026-12-23 14:20 — E18 investigation: outcome of checks (a)–(e)
+
+All five checks were fixed in the entry of 01:35 before they were run. TID2013, split 0. Results (`results/exp/stage8/perm_null_check.json`):
+
+| Check | n | Mean test SROCC | SE | Positive |
+|---|---|---|---|---|
+| E18 itself: permuted ratings, TabPFN | 100 | +0.120 | 0.034 | 67 |
+| (a) Gaussian noise as ratings, TabPFN | 30 | +0.128 | 0.061 | 19 |
+| (b) permuted ratings with reversed sign, TabPFN | 30 | +0.136 | 0.073 | 20 |
+| (c) permuted ratings, rank-Gaussian transformed, TabPFN | 30 | +0.167 | 0.074 | 21 |
+| (d) permuted ratings, ridge | 100 | −0.006 | 0.014 | 53 |
+| (d) permuted ratings, ExtraTrees | 100 | +0.023 | 0.013 | 57 |
+
+(e) Stored E18 predictions against the mean distance to the 10 nearest training rows: mean Spearman −0.204 (SE 0.029, 26 of 100 positive); mean prediction over permutations against distance −0.648; distance against true rating −0.579; mean prediction against true rating +0.417.
+
+Reading, written after the results. The positive mean does not depend on the content of the training ratings: it is the same size with pure noise and, decisive for the leak question, with reversed ratings. Information from test ratings that reached the model would change sign under (b); it does not. Ridge shows no shift and ExtraTrees a small one. With uninformative ratings TabPFN predicts slightly lower values (SD of predictions about 0.012 against a rating SD near 1.2) for rows far from the training rows, and on TID2013 such rows are the strongly distorted images. The shift is therefore a property of this regressor under uninformative ratings, not a path from test ratings to predictions. The pre-fixed limit of E18 (mean within 3 SE of zero) was not met and is reported as not met. Limits of this investigation: one database and one split for (a)–(c), 30 repetitions each, none of the three means alone is beyond 3 SE; the distance explanation in (e) is a correlation and was formed after seeing E18. Nothing else in the paper is changed by this.
