@@ -694,3 +694,26 @@ Training on 65 KADID-10k references (absolute) and 157 PIPAL references (pool-re
 `tq-within-e18`, started again at 09:03, ended at 12:05 after step 15,000 of 20,484 with a memory error of the laptop (numpy could not allocate 2.3 MiB; main memory and page file were used up; the cause outside this process is not known). Again no weights, no predictions, nothing scored.
 Change of `code/poolfr.py`, made because of this and for the rented machine: after every full epoch the state (weights, moving average, optimiser, schedule, both random generators) is written to `results/ckpt/poolfr/<tag>.resume`; a run started again with the same settings goes on from there, and the run file notes it (`resumed`). The file is removed when the run is complete. Checked on the CPU: a trial stopped after epoch 2 of 3 went on at step 6 and finished. A run that goes on is not bit-identical to an unbroken one (the order of the batches is the same; GPU arithmetic is not reproducible to the last bit in either case).
 The run is started a third time (job `tq_within18d`), now from the beginning with saving, and with up to four attempts that go on from the saved state. Command, settings and reading are unchanged.
+
+### 2026-12-24 16:23 — Result of P3b (run once; third start, unbroken, 3.9 hours)
+
+TOPIQ-FR architecture, PIPAL, 18 epochs, seed 0; SROCC; `results/exp/poolfr/score_tq-*-e18_*.json`.
+
+| run | KADID-10k pair, s(D,R) | KADID-10k pair, s(D,R) − s(R,R) | KADID-10k pool mode | KADID-10k inside a reference | predicted against rated pool means (plain / anchored) | PIPAL held out: pair / pool / inside |
+|---|---|---|---|---|---|---|
+| `tq-usual-e18` (usual loss) | .8501 | .8676 | .8718 | .8832 | −.243 / −.063 | .8148 / .8246 / .8159 |
+| `tq-within-e18` (loss inside pools) | **.8151** | **.8928** | .8963 | .9057 | −.019 / +.034 | .6180 / .8299 / .8218 |
+| public weights (their authors' training) | .8945 | .9194 | .9173 | .9275 | −.02 / +.366 | — |
+
+**Main number, read by the rule fixed on 23 December 17:19:** `tq-within` minus the better usual-loss run, KADID-10k, pair mode, both without the anchor: .8151 − .8501 = **−.035**. That is below −.01: by the rule, the loss inside pools does **not** carry over to this architecture in the form that was registered (score s(D, R), no anchor). This is the result of P3b and it is reported as such.
+
+**Side numbers, as named in advance (untrained anchor, pool mode, level check), and what they show.**
+- Inside a KADID-10k reference the loss inside pools is better by +.022 (.9057 against .8832), and in pool mode by +.025. The loss is not what fails; the level of the plain score is. With the loss inside pools nothing trains the part of s(D, R) that depends on the reference alone, and in this architecture (cross-attention over features of both images, 12.5 M new parameters) that untrained part is large: the plain score loses .09 against the same weights in pool mode. On the held-out PIPAL references the same is seen (pair .6180, pool .8299).
+- The anchor removes most of it: s(D, R) − s(R, R) gives .8928, +.078 over the plain form of the same weights (sixth model in which the untrained anchor gains; by the reading of P1c the model is reported with it). Anchored against anchored, the loss inside pools is +.025 above the usual loss (.8928 against .8676), and +.043 above the usual loss in its plain form. **These two differences were not the registered main number** and are not presented as a passed test. They are the hypothesis of the final test F1.
+- In the ConvNeXt-T network of P1 the plain form did not show this (plain .8590/.8645 against .8383): its score is built from differences of features, so the reference-only part is small by construction. The registered form of P3b did not allow for an architecture without that property. That is a fault of the pilot's design, found by the pilot.
+- Against the public weights: the anchored `tq-within-e18` (.8928) is at the level of the unanchored public weights (.8945) and .027 below the anchored public weights (.9194). Our training of this architecture stays weaker than its authors' (baseline gap .044), in both arms.
+
+**Consequences for the design (fixed here, before any further run).**
+1. For a model trained with the loss inside pools (alone, or on the pool-relative part of joint training) the score is defined as q = s(D, R) − s(R, R). The anchor is part of the model, not an option; a plain s(D, R) of such a model has an untrained level and is not a meaningful score.
+2. The final test F1 compares, for each architecture, usual loss against loss inside pools, each in the form its design prescribes (usual: s(D, R), as published models are used; inside pools: anchored), and reports the anchored form of the usual loss beside it, three seeds. Its protocol is still to be written before any scoring of LIVE, CSIQ or TID2013.
+3. Open question for a further pilot (to be fixed in its own entry before it is run): training **with** the anchor in the loss (`--anchor=1`) on PIPAL alone changes nothing (s(R, R) cancels inside a pool); a term that trains the level of s(R, R) is only present in joint training with an absolute database. So the PIPAL-only arm relies on the untrained anchor, the mixed arm trains it.
