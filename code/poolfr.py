@@ -311,7 +311,7 @@ def held_hash(key, held):
     return hashlib.sha1('|'.join(sorted(set(key[held].tolist()))).encode()).hexdigest()[:16]
 
 
-def train(cfg):
+def train(cfg, resume=None):
     torch.manual_seed(cfg['seed'])
     rng = np.random.default_rng(cfg['seed'])
     spec = cfg['data']
@@ -344,9 +344,19 @@ def train(cfg):
     ema = copy.deepcopy(model).eval()
     ep_, np_ = list(ema.parameters()), list(model.parameters())
     pairs = N.Pairs(items)
-    step, t0 = 0, time.time()
+    step, t0, ep0 = 0, time.time(), 0
+    same = {k: v for k, v in cfg.items() if k != 'run'}
+    if resume and os.path.exists(resume):  # a run that was broken off goes on after its last full epoch
+        ck = torch.load(resume, map_location=DEV, weights_only=False)
+        assert ck['cfg'] == json.loads(json.dumps(same)) and ck['steps'] == steps, 'the saved state belongs to other settings'
+        model.load_state_dict(ck['model']); ema.load_state_dict(ck['ema']); opt.load_state_dict(ck['opt']); sched.load_state_dict(ck['sched'])
+        rng.bit_generator.state = ck['rng']
+        torch.set_rng_state(ck['torch_rng'])
+        step, ep0 = ck['step'], ck['ep']
+        cfg['resumed'] = cfg.get('resumed', []) + [dict(after_epoch=ep0, run_before=ck['run'])]
+        print(f'  goes on after epoch {ep0} (step {step}) of run {ck["run"]}', flush=True)
     print(f'  {len(idx)} training rows in {len(by_ref)} pools, {steps} steps per epoch, {total} steps; offsets start at {np.round(a0, 3).tolist()}', flush=True)
-    for ep in range(cfg['epochs']):
+    for ep in range(ep0, cfg['epochs']):
         model.train()
         plan = epoch_plan(by_ref, per, pools, rng)[:steps]
         for rows, d, r in batches(pairs, plan, cfg['crop'], rng):
@@ -369,6 +379,13 @@ def train(cfg):
             k = min(0.998, step / (step + 20))
             with torch.no_grad():
                 torch._foreach_lerp_(ep_, np_, 1 - k)
+        if resume and ep + 1 < cfg['epochs']:
+            torch.save(dict(cfg=json.loads(json.dumps(same)), steps=steps, model=model.state_dict(), ema=ema.state_dict(), opt=opt.state_dict(),
+                            sched=sched.state_dict(), rng=rng.bit_generator.state, torch_rng=torch.get_rng_state(), step=step, ep=ep + 1,
+                            run=cfg['run']), resume + '.tmp')
+            os.replace(resume + '.tmp', resume)
+            if os.environ.get('POOLFR_STOP_AFTER') == str(ep + 1):
+                raise SystemExit(f'stopped after epoch {ep + 1} (POOLFR_STOP_AFTER)')
     peak = torch.cuda.max_memory_allocated() / 1e9 if DEV == 'cuda' else 0
     print(f'  trained {total} steps in {time.time() - t0:.0f}s, peak {peak:.1f} GB', flush=True)
     with torch.no_grad():
@@ -674,8 +691,11 @@ if __name__ == '__main__':
         print(f'{tag} (run {cfg["run"]})', flush=True)
         if DEV == 'cuda' and 'MEM_FRACTION' in os.environ:
             torch.cuda.set_per_process_memory_fraction(float(os.environ['MEM_FRACTION']))
-        model, info, held = train(cfg)
+        state = os.path.join(CKPT, tag + '.resume')  # state after the last full epoch; removed when the run is complete
+        model, info, held = train(cfg, state)
         torch.save(model.state_dict(), files[2])
+        if os.path.exists(state):
+            os.remove(state)
         json.dump(dict(cfg, tag=tag, **info, time=time.strftime('%Y-%m-%d %H:%M:%S')), open(files[0], 'w'), indent=1)
         print(f'  judgement: offsets {np.round(info["judge"]["a"], 3).tolist()}, scales {np.round(info["judge"]["b"], 3).tolist()}', flush=True)
         predict_dbs(model, cfg, todo, tag, held)
