@@ -5,6 +5,8 @@
 # bash code/server/run_features.sh score   scores F3 once
 # bash code/server/run_features.sh f4prep  five metrics on KADID-10k (GPU) and the check of this machine on 100 CSIQ pairs; no rating
 # bash code/server/run_features.sh f4      the measurement F4, once (CPU); needs the scores of F1, F2 and F3
+# bash code/server/run_features.sh f5      self-test, AHIQ on four databases (GPU), feature models fitted on TID2013 (GPU); nothing is scored
+# bash code/server/run_features.sh f5score scores F5 once, after run_f5.sh is complete as well
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$RCME_ROOT"
@@ -23,5 +25,7 @@ case "${1:-}" in
   f4prep) "$PY" code/pool_effect.py selftest; "$PY" code/pool_effect.py directions
     "$PY" code/extract_more.py csiq 100; "$PY" code/extract_more.py kadid10k; "$PY" code/pool_effect.py mor ;;
   f4) OMP_NUM_THREADS=1 "$PY" code/pool_effect.py run 2>&1 | tee "$RCME_HOME/logs/f4_pool_effect.log" ;;
-  *) echo "usage: run_features.sh env|f3|score|f4prep|f4"; exit 1 ;;
+  f5) "$PY" code/replication.py selftest; "$P2" code/replication.py features; "$PY" code/replication.py ahiq ;;
+  f5score) "$PY" code/replication.py score 2>&1 | tee "$RCME_HOME/logs/f5_tests.log" ;;
+  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score"; exit 1 ;;
 esac

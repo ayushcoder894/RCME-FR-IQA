@@ -889,3 +889,31 @@ Trained models, as a table without tests: all arms of F1, F2 and F3 and the five
 2. The gain belongs to the form of the fit and not to the in-context regressor. In pair mode with 57 features the trees are above TabPFN in the usual and in the Mundlak form on all four databases (no test registered). The paper must not present TabPFN as the reason. The centred form is at least as good as the Mundlak form in most cells; it was secondary and is reported as such.
 3. Against published values: TabPFN Mundlak is above on LIVE, TID2013 and KADID-10k and below on CSIQ; the trees in the Mundlak form are above on all four. This describes secondary arms of one experiment and is not a selected winner.
 4. A limit that has to stand next to every such sentence: metrics without any training are already higher on two of the targets. HaarPSI has .9683 on LIVE and .9603 on CSIQ, above every PIPAL-trained model of F1 and F3 and above the published values; on TID2013 VSI has .8949, level with the best of them in pair mode. "Above the published PIPAL-trained models" is therefore not "the best metric" on LIVE and CSIQ.
+
+### 2027-01-01 — Protocol of the final test F5 (replication on a second pool-relative training database and a second published network), fixed before any run
+
+**Why.** F1 and F3 rest on one pool-relative training database (PIPAL), and the anchor on weights of others was tested on one network (TOPIQ). A claim about pool-relative ratings needs a second database of that kind and a second network. The owner asked on 1 January to go on with experiments while the evidence for the paper can be made stronger. Nothing is tuned here: settings are those of F1 and F3, only the number of epochs is set so that the smaller database gets a similar number of steps.
+
+**State.** Known while this is written: results of F1, F2, F3; not known: F4. No network of `code/poolfr.py` and no feature model in a pool-aware form has been trained on TID2013 and scored on another database. AHIQ has not been scored by us on any of the four databases. The public TOPIQ weights trained on KADID-10k are known in the plain form (feature `kad_topiq`), not in the anchored one. KADID-10k was a development target for PIPAL-trained models; for models trained on TID2013 it is new.
+
+**Training data.** TID2013, all 25 references, 3,000 rows, pool-relative. Targets CSIQ and KADID-10k in pair mode (no shared photographs found earlier). LIVE is left out because it shares Kodak photographs with TID2013. VCL@FER and LIVE Multiply Distorted stay untouched.
+
+**Arms.**
+- Networks, seeds 1, 2, 3: `f5-tq-usual` (plain), `f5-tq-within` (anchored): TOPIQ-FR architecture, 4 x 4, 60 epochs (about 11,000 steps), otherwise as in F1. `f5-cx-usual` (8 x 1, plain), `f5-cx-within` (2 x 4, anchored): ConvNeXt-T network, 15 epochs (about 5,600 steps), otherwise as in F1.
+- AHIQ (public weights trained on PIPAL, pyiqa, its own 20 crops, the same for both images): s(D, R) and s(D, R) − s(R, R), on LIVE, CSIQ, TID2013 and KADID-10k.
+- Control: public TOPIQ-FR weights trained on KADID-10k (absolute ratings), both forms, on LIVE, CSIQ and TID2013.
+- Feature models fitted on TID2013: usual, Mundlak, centred; trees and TabPFN in the setting of F3; 57 features and the 11 classical metrics; random states 1, 2, 3; pair mode.
+
+**Primary comparisons (four, Holm).** Statistic, bootstrap and the rule for "passed" as in F1.
+- J1: `f5-tq-within` anchored minus `f5-tq-usual` plain, mean of CSIQ and KADID-10k.
+- J2: `f5-cx-within` anchored minus `f5-cx-usual` plain, the same targets.
+- J3: AHIQ anchored minus plain, mean of LIVE and CSIQ.
+- J4: trees, 57 features, Mundlak minus usual, mean of CSIQ and KADID-10k. The trees are taken because F3 showed them above TabPFN; this choice is a consequence of F3 and is written here before F5.
+
+**Secondary** (uncorrected): the anchor and the loss separately, as in F1; AHIQ on TID2013 and KADID-10k; all other feature arms; the control. SROCC, PLCC, SROCC inside a reference, predicted against rated pool means for every arm.
+
+**Predictions written now.** J1 to J4 positive. Control: the anchor changes the KADID-10k-trained network by less than .005 on the mean of LIVE and CSIQ; if it gains more than .010 there, the explanation by pool-relative training ratings is wrong or incomplete, and the paper must say so.
+
+**Reading, fixed now.** A claim is called replicated if its comparison is passed: the complete design by J1 and J2, the anchor on published weights by J3, the pool-aware fit by J4. What is not passed is reported in the same table, and the claim is then limited to PIPAL or to TOPIQ.
+
+**Rules.** As in F1: one scoring after everything is complete (`code/replication.py score`), no repetition because of a result, technical repetitions are named.
