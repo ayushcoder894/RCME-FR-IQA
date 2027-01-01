@@ -761,3 +761,50 @@ Confidence interval and two-sided p value: bootstrap over whole references, draw
 **Predictions written now.** H1, H2 and H3 positive. H1 larger than H2, because the plain score of the TOPIQ architecture carries a larger part that depends on the reference alone. H4 small (below .01) and possibly not passed: in the pilot the split loss repaired the levels of KADID-10k but gained only .002 to .004 in SROCC. On TID2013 pool mode gives the same value for both forms of one set of weights (they differ by a constant inside a pool), and is above pair mode for every arm.
 
 **Rules.** (1) No rating of LIVE, CSIQ or TID2013 is used before all 24 training runs and all predictions are complete; `code/final_tests.py` refuses otherwise and then scores everything once. (2) A run that breaks off goes on from its last saved epoch. A run is repeated from the start only if it has no usable state; it is never repeated because of its result. (3) A run whose loss becomes non-finite is reported as failed; its comparison is then made with the remaining seeds of both arms, and that is stated. (4) A short timing run (prefix `dry-`) tries out the commands; it is not scored. (5) Changes after this entry are listed here with their reason and time.
+
+### 2027-01-01 — Results of the final tests F1 and F2 (scored once, 14:03 UTC, by `code/final_tests.py` at commit 5c20c63)
+
+**Runs.** All 24 training runs and the public weights are complete; code, settings and protocol were not changed after the entry above. No logged loss was non-finite. One run (`f1-tq-within-s2`) failed at its start because jobs of other users filled the GPU (three attempts, 10:58 to 11:00 UTC, out of memory, no step logged, no saved state). It was started again from the beginning at 13:31 UTC under rule 2, before anything was scored, and is complete. Files: `results/exp/poolfr/final_tests.json`, scores `f1-*`, `f2-*`; logs in `results/logs/a100`. All 64 rows of correlations were computed again on another machine from the stored scores: identical. The intervals and p values were not computed a second time.
+
+**Primary comparisons** (difference in SROCC, mean over seeds and over LIVE and CSIQ; the smallest p that 5,000 draws allow is .0004):
+
+| | comparison | difference [95% interval] | LIVE | CSIQ | p (Holm) | |
+|---|---|---|---|---|---|---|
+| H1 | `f1-tq-within` anchored − `f1-tq-usual` plain | +.0167 [.0075, .0243] | +.0130 | +.0203 | .0016 | passed |
+| H2 | `f1-cx-within` anchored − `f1-cx-usual` plain | +.0320 [.0226, .0397] | +.0151 | +.0490 | .0016 | passed |
+| H3 | `f1-public` anchored − plain | +.0277 [.0186, .0359] | +.0097 | +.0457 | .0016 | passed |
+| H4 | `f2-split` anchored − `f2-usual` plain | +.0173 [.0120, .0219] | +.0052 | +.0293 | .0016 | passed |
+
+**Which part of the design gives the gain** (secondary; p not corrected). H1, H2 and H4 are sums of the two lines; no test was registered for the first line.
+
+| | TOPIQ, PIPAL | ConvNeXt-T, PIPAL | ConvNeXt-T, joint |
+|---|---|---|---|
+| anchored instead of plain score, same usual-loss weights | +.0216 | +.0277 | +.0109 |
+| loss (and batches, for ConvNeXt-T), both arms anchored | −.0049 [−.0093, −.0005], p .029 | +.0044 [.0018, .0072], p .0012 | +.0063 [.0035, .0089], p .0008 |
+
+**SROCC in the prescribed form** (pair mode, mean of three seeds; TID2013 also in pool mode):
+
+| arm | LIVE | CSIQ | TID2013 pair / pool | KADID-10k |
+|---|---|---|---|---|
+| `f1-tq-usual` plain | .9147 | .8835 | .7700 / .8382 | .8463 |
+| `f1-tq-within` anchored | .9277 | .9038 | .8588 / .8893 | .8928 |
+| `f1-cx-usual` plain | .9270 | .8875 | .7733 / .8302 | .8134 |
+| `f1-cx-within` anchored | .9420 | .9365 | .8480 / .8646 | .8815 |
+| `f1-public` plain | .9429 | .9068 | .8195 / .8815 | .8945 |
+| `f1-public` anchored | .9527 | .9525 | .8615 / .8815 | .9194 |
+| published, PIPAL-trained | .941 | .925 | .838 | .895 |
+| `f2-split` anchored | .9576 | .9526 | .9043 / .9305 | |
+| `f2-usual` plain | .9525 | .9232 | .8851 / .9280 | |
+| `f2-usualp` plain | .9524 | .9327 | .8853 / .9245 | |
+| `f2-kadid` plain | .9719 | .9677 | .9198 / .9389 | |
+| published, KADID-10k-trained | .977 | .970 | .921 | |
+
+Without the shared photographs the public weights give CSIQ .9066 plain and .9535 anchored, KADID-10k .8938 and .9191. `f2-split` against `f2-kadid`: −.0147 [−.0182, −.0113], p .0004. `f2-split` against `f2-usualp`: +.0126 [.0078, .0167], p .0004.
+
+**Reading.**
+1. Subtracting the score of the reference against itself is the main source of the gain on LIVE and CSIQ. It needs no training, and it works on weights that we did not train (H3). It raises SROCC on LIVE and CSIQ for every PIPAL-trained and every jointly trained arm. For the network trained on KADID-10k alone it changes nothing on LIVE, +.0024 on CSIQ and −.0011 on TID2013: the benefit belongs to training on pool-relative ratings.
+2. The loss inside pools is not supported as a general improvement on LIVE and CSIQ: small gain for ConvNeXt-T (where the batches differ too), small loss for TOPIQ. On TID2013 and KADID-10k it is higher with both arms anchored (TOPIQ .8588 against .8131 and .8928 against .8708; ConvNeXt-T .8480 against .8079 and .8815 against .8530), without a registered test; KADID-10k was a development target.
+3. Joint training on KADID-10k and PIPAL is worse than KADID-10k alone on all three targets, also with the split loss. The split loss repairs part of the damage and does not make PIPAL useful. The joint design is not a route to the best result. The joint runs had about as many steps as the KADID-10k runs; whether a longer schedule changes this was not tested.
+4. Against published values: trained on PIPAL, the public TOPIQ weights with the anchored score are above the best verified value on all four databases; `f1-cx-within` is above on LIVE, CSIQ and TID2013 and below on KADID-10k; `f1-tq-within` is above on TID2013 only. `f2-kadid` and `f2-split` are below the published KADID-10k-trained values on all three. No test is possible against printed numbers.
+
+**Predictions checked.** Right: H1, H2, H3 positive; pool mode above pair mode on TID2013 for every arm. Wrong: H1 larger than H2 (.0167 against .0320); H4 below .01 and possibly not passed (.0173, passed). The pilot on KADID-10k did not show how much the anchor gives on CSIQ.

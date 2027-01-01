@@ -1,0 +1,55 @@
+2027-01-01 09:50:33 f1-tq-usual-s1 attempt 1
+2027-01-01 09:50:33 f1-tq-within-s1 attempt 1
+2027-01-01 09:50:33 f1-cx-usual-s1 attempt 1
+2027-01-01 09:50:33 f1-cx-within-s1 attempt 1
+2027-01-01 10:04:03 f1-cx-within-s1 complete
+2027-01-01 10:04:03 f2-split-s1 attempt 1
+2027-01-01 10:06:45 f1-cx-usual-s1 complete
+2027-01-01 10:06:45 f2-usual-s1 attempt 1
+2027-01-01 10:28:13 f2-split-s1 complete
+2027-01-01 10:28:13 f2-usualp-s1 attempt 1
+2027-01-01 10:34:09 f2-usual-s1 complete
+2027-01-01 10:34:09 f2-kadid-s1 attempt 1
+2027-01-01 10:48:16 f2-usualp-s1 complete
+2027-01-01 10:48:16 f1-tq-usual-s2 attempt 1
+2027-01-01 10:58:41 f2-kadid-s1 complete
+2027-01-01 10:58:41 f1-tq-within-s2 attempt 1
+2027-01-01 10:59:15 f1-tq-within-s2 attempt 2
+2027-01-01 10:59:49 f1-tq-within-s2 attempt 3
+2027-01-01 11:00:23 f1-tq-within-s2 FAILED after 3 attempts
+2027-01-01 11:00:23 f1-cx-usual-s2 attempt 1
+2027-01-01 11:22:43 f1-cx-usual-s2 complete
+2027-01-01 11:22:43 f1-cx-within-s2 attempt 1
+2027-01-01 11:38:12 f1-cx-within-s2 complete
+2027-01-01 11:38:12 f2-split-s2 attempt 1
+2027-01-01 11:44:52 f1-tq-within-s1 complete
+2027-01-01 11:44:52 f2-usual-s2 attempt 1
+2027-01-01 11:44:53 f1-tq-usual-s1 complete
+2027-01-01 11:44:53 f2-usualp-s2 attempt 1
+2027-01-01 11:56:57 f2-split-s2 complete
+2027-01-01 11:56:57 f2-kadid-s2 attempt 1
+2027-01-01 12:01:27 f2-usualp-s2 complete
+2027-01-01 12:01:27 f1-tq-usual-s3 attempt 1
+2027-01-01 12:04:58 f2-usual-s2 complete
+2027-01-01 12:04:58 f1-tq-within-s3 attempt 1
+2027-01-01 12:16:01 f2-kadid-s2 complete
+2027-01-01 12:16:01 f1-cx-usual-s3 attempt 1
+2027-01-01 12:32:08 f1-cx-usual-s3 complete
+2027-01-01 12:32:08 f1-cx-within-s3 attempt 1
+2027-01-01 12:32:48 f1-tq-usual-s2 complete
+2027-01-01 12:32:48 f2-split-s3 attempt 1
+2027-01-01 12:45:13 f1-cx-within-s3 complete
+2027-01-01 12:45:13 f2-usual-s3 attempt 1
+2027-01-01 12:51:10 f2-split-s3 complete
+2027-01-01 12:51:10 f2-usualp-s3 attempt 1
+2027-01-01 13:07:13 f2-usual-s3 complete
+2027-01-01 13:07:13 f2-kadid-s3 attempt 1
+2027-01-01 13:09:46 f2-usualp-s3 complete
+2027-01-01 13:22:50 f2-kadid-s3 complete
+2027-01-01 13:27:45 f1-tq-usual-s3 complete
+2027-01-01 13:29:18 f1-tq-within-s3 complete
+2027-01-01 13:29:18 ALL JOBS ENDED: 24 of 25 complete
+2027-01-01 13:31:18 rerun of out-of-memory runs: N=4, 30599 MiB GPU memory free, 24 of 25 complete
+2027-01-01 13:31:18 f1-tq-within-s2 attempt 1
+2027-01-01 14:02:43 f1-tq-within-s2 complete
+2027-01-01 14:02:43 ALL JOBS ENDED: 25 of 25 complete
