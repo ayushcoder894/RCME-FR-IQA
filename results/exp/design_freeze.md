@@ -981,3 +981,49 @@ All four predicted signs are confirmed. "Not seen before" metrics, the only part
 **Reading.** For the same images the removal helps with ratings that carry no level and harms with ratings whose levels were measured: the sign follows the rating scale. The pool-aware fit and the complete network design also hold on the JOD scale. The gain of the anchor on the public TOPIQ weights has the predicted sign there, but with 25 references it cannot be told from zero; the paper must say so.
 
 **The control did not return to the original value.** After removal of the pool means from JOD, the change is +.0352, not about +.0123. Looked at after the result, so this is an explanation and not a test: JOD pools differ in spread as well as in level (coefficient of variation of the pool SD .202, original ratings .037; correlation of pool mean and pool SD −.74). When the spread of the JOD pools is made equal too, the change is +.0074. The two scales therefore differ in level and in spread, and K1 cannot be assigned to the level alone.
+
+### 2027-01-01 — Results of the final test F5 (scored once, by `code/replication.py` at commit c0d9dcf)
+
+**Runs.** All 12 training runs, the control, the 36 feature-model fits and AHIQ went through at the first try. All 54 rows of correlations and all differences were computed again on another machine from the stored scores: identical; intervals and p values were not. Our plain AHIQ values on LIVE, CSIQ and TID2013 (.8971, .8288, .6479) equal those of the pyiqa benchmark list (same package).
+
+| | comparison (SROCC, pair mode) | difference [95% interval] | p (Holm) | |
+|---|---|---|---|---|
+| J1 | TOPIQ trained on TID2013: complete design − usual, CSIQ and KADID-10k | −.0250 [−.0297, −.0202]; −.0140, −.0360 | .0016 | **not passed, significantly worse** |
+| J2 | ConvNeXt trained on TID2013: the same | −.0045 [−.0080, −.0008]; −.0027, −.0063 | .0216 | **not passed, significantly worse** |
+| J3 | AHIQ (trained on PIPAL by its authors): anchored − plain, LIVE and CSIQ | +.0209 [.0096, .0314]; +.0104, +.0313 | .0024 | passed |
+| J4 | trees, 57 features, fitted on TID2013: Mundlak − usual, CSIQ and KADID-10k | +.0021 [.0007, .0036]; +.0031, +.0011 | .0072 | passed |
+
+SROCC on CSIQ / KADID-10k: TOPIQ usual plain .9569/.8427, complete design .9429/.8066; ConvNeXt .9516/.9147 and .9489/.9084; trees usual .9618/.9258, Mundlak .9650/.9269.
+
+**Secondary** (uncorrected). Anchor alone on networks trained on TID2013: TOPIQ −.0037 (p .0004), ConvNeXt −.0041 (p .059). Loss alone: TOPIQ −.0214, ConvNeXt −.0004 (p .68). AHIQ anchored: TID2013 −.0092 (p .70), KADID-10k +.0133 (p .0008). Control (trained on KADID-10k): +.0009 on LIVE and CSIQ (p .19), .0000 on TID2013, as predicted. Other feature arms fitted on TID2013: TabPFN 57 features Mundlak +.0131, centred +.0113; 11 classical metrics TabPFN +.0142 and +.0225, trees −.0002 (p .81) and +.0054.
+
+**Reading by the rules fixed before.** The complete design is **not replicated**: the claim is limited to PIPAL. The anchor on published weights is replicated on a second network, but that network is also trained on PIPAL. The pool-aware fit is replicated, with about a tenth of the gain on PIPAL (F3, trees, LIVE and CSIQ: +.0250). The predictions for J1 and J2 were wrong. "Pool-relative training ratings" alone do not explain when the design helps.
+
+**Looked at after the result (explanation, not a test).** What differs is the disagreement between the levels of the pools in the measurements and in the ratings. In both databases the ratings have no level (share of the variance between pools .0009 and .0000). Median share for the 20 metrics of F4: PIPAL .18, TID2013 .039; for the 11 classical metrics .27 and .020. In TID2013 the pools are nearly equal in measured quality, so equal mean ratings are nearly true and there is little to repair. In PIPAL they are not. F7 tests this explanation.
+
+### 2027-01-01 — Protocol of the controlled experiment F7 (when do pool-relative training ratings harm?), fixed before any run
+
+**Hypothesis.** The harm of pool-relative ratings, and with it the gain of a pool-aware model, grows with the disagreement between the pool levels of the measurements and those of the ratings in the training data. Without disagreement there is nothing to gain. It was formed after F5, so F1, F3 and F5 are no evidence for it; F7 is.
+
+**State.** Known: F1 to F6. The selections below were drawn before this entry; the strongest dose was set by the between-pool share of the classical metrics, with no rating. Nothing has been trained on them.
+
+**Part A, intervention.** KADID-10k (absolute ratings) as training data, 50 of 125 versions of each of the 81 references (`code/dose.py rows`, `f7_rows.npz`, three random selections per dose). Dose 0: ten images of each distortion level in each pool. Doses .5 and 1: the pools are tilted to strong or to weak distortions, by a tilt given out at random. Median between-pool share of the 11 classical metrics: about .019, .061, .130 (PIPAL .27). On the same images the ratings are used as they are ("abs") or after the mean rating of every pool is removed ("rel").
+**Part B, natural variation.** The 197 training pools of PIPAL ordered by the distance of their mean classical metrics from the average pool; nearest 98 ("near", share .067) and farthest 98 ("far", share .381). No rating is used. These halves may differ in other ways, so part B is weaker evidence than part A.
+
+**Models.** Trees as in F3 and F5, 57 features (and the 11 classical metrics), usual and Mundlak, pair mode, all doses. ConvNeXt-T network, doses 0 and 1, 11 epochs (about 5,600 steps), otherwise as in F1: usual loss and plain score on rel and abs ratings, complete design (loss inside pools, anchored score) on rel ratings. Three random states, each with its own selection: 18 runs.
+
+**Targets.** LIVE, CSIQ, TID2013, pair mode; the mean of the three. All have been used before with KADID-10k-trained models; nothing is chosen here. VCL@FER and LIVE Multiply Distorted stay untouched.
+
+**Primary comparisons (five, Holm; bootstrap over the references of the targets, 5,000 draws). Predicted: all positive.**
+- L1: trees, 57 features, rel: (Mundlak − usual at dose 1) − (the same at dose 0).
+- L2: network, rel: (complete design − usual at dose 1) − (the same at dose 0).
+- L3: trees, usual fit: (abs − rel at dose 1) − (abs − rel at dose 0). Separates the missing levels from the uneven selection of images.
+- L4: network, usual loss: the same as L3.
+- L5: trees, PIPAL: (Mundlak − usual on far pools) − (the same on near pools).
+Confirmed = positive and Holm p < .05. Secondary: every gain at every dose, anchor and loss separately, classical metrics.
+
+**What is and is not new here.** That wrong levels harm a usual fit is expected from the construction (L3, L4). Open are the size, whether the pool-aware models recover it (L1, L2), whether the same pattern exists in PIPAL without intervention (L5), and whether the network design costs something at dose 0, as on TID2013.
+
+**Reading, fixed now.** L1 to L4 confirmed: the paper states the condition, the disagreement of levels, as the reason, and recommends the design only when the between-pool share of the measurements is clearly above that of the ratings, which can be checked without training. L2 not confirmed: the network design stays a finding on PIPAL. L1 and L3 not confirmed: the explanation is dropped. L5 decides whether the explanation is also claimed for natural data. The intervals hold for the chosen selections and random states.
+
+**Rules.** As in F1: one scoring after everything is complete (`code/dose.py score`), no repetition because of a result, technical repetitions are named.

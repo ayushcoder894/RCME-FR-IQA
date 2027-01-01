@@ -64,7 +64,7 @@ PIPAL_DROP = ('A0028', 'A0218')  # the photographs of KADID-10k I71 and I38: nev
 SHARED = {'pipal': ('A0165',)}  # 26 consistent keypoints with CSIQ aerial_city: never trained on
 NOT_TOGETHER = [{'tid2013', 'live'}]  # both hold Kodak photographs: one is not trained on when the other is predicted
 KNOWN = ('data', 'loss', 'anchor', 'bb', 'epochs', 'crop', 'pools', 'per', 'seed', 'lr', 'lr_bb', 'lr_j', 'wd', 'holdout', 'split',
-         'predict', 'tag', 'overwrite')
+         'predict', 'tag', 'overwrite', 'rows', 'level')
 PUBLIC = {'cfanet_fr_pipal_res50': [('pipal', 'rel')], 'cfanet_fr_kadid_res50': [('kadid10k', 'abs')]}  # public TOPIQ-FR weights: trained on
 
 
@@ -307,6 +307,19 @@ def gather(spec, holdout, split):
     return items, np.array(y, float), np.array(db), np.array(key), np.array(train), np.array(held)
 
 
+def select_rows(cfg, y, key, tr):
+    with np.load(os.path.join(OUT, 'f7_rows.npz')) as z:
+        keep = z[cfg['rows']]
+    assert len(cfg['data']) == 1 and not cfg['holdout'] and not cfg['split'] and keep.dtype == bool and keep.shape == tr.shape and not (keep & ~tr).any()
+    y = np.where(keep, y, np.nan)
+    if not cfg['level']:
+        m = y[keep].mean()
+        for k in np.unique(key[keep]):
+            r = keep & (key == k)
+            y[r] += m - y[r].mean()
+    return y, keep
+
+
 def held_hash(key, held):
     return hashlib.sha1('|'.join(sorted(set(key[held].tolist()))).encode()).hexdigest()[:16]
 
@@ -316,6 +329,8 @@ def train(cfg, resume=None):
     rng = np.random.default_rng(cfg['seed'])
     spec = cfg['data']
     items, y, db, key, tr, held = gather(spec, cfg['holdout'], cfg['split'])
+    if 'rows' in cfg:  # controlled experiment (dose.py): a stored selection of rows; level=0 removes the mean rating of every pool
+        y, tr = select_rows(cfg, y, key, tr)
     idx = np.where(tr)[0]
     stats = [(float(y[idx][db[idx] == k].mean()), float(y[idx][db[idx] == k].std())) for k in range(len(spec))]
     t_all = np.full(len(y), np.nan)
@@ -648,6 +663,9 @@ def parse(argv):
                bb=o.get('bb', 'cnxt'), epochs=int(o.get('epochs', 6)), crop=int(o.get('crop', 256)), pools=int(o.get('pools', 2)),
                per=int(o.get('per', 4)), seed=int(o.get('seed', 0)), lr=lr, lr_bb=float(o.get('lr_bb', 3e-5)),
                lr_j=float(o.get('lr_j', 10 * lr)), wd=float(o.get('wd', 0.02)), holdout=pairs(o.get('holdout', '')), split=pairs(o.get('split', '')))
+    if 'rows' in o:
+        cfg.update(rows=o['rows'], level=int(o['level']))
+    assert ('rows' in o) == ('level' in o), '--rows and --level belong together'
     names = [n for n, *_ in cfg['data']]
     assert all(len(x) == 2 and x[0] in LOADERS and x[1] in ('abs', 'rel') for x in cfg['data']) and len(set(names)) == len(names), '--data=db:abs|rel,...'
     assert cfg['loss'] in ('split', 'usual', 'within') and cfg['anchor'] in (0, 1)

@@ -16,8 +16,8 @@ once() {
     if git -C "$B" fetch -q origin "$BR" 2>/dev/null; then git -C "$B" checkout -q -b "$BR" FETCH_HEAD; else git -C "$B" checkout -q --orphan "$BR"; fi
   fi
   mkdir -p "$B/poolfr" "$B/logs"
-  find "$RCME_ROOT/results/exp/poolfr" -maxdepth 1 \( -name 'f[125]-*.json' -o -name 'f[125]-*.npz' -o -name 'final_tests.json' -o -name 'f[3456]_*.json' -o -name 'f[3456]_*.npz' \) ! -name '*.tmp.npz' -exec cp -p {} "$B/poolfr/" \;
-  find "$LOG" -maxdepth 1 \( -name 'f[125]-*.log' -o -name 'run_final.log' -o -name 'timing.log' -o -name 'final_tests.log' -o -name 'f[3456]_*.log' -o -name 'run_f5.log' \) -exec cp -p {} "$B/logs/" \;
+  find "$RCME_ROOT/results/exp/poolfr" -maxdepth 1 \( -name 'f[1257]-*.json' -o -name 'f[1257]-*.npz' -o -name 'final_tests.json' -o -name 'f[34567]_*.json' -o -name 'f[34567]_*.npz' \) ! -name '*.tmp.npz' -exec cp -p {} "$B/poolfr/" \;
+  find "$LOG" -maxdepth 1 \( -name 'f[1257]-*.log' -o -name 'run_final.log' -o -name 'timing.log' -o -name 'final_tests.log' -o -name 'f[34567]_*.log' -o -name 'run_f5.log' -o -name 'run_f7.log' \) -exec cp -p {} "$B/logs/" \;
   git -C "$B" add -A
   git -C "$B" diff --cached --quiet || git -C "$B" commit -q -m "Results of the A100 server, $(date '+%F %H:%M')"
   git -C "$B" push -q origin "$BR" && echo "$(date '+%F %T') backup pushed"
