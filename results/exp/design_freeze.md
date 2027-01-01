@@ -1046,3 +1046,34 @@ Confirmed = positive and Holm p < .05. Secondary: the gain on near, anchor and l
 **Reading, fixed now.** M1 confirmed: on natural data too, the gain of the network design grows with the level differences. M2 alone: the design helps on far pools, but the dependence is not shown. Neither: the paper does not claim the explanation for networks on natural data, whatever F7 gives. The two halves can differ in other ways (kind of content, mean quality), which the paper says.
 
 **Rules.** As in F1: one scoring after everything is complete (`code/halves.py score`), no repetition because of a result.
+
+### 2027-01-02 — Results of the controlled experiment F7 (scored once, by `code/dose.py` at commit 88d25f3)
+
+**Runs.** 18 of 18 training runs and all 96 tree fits at the first try. All 132 rows of correlations and the five primary differences were computed again on another machine: identical; intervals and p values were not. Gap in the records: the result file of a run overwrites the name of its selection with the number of rows. The stored mean and standard deviation of the training ratings identify the intended selection for every one of the 18 runs.
+
+**Primary comparisons** (SROCC, mean of LIVE, CSIQ and TID2013; all Holm p .0020; positive on each target and for each of the three random states):
+
+| | comparison | difference [95% interval] | |
+|---|---|---|---|
+| L1 | trees, rel: gain of Mundlak at dose 1 minus at dose 0 | +.0067 [.0053, .0080] | confirmed |
+| L2 | network, rel: gain of the complete design at dose 1 minus at dose 0 | +.0074 [.0043, .0105] | confirmed |
+| L3 | trees, usual: harm of missing levels at dose 1 minus at dose 0 | +.0084 [.0068, .0098] | confirmed |
+| L4 | network, usual: the same | +.0095 [.0066, .0121] | confirmed |
+| L5 | trees, PIPAL: gain of Mundlak on far minus on near pools | +.0355 [.0302, .0411] | confirmed |
+
+**Mean SROCC of the three targets:**
+
+| training data | share of the classical metrics between pools | usual fit, trees | Mundlak, trees | usual, network | complete design, network |
+|---|---|---|---|---|---|
+| KADID-10k selection, rel, dose 0 | .019 | .9520 | .9522 | .9510 | .9515 |
+| dose .5 | .061 | .9499 | .9516 | – | – |
+| dose 1 | .130 | .9435 | .9504 | .9421 | .9501 |
+| the same with absolute ratings, dose 0 / 1 | .019 / .130 | .9513 / .9512 | .9517 / .9516 | .9504 / .9511 | – |
+| PIPAL, near pools | .067 | .9292 | .9356 | (F8) | (F8) |
+| PIPAL, far pools | .381 | .8940 | .9359 | (F8) | (F8) |
+
+**Secondary** (uncorrected). Network, dose 1: anchor alone +.0060 (p .0004), loss alone +.0020 (p .023); at dose 0 the complete design changes nothing (+.0006, p .60). With absolute ratings the Mundlak form changes little at any dose (57 features: at most +.0005).
+
+**Reading by the rules fixed before.** L1 to L4 are confirmed: the disagreement between the pool levels of the measurements and of the ratings is stated as the reason, and the design is recommended only when the between-pool share of the measurements is clearly above that of the ratings; this can be checked before training. L5 is confirmed, so the explanation is also claimed for natural data, with trees; the limit of part B stays (the halves may differ in other ways).
+
+**Limits to state.** In the intervention the effect is small in absolute terms (.007 to .010), partly because these models are close to the ceiling on the targets; the largest dose reaches about half of the share of PIPAL. That the network design costs accuracy when trained on TID2013 (J1, J2) is not explained by F7: at dose 0 it costs nothing on average. TID2013 has 25 photographs only; whether that is the reason was not tested.
