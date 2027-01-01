@@ -5,3 +5,23 @@ f5-tq-within-s3 (run 20270101-161413-820a5c)
     step 1500/11220 loss 0.034 422s
     step 2000/11220 loss 0.037 566s
     step 2500/11220 loss 0.047 711s
+    step 3000/11220 loss 0.023 857s
+    step 3500/11220 loss 0.025 996s
+    step 4000/11220 loss 0.049 1130s
+    step 4500/11220 loss 0.016 1253s
+    step 5000/11220 loss 0.033 1358s
+    step 5500/11220 loss 0.024 1444s
+    step 6000/11220 loss 0.024 1544s
+    step 6500/11220 loss 0.040 1643s
+    step 7000/11220 loss 0.005 1742s
+    step 7500/11220 loss 0.065 1841s
+    step 8000/11220 loss 0.012 1939s
+    step 8500/11220 loss 0.009 2037s
+    step 9000/11220 loss 0.028 2136s
+    step 9500/11220 loss 0.033 2234s
+    step 10000/11220 loss 0.040 2333s
+    step 10500/11220 loss 0.018 2432s
+    step 11000/11220 loss 0.045 2530s
+  trained 11220 steps in 2574s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED

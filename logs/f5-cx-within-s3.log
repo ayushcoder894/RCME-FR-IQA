@@ -7,3 +7,13 @@ f5-cx-within-s3 (run 20270101-161726-0ed7d6)
     step 2500/5625 loss 0.018 396s
     step 3000/5625 loss 0.055 475s
     step 3500/5625 loss 0.013 555s
+    step 4000/5625 loss 0.042 635s
+    step 4500/5625 loss 0.018 714s
+    step 5000/5625 loss 0.019 790s
+    step 5500/5625 loss 0.019 865s
+  trained 5625 steps in 883s, peak 1.7 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  csiq: 866 scores in 12s
+  kadid10k: 10125 scores in 97s
+POOLFR PREDICT FINISHED
