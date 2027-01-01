@@ -1077,3 +1077,35 @@ Confirmed = positive and Holm p < .05. Secondary: the gain on near, anchor and l
 **Reading by the rules fixed before.** L1 to L4 are confirmed: the disagreement between the pool levels of the measurements and of the ratings is stated as the reason, and the design is recommended only when the between-pool share of the measurements is clearly above that of the ratings; this can be checked before training. L5 is confirmed, so the explanation is also claimed for natural data, with trees; the limit of part B stays (the halves may differ in other ways).
 
 **Limits to state.** In the intervention the effect is small in absolute terms (.007 to .010), partly because these models are close to the ceiling on the targets; the largest dose reaches about half of the share of PIPAL. That the network design costs accuracy when trained on TID2013 (J1, J2) is not explained by F7: at dose 0 it costs nothing on average. TID2013 has 25 photographs only; whether that is the reason was not tested.
+
+### 2027-01-02 — Results of the test F8 (scored once, by `code/halves.py` at commit f99f650)
+
+**Runs.** 12 of 12 at the first try. All 24 rows of correlations and all differences were computed again on another machine: identical; intervals and p values were not. Settings and training selection of every run were checked from the stored files.
+
+| | comparison (SROCC, mean of LIVE, CSIQ, TID2013) | difference [95% interval] | p (Holm) | |
+|---|---|---|---|---|
+| M1 | gain of the complete design on far pools minus on near pools | +.0173 [.0106, .0227]; +.0117, +.0191, +.0211; seeds +.0246, +.0083, +.0189 | .0008 | confirmed |
+| M2 | complete design − usual, far pools | +.0451 [.0353, .0526]; +.0191, +.0462, +.0702 | .0008 | confirmed |
+
+Mean SROCC: usual near .8680, far .8618; complete design near .8958, far .9069. Secondary (raw p .0004 each): gain on near +.0279; anchor alone near +.0156, far +.0319; loss alone near +.0123, far +.0132.
+
+**Reading by the rules fixed before.** M1 and M2 confirmed: on natural data too, the gain of the network design grows with the level differences between the pools.
+
+**Limits to state.** (1) The between-pool share does not give the size of the gain across databases: the near half of PIPAL (share .067) gains +.0279, KADID-10k at dose 1 (share .130, F7) +.0080. Within one database the share orders the gains; something else in PIPAL also contributes, and F7 and F8 do not show what. (2) The growth comes from the anchor; the gain of the loss is about equal on both halves, so the explanation by level differences is not supported for the loss.
+
+### 2027-01-02 — Protocol of the test F9 (few training photographs), fixed before any run
+
+**Why.** F7 and F8 explain when there is something to gain. They do not explain why the complete design costs accuracy when the TOPIQ architecture is trained on TID2013 (J1, −.0250, nearly all from the loss). TID2013 has 25 references. Hypothesis: with few photographs the loss inside pools, which takes four versions of each of four photographs per step, sees too little variety of content.
+
+**Data.** KADID-10k, 3,000 images in both sets (the size of TID2013), the same number of each distortion level in each pool, mean rating of every pool removed: "n25", 25 random references with 120 images each; "n75", 75 random references with 40 images each (`code/photos.py rows`, `f9_rows.npz`, drawn without ratings, one selection per seed). Median between-pool share of the classical metrics .007 to .026, so there is almost no disagreement of levels.
+
+**Models.** TOPIQ-FR architecture with the settings of F5: 4 x 4, 60 epochs, 11,220 steps. Usual loss with plain score, and the complete design. Seeds 1, 2, 3: 12 runs. Targets LIVE, CSIQ, TID2013, pair mode, mean of the three.
+
+**Primary comparisons (two, Holm; bootstrap as before). Predicted: both positive.**
+- N1: gain of the complete design with 75 photographs minus gain with 25.
+- N2: usual − complete design with 25 photographs (the cost seen on TID2013).
+Confirmed = positive and Holm p < .05. Secondary: gains per set, anchor and loss separately.
+
+**Reading, fixed now.** Both confirmed: the cost on TID2013 is put down to the small number of photographs, and the paper advises against the loss inside pools for such databases. N2 alone: the cost appears without level differences, whatever the number of photographs. N2 not confirmed: the cost on TID2013 stays unexplained, and the paper says so. The two sets also differ in images per photograph (120 against 40); these cannot be separated at equal size.
+
+**Rules.** As in F1: one scoring after everything is complete (`code/photos.py score`), no repetition because of a result.
