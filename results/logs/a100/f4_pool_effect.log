@@ -1,0 +1,282 @@
+
+=== tid2013 (pool-relative ratings), 25 references, 3000 images, between-pool share of the ratings 0.0000
+mean change, all              +0.0123 [+0.0052, +0.0187] p 0.0004 Holm 0.0016 as predicted: True; higher for 16 of 20
+mean change, classical        +0.0117 [+0.0053, +0.0175] p 0.0004; higher for 10 of 13
+mean change, learned          +0.0134 [+0.0040, +0.0224] p 0.0024; higher for 6 of 7
+mean change, not seen before  +0.0132 [+0.0020, +0.0257] p 0.0148; higher for 4 of 5
+order of the metrics: {"kendall_pair_removed": 0.9052631578947369, "best_pair": "VSI", "best_removed": "MDSI", "pairs_reversed": 9, "pairs": 190} | share of the scores between pools against change, SROCC 0.489
+  PSNR                   pair 0.6869 removed 0.6891 change +0.0021 [-0.0010, +0.0059] inside 0.6915 share 0.008 PLCC 0.6601 identity 0.6600
+  SSIM                   pair 0.6389 removed 0.6673 change +0.0284 [+0.0155, +0.0392] inside 0.6561 share 0.041 PLCC 0.6698 identity 0.6700
+  MS-SSIM                pair 0.7983 removed 0.7971 change -0.0012 [-0.0069, +0.0059] inside 0.8230 share 0.059 PLCC 0.7676 identity 0.7680
+  IW-SSIM                pair 0.7776 removed 0.7965 change +0.0189 [+0.0068, +0.0307] inside 0.8065 share 0.059 PLCC 0.7640 identity 0.7644
+  VIFp                   pair 0.6102 removed 0.6321 change +0.0219 [+0.0071, +0.0401] inside 0.6315 share 0.036 PLCC 0.6074 identity 0.6076
+  VIF                    pair 0.6770 removed 0.6948 change +0.0178 [+0.0066, +0.0318] inside 0.6915 share 0.031 PLCC 0.7336 identity 0.7338
+  FSIM                   pair 0.8509 removed 0.8462 change -0.0047 [-0.0112, +0.0033] inside 0.8622 share 0.033 PLCC 0.8322 identity 0.8324
+  GMSD                   pair 0.8038 removed 0.8235 change +0.0197 [+0.0104, +0.0285] inside 0.8073 share 0.014 PLCC 0.8551 identity 0.8553
+  VSI                    pair 0.8949 removed 0.8884 change -0.0065 [-0.0111, -0.0002] inside 0.8984 share 0.015 PLCC 0.8351 identity 0.8353
+  MDSI                   pair 0.8899 removed 0.8957 change +0.0058 [+0.0031, +0.0086] inside 0.8928 share 0.010 PLCC 0.8924 identity 0.8927
+  HaarPSI                pair 0.8732 removed 0.8820 change +0.0088 [+0.0042, +0.0134] inside 0.8800 share 0.020 PLCC 0.8904 identity 0.8906
+  NLPD                   pair 0.7994 removed 0.8058 change +0.0065 [+0.0022, +0.0118] inside 0.8038 share 0.008 PLCC 0.8205 identity 0.8206
+  DSS                    pair 0.7913 removed 0.8253 change +0.0339 [+0.0172, +0.0497] inside 0.8108 share 0.036 PLCC 0.8408 identity 0.8412
+  LPIPS (AlexNet)        pair 0.7445 removed 0.7487 change +0.0042 [-0.0028, +0.0123] inside 0.7777 share 0.066 PLCC 0.7530 identity 0.7533
+  LPIPS (VGG)            pair 0.6696 removed 0.7021 change +0.0325 [+0.0162, +0.0478] inside 0.7052 share 0.075 PLCC 0.7324 identity 0.7328
+  LPIPS+ (VGG)           pair 0.6913 removed 0.7272 change +0.0359 [+0.0156, +0.0594] inside 0.7303 share 0.078 PLCC 0.7606 identity 0.7610
+  ST-LPIPS               pair 0.6066 removed 0.6254 change +0.0188 [+0.0076, +0.0286] inside 0.6323 share 0.051 PLCC 0.6429 identity 0.6433
+  PieAPP                 pair 0.8438 removed 0.8529 change +0.0091 [-0.0099, +0.0277] inside 0.8747 share 0.114 PLCC 0.7195 identity 0.7196
+  DeepDC                 pair 0.6967 removed 0.7213 change +0.0246 [+0.0109, +0.0398] inside 0.7332 share 0.082 PLCC 0.7464 identity 0.7468
+  MS-SWD                 pair 0.5426 removed 0.5113 change -0.0313 [-0.0435, -0.0165] inside 0.5472 share 0.011 PLCC 0.3585 identity 0.3585
+  DISTS (KADID-10k)      pair 0.7077 removed 0.7338 change +0.0261 [+0.0141, +0.0380] inside 0.7349 share 0.071 PLCC 0.7538 identity 0.7542  (not in the means)
+  WaDIQaM (KADID-10k)    pair 0.8264 removed 0.8602 change +0.0338 [+0.0164, +0.0489] inside 0.8667 share 0.043 PLCC 0.8424 identity 0.8427  (not in the means)
+  TOPIQ (KADID-10k)      pair 0.9165 removed 0.9361 change +0.0196 [+0.0095, +0.0287] inside 0.9342 share 0.034 PLCC 0.9158 identity 0.9161  (not in the means)
+  TOPIQ (PIPAL)          pair 0.8198 removed 0.8814 change +0.0615 [+0.0335, +0.0864] inside 0.8794 share 0.103 PLCC 0.8542 identity 0.8547  (not in the means)
+  f1-tq-usual plain              pair 0.7700 removed 0.8382 change +0.0681 inside 0.8434 share 0.102
+  f1-tq-usual anchored           pair 0.8131 removed 0.8382 change +0.0251 inside 0.8434 share 0.053
+  f1-tq-within plain             pair 0.7583 removed 0.8893 change +0.1310 inside 0.8980 share 0.194
+  f1-tq-within anchored          pair 0.8588 removed 0.8893 change +0.0305 inside 0.8980 share 0.064
+  f1-cx-usual plain              pair 0.7733 removed 0.8302 change +0.0570 inside 0.8412 share 0.095
+  f1-cx-usual anchored           pair 0.8079 removed 0.8302 change +0.0224 inside 0.8412 share 0.058
+  f1-cx-within plain             pair 0.8440 removed 0.8646 change +0.0206 inside 0.8782 share 0.056
+  f1-cx-within anchored          pair 0.8480 removed 0.8646 change +0.0166 inside 0.8782 share 0.052
+  f2-split plain                 pair 0.8960 removed 0.9305 change +0.0345 inside 0.9315 share 0.061
+  f2-split anchored              pair 0.9043 removed 0.9305 change +0.0262 inside 0.9315 share 0.049
+  f2-usual plain                 pair 0.8851 removed 0.9280 change +0.0428 inside 0.9289 share 0.073
+  f2-usual anchored              pair 0.8967 removed 0.9280 change +0.0313 inside 0.9289 share 0.056
+  f2-usualp plain                pair 0.8853 removed 0.9245 change +0.0392 inside 0.9251 share 0.069
+  f2-usualp anchored             pair 0.8925 removed 0.9245 change +0.0320 inside 0.9251 share 0.058
+  f2-kadid plain                 pair 0.9198 removed 0.9389 change +0.0191 inside 0.9364 share 0.035
+  f2-kadid anchored              pair 0.9187 removed 0.9389 change +0.0202 inside 0.9364 share 0.036
+  f1-public plain                pair 0.8195 removed 0.8815 change +0.0620 inside 0.8796 share 0.103
+  f1-public anchored             pair 0.8615 removed 0.8815 change +0.0199 inside 0.8796 share 0.045
+  tabpfn-full-usual              pair 0.8601 removed 0.8917 change +0.0316 inside 0.8921 share 0.058
+  tabpfn-full-mundlak            pair 0.8906 removed 0.9026 change +0.0120 inside 0.9098 share 0.035
+  tabpfn-full-centred            pair 0.8940 removed 0.9008 change +0.0068 inside 0.9083 share 0.030
+  tabpfn-classical-usual         pair 0.7704 removed 0.8089 change +0.0385 inside 0.8037 share 0.058
+  tabpfn-classical-mundlak       pair 0.8361 removed 0.8417 change +0.0057 inside 0.8463 share 0.025
+  tabpfn-classical-centred       pair 0.8645 removed 0.8708 change +0.0063 inside 0.8761 share 0.025
+  trees-full-usual               pair 0.8730 removed 0.8841 change +0.0111 inside 0.8935 share 0.045
+  trees-full-mundlak             pair 0.8957 removed 0.9102 change +0.0145 inside 0.9161 share 0.040
+  trees-full-centred             pair 0.8832 removed 0.8905 change +0.0073 inside 0.8972 share 0.034
+  trees-classical-usual          pair 0.7538 removed 0.7953 change +0.0415 inside 0.7771 share 0.044
+  trees-classical-mundlak        pair 0.8686 removed 0.8681 change -0.0005 inside 0.8785 share 0.023
+  trees-classical-centred        pair 0.8683 removed 0.8738 change +0.0055 inside 0.8763 share 0.023
+  FF-TabPFN (KADID-10k)          pair 0.9169 removed 0.9363 change +0.0195 inside 0.9333 share 0.035
+  TabICL (KADID-10k)             pair 0.9179 removed 0.9359 change +0.0180 inside 0.9337 share 0.033
+  TOPIQ-FR, ours (KADID-10k)     pair 0.9131 removed 0.9357 change +0.0226 inside 0.9337 share 0.040
+  ConvNeXt-T (KADID-10k)         pair 0.9189 removed 0.9380 change +0.0190 inside 0.9348 share 0.034
+  DINOv2-S (KADID-10k)           pair 0.9108 removed 0.9314 change +0.0206 inside 0.9287 share 0.037
+
+=== pipal (pool-relative ratings), 198 references, 22968 images, between-pool share of the ratings 0.0009
+mean change, all              +0.0695 [+0.0598, +0.0790] p 0.0004 Holm 0.0016 as predicted: True; higher for 20 of 20
+mean change, classical        +0.0747 [+0.0633, +0.0857] p 0.0004; higher for 13 of 13
+mean change, learned          +0.0600 [+0.0516, +0.0681] p 0.0004; higher for 7 of 7
+mean change, not seen before  +0.0512 [+0.0435, +0.0585] p 0.0004; higher for 5 of 5
+order of the metrics: {"kendall_pair_removed": 0.5473684210526316, "best_pair": "PieAPP", "best_removed": "PieAPP", "pairs_reversed": 43, "pairs": 190} | share of the scores between pools against change, SROCC 0.962
+  PSNR                   pair 0.4065 removed 0.5568 change +0.1503 [+0.1325, +0.1675] inside 0.5542 share 0.512 PLCC 0.4030 identity 0.3969
+  SSIM                   pair 0.5155 removed 0.6083 change +0.0928 [+0.0762, +0.1085] inside 0.6053 share 0.309 PLCC 0.5131 identity 0.5134
+  MS-SSIM                pair 0.5522 removed 0.5942 change +0.0420 [+0.0301, +0.0546] inside 0.5975 share 0.182 PLCC 0.5658 identity 0.5660
+  IW-SSIM                pair 0.5949 removed 0.6117 change +0.0168 [+0.0076, +0.0277] inside 0.6221 share 0.109 PLCC 0.5931 identity 0.5939
+  VIFp                   pair 0.4972 removed 0.5981 change +0.1009 [+0.0839, +0.1169] inside 0.5904 share 0.319 PLCC 0.4954 identity 0.4949
+  VIF                    pair 0.5640 removed 0.5963 change +0.0323 [+0.0245, +0.0401] inside 0.5856 share 0.146 PLCC 0.5605 identity 0.5599
+  FSIM                   pair 0.5905 removed 0.6842 change +0.0937 [+0.0778, +0.1089] inside 0.6793 share 0.271 PLCC 0.6091 identity 0.6077
+  GMSD                   pair 0.5838 removed 0.6248 change +0.0410 [+0.0311, +0.0520] inside 0.6111 share 0.155 PLCC 0.6215 identity 0.6186
+  VSI                    pair 0.5403 removed 0.6781 change +0.1378 [+0.1192, +0.1557] inside 0.6808 share 0.363 PLCC 0.5561 identity 0.5537
+  MDSI                   pair 0.5857 removed 0.7080 change +0.1223 [+0.1028, +0.1410] inside 0.7032 share 0.346 PLCC 0.5706 identity 0.5678
+  HaarPSI                pair 0.5888 removed 0.6384 change +0.0496 [+0.0398, +0.0595] inside 0.6230 share 0.162 PLCC 0.6287 identity 0.6266
+  NLPD                   pair 0.4822 removed 0.5418 change +0.0596 [+0.0482, +0.0712] inside 0.5440 share 0.259 PLCC 0.5023 identity 0.5002
+  DSS                    pair 0.6312 removed 0.6628 change +0.0316 [+0.0232, +0.0427] inside 0.6625 share 0.087 PLCC 0.6772 identity 0.6766
+  LPIPS (AlexNet)        pair 0.5866 removed 0.6838 change +0.0972 [+0.0828, +0.1112] inside 0.6799 share 0.271 PLCC 0.5835 identity 0.5854
+  LPIPS (VGG)            pair 0.5743 removed 0.6410 change +0.0667 [+0.0562, +0.0769] inside 0.6327 share 0.186 PLCC 0.5981 identity 0.6009
+  LPIPS+ (VGG)           pair 0.5946 removed 0.6583 change +0.0638 [+0.0533, +0.0739] inside 0.6477 share 0.175 PLCC 0.6194 identity 0.6218
+  ST-LPIPS               pair 0.5810 removed 0.6658 change +0.0848 [+0.0709, +0.0981] inside 0.6631 share 0.217 PLCC 0.5794 identity 0.5813
+  PieAPP                 pair 0.7055 removed 0.7380 change +0.0324 [+0.0242, +0.0419] inside 0.7361 share 0.107 PLCC 0.6962 identity 0.6941
+  DeepDC                 pair 0.6202 removed 0.6746 change +0.0543 [+0.0451, +0.0633] inside 0.6690 share 0.163 PLCC 0.6214 identity 0.6242
+  MS-SWD                 pair 0.3914 removed 0.4125 change +0.0211 [+0.0120, +0.0314] inside 0.4214 share 0.074 PLCC 0.3557 identity 0.3541
+  DISTS (KADID-10k)      pair 0.5801 removed 0.6515 change +0.0714 [+0.0597, +0.0827] inside 0.6446 share 0.193 PLCC 0.5805 identity 0.5821  (not in the means)
+  WaDIQaM (KADID-10k)    pair 0.6570 removed 0.6977 change +0.0407 [+0.0325, +0.0489] inside 0.6963 share 0.131 PLCC 0.6506 identity 0.6499  (not in the means)
+  TOPIQ (KADID-10k)      pair 0.7097 removed 0.7757 change +0.0660 [+0.0551, +0.0768] inside 0.7670 share 0.161 PLCC 0.7160 identity 0.7148  (not in the means)
+
+=== live (absolute ratings), 29 references, 779 images, between-pool share of the ratings 0.0210
+mean change, all              -0.0157 [-0.0251, -0.0069] p 0.0004 Holm 0.0016 as predicted: True; higher for 2 of 20
+mean change, classical        -0.0150 [-0.0257, -0.0053] p 0.0012; higher for 1 of 13
+mean change, learned          -0.0168 [-0.0246, -0.0087] p 0.0004; higher for 1 of 7
+mean change, not seen before  -0.0209 [-0.0298, -0.0113] p 0.0004; higher for 0 of 5
+order of the metrics: {"kendall_pair_removed": 0.6421052631578947, "best_pair": "HaarPSI", "best_removed": "MDSI", "pairs_reversed": 34, "pairs": 190} | share of the scores between pools against change, SROCC 0.409
+mean change with the ratings made pool-relative: +0.0042
+  PSNR                   pair 0.8730 removed 0.9217 change +0.0487 [+0.0237, +0.0725] inside 0.9273 share 0.131 PLCC 0.8435 identity 0.8153 | ratings made relative: 0.8433 -> 0.9322
+  SSIM                   pair 0.9202 removed 0.9135 change -0.0067 [-0.0161, +0.0028] inside 0.9309 share 0.034 PLCC 0.8372 identity 0.8279 | ratings made relative: 0.9078 -> 0.9263
+  MS-SSIM                pair 0.9308 removed 0.8962 change -0.0346 [-0.0512, -0.0174] inside 0.9279 share 0.012 PLCC 0.7671 identity 0.7654 | ratings made relative: 0.9233 -> 0.9143
+  IW-SSIM                pair 0.9568 removed 0.9065 change -0.0503 [-0.0720, -0.0275] inside 0.9561 share 0.010 PLCC 0.8031 identity 0.8043 | ratings made relative: 0.9573 -> 0.9261
+  VIFp                   pair 0.9615 removed 0.9554 change -0.0061 [-0.0131, +0.0008] inside 0.9641 share 0.034 PLCC 0.9444 identity 0.9349 | ratings made relative: 0.9545 -> 0.9672
+  VIF                    pair 0.9636 removed 0.9524 change -0.0112 [-0.0170, -0.0055] inside 0.9617 share 0.020 PLCC 0.9411 identity 0.9345 | ratings made relative: 0.9592 -> 0.9645
+  FSIM                   pair 0.9646 removed 0.9336 change -0.0310 [-0.0468, -0.0162] inside 0.9642 share 0.009 PLCC 0.8598 identity 0.8594 | ratings made relative: 0.9589 -> 0.9500
+  GMSD                   pair 0.9603 removed 0.9477 change -0.0126 [-0.0205, -0.0047] inside 0.9617 share 0.019 PLCC 0.9421 identity 0.9370 | ratings made relative: 0.9518 -> 0.9593
+  VSI                    pair 0.9490 removed 0.9043 change -0.0447 [-0.0626, -0.0254] inside 0.9530 share 0.015 PLCC 0.7478 identity 0.7446 | ratings made relative: 0.9360 -> 0.9228
+  MDSI                   pair 0.9667 removed 0.9595 change -0.0072 [-0.0139, -0.0009] inside 0.9669 share 0.037 PLCC 0.9618 identity 0.9496 | ratings made relative: 0.9554 -> 0.9703
+  HaarPSI                pair 0.9683 removed 0.9585 change -0.0097 [-0.0164, -0.0034] inside 0.9662 share 0.022 PLCC 0.9592 identity 0.9525 | ratings made relative: 0.9577 -> 0.9696
+  NLPD                   pair 0.9367 removed 0.9291 change -0.0076 [-0.0214, +0.0065] inside 0.9457 share 0.051 PLCC 0.8468 identity 0.8340 | ratings made relative: 0.9215 -> 0.9453
+  DSS                    pair 0.9618 removed 0.9393 change -0.0224 [-0.0336, -0.0115] inside 0.9602 share 0.009 PLCC 0.9309 identity 0.9323 | ratings made relative: 0.9612 -> 0.9544
+  LPIPS (AlexNet)        pair 0.9235 removed 0.9122 change -0.0113 [-0.0186, -0.0036] inside 0.9217 share 0.012 PLCC 0.8436 identity 0.8437 | ratings made relative: 0.9242 -> 0.9259
+  LPIPS (VGG)            pair 0.9318 removed 0.9333 change +0.0015 [-0.0036, +0.0070] inside 0.9388 share 0.014 PLCC 0.9336 identity 0.9387 | ratings made relative: 0.9375 -> 0.9444
+  LPIPS+ (VGG)           pair 0.9503 removed 0.9470 change -0.0033 [-0.0077, +0.0009] inside 0.9525 share 0.011 PLCC 0.9499 identity 0.9521 | ratings made relative: 0.9524 -> 0.9580
+  ST-LPIPS               pair 0.8701 removed 0.8606 change -0.0095 [-0.0159, -0.0031] inside 0.8707 share 0.018 PLCC 0.8184 identity 0.8149 | ratings made relative: 0.8685 -> 0.8724
+  PieAPP                 pair 0.9182 removed 0.9036 change -0.0146 [-0.0281, -0.0002] inside 0.9268 share 0.047 PLCC 0.8577 identity 0.8544 | ratings made relative: 0.9138 -> 0.9174
+  DeepDC                 pair 0.9459 removed 0.9424 change -0.0035 [-0.0115, +0.0043] inside 0.9499 share 0.009 PLCC 0.9138 identity 0.9197 | ratings made relative: 0.9518 -> 0.9544
+  MS-SWD                 pair 0.8620 removed 0.7850 change -0.0770 [-0.1114, -0.0381] inside 0.8614 share 0.009 PLCC 0.6741 identity 0.6757 | ratings made relative: 0.8464 -> 0.7915
+  DISTS (KADID-10k)      pair 0.9477 removed 0.9429 change -0.0047 [-0.0095, -0.0000] inside 0.9490 share 0.010 PLCC 0.9115 identity 0.9130 | ratings made relative: 0.9483 -> 0.9536  (not in the means)
+  WaDIQaM (KADID-10k)    pair 0.9308 removed 0.9166 change -0.0142 [-0.0213, -0.0068] inside 0.9379 share 0.021 PLCC 0.9163 identity 0.9113 | ratings made relative: 0.9297 -> 0.9299  (not in the means)
+  TOPIQ (KADID-10k)      pair 0.9759 removed 0.9631 change -0.0128 [-0.0181, -0.0071] inside 0.9770 share 0.017 PLCC 0.9542 identity 0.9494 | ratings made relative: 0.9709 -> 0.9758  (not in the means)
+  TOPIQ (PIPAL)          pair 0.9432 removed 0.9442 change +0.0010 [-0.0057, +0.0080] inside 0.9521 share 0.011 PLCC 0.9166 identity 0.9237 | ratings made relative: 0.9503 -> 0.9548  (not in the means)
+  f1-tq-usual plain              pair 0.9147 removed 0.9156 change +0.0009 inside 0.9263 share 0.016
+  f1-tq-usual anchored           pair 0.9258 removed 0.9156 change -0.0102 inside 0.9263 share 0.020
+  f1-tq-within plain             pair 0.8767 removed 0.9120 change +0.0353 inside 0.9318 share 0.031
+  f1-tq-within anchored          pair 0.9277 removed 0.9120 change -0.0157 inside 0.9318 share 0.016
+  f1-cx-usual plain              pair 0.9270 removed 0.9257 change -0.0012 inside 0.9392 share 0.022
+  f1-cx-usual anchored           pair 0.9405 removed 0.9257 change -0.0147 inside 0.9392 share 0.018
+  f1-cx-within plain             pair 0.9393 removed 0.9252 change -0.0141 inside 0.9409 share 0.029
+  f1-cx-within anchored          pair 0.9420 removed 0.9252 change -0.0169 inside 0.9409 share 0.025
+  f2-split plain                 pair 0.9549 removed 0.9485 change -0.0064 inside 0.9566 share 0.012
+  f2-split anchored              pair 0.9576 removed 0.9485 change -0.0091 inside 0.9566 share 0.012
+  f2-usual plain                 pair 0.9525 removed 0.9466 change -0.0058 inside 0.9551 share 0.012
+  f2-usual anchored              pair 0.9560 removed 0.9466 change -0.0094 inside 0.9551 share 0.014
+  f2-usualp plain                pair 0.9524 removed 0.9463 change -0.0061 inside 0.9557 share 0.011
+  f2-usualp anchored             pair 0.9558 removed 0.9463 change -0.0095 inside 0.9557 share 0.013
+  f2-kadid plain                 pair 0.9719 removed 0.9595 change -0.0124 inside 0.9714 share 0.018
+  f2-kadid anchored              pair 0.9719 removed 0.9595 change -0.0125 inside 0.9714 share 0.018
+  f1-public plain                pair 0.9429 removed 0.9440 change +0.0010 inside 0.9521 share 0.011
+  f1-public anchored             pair 0.9527 removed 0.9440 change -0.0087 inside 0.9521 share 0.012
+  tabpfn-full-usual              pair 0.9402 removed 0.9317 change -0.0085 inside 0.9472 share 0.015
+  tabpfn-full-mundlak            pair 0.9532 removed 0.9300 change -0.0232 inside 0.9520 share 0.019
+  tabpfn-full-centred            pair 0.9545 removed 0.9265 change -0.0280 inside 0.9519 share 0.019
+  tabpfn-classical-usual         pair 0.9096 removed 0.9058 change -0.0038 inside 0.9160 share 0.013
+  tabpfn-classical-mundlak       pair 0.9403 removed 0.9231 change -0.0172 inside 0.9358 share 0.015
+  tabpfn-classical-centred       pair 0.9500 removed 0.9317 change -0.0184 inside 0.9468 share 0.016
+  trees-full-usual               pair 0.9459 removed 0.9290 change -0.0169 inside 0.9450 share 0.014
+  trees-full-mundlak             pair 0.9576 removed 0.9402 change -0.0175 inside 0.9535 share 0.015
+  trees-full-centred             pair 0.9608 removed 0.9423 change -0.0185 inside 0.9560 share 0.017
+  trees-classical-usual          pair 0.9310 removed 0.9260 change -0.0049 inside 0.9320 share 0.009
+  trees-classical-mundlak        pair 0.9575 removed 0.9342 change -0.0233 inside 0.9527 share 0.016
+  trees-classical-centred        pair 0.9594 removed 0.9478 change -0.0117 inside 0.9567 share 0.020
+  FF-TabPFN (KADID-10k)          pair 0.9703 removed 0.9563 change -0.0141 inside 0.9666 share 0.017
+  TabICL (KADID-10k)             pair 0.9699 removed 0.9558 change -0.0141 inside 0.9689 share 0.020
+  TOPIQ-FR, ours (KADID-10k)     pair 0.9706 removed 0.9551 change -0.0156 inside 0.9693 share 0.015
+  ConvNeXt-T (KADID-10k)         pair 0.9738 removed 0.9598 change -0.0140 inside 0.9721 share 0.018
+  DINOv2-S (KADID-10k)           pair 0.9742 removed 0.9605 change -0.0137 inside 0.9714 share 0.014
+
+=== csiq (absolute ratings), 30 references, 866 images, between-pool share of the ratings 0.0457
+mean change, all              -0.0415 [-0.0611, -0.0208] p 0.0004 Holm 0.0016 as predicted: True; higher for 1 of 20
+mean change, classical        -0.0473 [-0.0667, -0.0259] p 0.0004; higher for 1 of 13
+mean change, learned          -0.0306 [-0.0513, -0.0107] p 0.0004; higher for 0 of 7
+mean change, not seen before  -0.0330 [-0.0532, -0.0135] p 0.0004; higher for 0 of 5
+order of the metrics: {"kendall_pair_removed": 0.5368421052631579, "best_pair": "HaarPSI", "best_removed": "MDSI", "pairs_reversed": 44, "pairs": 190} | share of the scores between pools against change, SROCC -0.05
+mean change with the ratings made pool-relative: +0.0218
+  PSNR                   pair 0.8087 removed 0.8154 change +0.0067 [-0.0064, +0.0192] inside 0.8317 share 0.001 PLCC 0.7857 identity 0.8060 | ratings made relative: 0.8178 -> 0.8184
+  SSIM                   pair 0.8475 removed 0.8230 change -0.0245 [-0.0475, -0.0018] inside 0.8553 share 0.047 PLCC 0.7807 identity 0.7683 | ratings made relative: 0.8177 -> 0.8456
+  MS-SSIM                pair 0.9078 removed 0.8271 change -0.0807 [-0.1083, -0.0489] inside 0.9082 share 0.061 PLCC 0.8142 identity 0.7869 | ratings made relative: 0.8726 -> 0.8817
+  IW-SSIM                pair 0.9215 removed 0.7968 change -0.1247 [-0.1659, -0.0776] inside 0.9311 share 0.074 PLCC 0.7946 identity 0.7605 | ratings made relative: 0.8777 -> 0.8728
+  VIFp                   pair 0.8792 removed 0.8631 change -0.0161 [-0.0265, -0.0053] inside 0.8775 share 0.049 PLCC 0.8808 identity 0.8582 | ratings made relative: 0.8529 -> 0.8803
+  VIF                    pair 0.9194 removed 0.9054 change -0.0140 [-0.0269, -0.0011] inside 0.9267 share 0.052 PLCC 0.9219 identity 0.8999 | ratings made relative: 0.8910 -> 0.9265
+  FSIM                   pair 0.9309 removed 0.8411 change -0.0898 [-0.1248, -0.0509] inside 0.9356 share 0.042 PLCC 0.8207 identity 0.8010 | ratings made relative: 0.9018 -> 0.9020
+  GMSD                   pair 0.9571 removed 0.9050 change -0.0521 [-0.0762, -0.0267] inside 0.9585 share 0.042 PLCC 0.9292 identity 0.9123 | ratings made relative: 0.9331 -> 0.9517
+  VSI                    pair 0.9397 removed 0.8659 change -0.0738 [-0.1025, -0.0426] inside 0.9436 share 0.026 PLCC 0.8312 identity 0.8272 | ratings made relative: 0.9281 -> 0.9135
+  MDSI                   pair 0.9568 removed 0.9410 change -0.0158 [-0.0268, -0.0047] inside 0.9609 share 0.032 PLCC 0.9472 identity 0.9371 | ratings made relative: 0.9393 -> 0.9613
+  HaarPSI                pair 0.9603 removed 0.9206 change -0.0397 [-0.0589, -0.0198] inside 0.9617 share 0.042 PLCC 0.9463 identity 0.9288 | ratings made relative: 0.9377 -> 0.9625
+  NLPD                   pair 0.9366 removed 0.9207 change -0.0160 [-0.0273, -0.0053] inside 0.9440 share 0.015 PLCC 0.9186 identity 0.9208 | ratings made relative: 0.9285 -> 0.9424
+  DSS                    pair 0.9556 removed 0.8806 change -0.0750 [-0.1040, -0.0424] inside 0.9648 share 0.069 PLCC 0.9284 identity 0.8991 | ratings made relative: 0.9188 -> 0.9406
+  LPIPS (AlexNet)        pair 0.9233 removed 0.8945 change -0.0288 [-0.0541, -0.0046] inside 0.9323 share 0.069 PLCC 0.9005 identity 0.8733 | ratings made relative: 0.8840 -> 0.9293
+  LPIPS (VGG)            pair 0.8830 removed 0.8777 change -0.0053 [-0.0221, +0.0104] inside 0.9005 share 0.095 PLCC 0.9043 identity 0.8664 | ratings made relative: 0.8412 -> 0.9032
+  LPIPS+ (VGG)           pair 0.8940 removed 0.8840 change -0.0101 [-0.0301, +0.0084] inside 0.9099 share 0.083 PLCC 0.9169 identity 0.8858 | ratings made relative: 0.8600 -> 0.9166
+  ST-LPIPS               pair 0.8671 removed 0.8497 change -0.0173 [-0.0371, +0.0011] inside 0.8797 share 0.046 PLCC 0.8214 identity 0.8046 | ratings made relative: 0.8345 -> 0.8713
+  PieAPP                 pair 0.8968 removed 0.8680 change -0.0288 [-0.0479, -0.0105] inside 0.9083 share 0.056 PLCC 0.8380 identity 0.8177 | ratings made relative: 0.8673 -> 0.8996
+  DeepDC                 pair 0.9178 removed 0.8715 change -0.0464 [-0.0784, -0.0158] inside 0.9345 share 0.087 PLCC 0.9008 identity 0.8668 | ratings made relative: 0.8785 -> 0.9240
+  MS-SWD                 pair 0.7231 removed 0.6457 change -0.0774 [-0.1025, -0.0487] inside 0.7230 share 0.015 PLCC 0.4864 identity 0.4795 | ratings made relative: 0.7047 -> 0.6806
+  DISTS (KADID-10k)      pair 0.9296 removed 0.9143 change -0.0153 [-0.0342, +0.0024] inside 0.9445 share 0.095 PLCC 0.9324 identity 0.8958 | ratings made relative: 0.8906 -> 0.9480  (not in the means)
+  WaDIQaM (KADID-10k)    pair 0.9220 removed 0.9146 change -0.0075 [-0.0248, +0.0095] inside 0.9455 share 0.054 PLCC 0.9087 identity 0.8926 | ratings made relative: 0.8862 -> 0.9314  (not in the means)
+  TOPIQ (KADID-10k)      pair 0.9674 removed 0.9441 change -0.0233 [-0.0365, -0.0087] inside 0.9715 share 0.042 PLCC 0.9589 identity 0.9423 | ratings made relative: 0.9419 -> 0.9738  (not in the means)
+  TOPIQ (PIPAL)          pair 0.9075 removed 0.9036 change -0.0039 [-0.0338, +0.0247] inside 0.9563 share 0.123 PLCC 0.9060 identity 0.8684 | ratings made relative: 0.8685 -> 0.9485  (not in the means)
+  f1-tq-usual plain              pair 0.8835 removed 0.8778 change -0.0057 inside 0.9281 share 0.084
+  f1-tq-usual anchored           pair 0.9155 removed 0.8778 change -0.0378 inside 0.9281 share 0.049
+  f1-tq-within plain             pair 0.8625 removed 0.8626 change +0.0000 inside 0.9166 share 0.101
+  f1-tq-within anchored          pair 0.9038 removed 0.8626 change -0.0412 inside 0.9166 share 0.056
+  f1-cx-usual plain              pair 0.8875 removed 0.8797 change -0.0078 inside 0.9340 share 0.089
+  f1-cx-usual anchored           pair 0.9293 removed 0.8797 change -0.0496 inside 0.9340 share 0.049
+  f1-cx-within plain             pair 0.9301 removed 0.8862 change -0.0439 inside 0.9414 share 0.053
+  f1-cx-within anchored          pair 0.9365 removed 0.8862 change -0.0503 inside 0.9414 share 0.049
+  f2-split plain                 pair 0.9468 removed 0.9202 change -0.0265 inside 0.9575 share 0.069
+  f2-split anchored              pair 0.9526 removed 0.9202 change -0.0324 inside 0.9575 share 0.052
+  f2-usual plain                 pair 0.9232 removed 0.9101 change -0.0132 inside 0.9492 share 0.060
+  f2-usual anchored              pair 0.9415 removed 0.9101 change -0.0314 inside 0.9492 share 0.044
+  f2-usualp plain                pair 0.9327 removed 0.9170 change -0.0157 inside 0.9548 share 0.060
+  f2-usualp anchored             pair 0.9489 removed 0.9170 change -0.0319 inside 0.9548 share 0.048
+  f2-kadid plain                 pair 0.9677 removed 0.9476 change -0.0201 inside 0.9739 share 0.044
+  f2-kadid anchored              pair 0.9701 removed 0.9476 change -0.0225 inside 0.9739 share 0.044
+  f1-public plain                pair 0.9068 removed 0.9030 change -0.0038 inside 0.9560 share 0.123
+  f1-public anchored             pair 0.9525 removed 0.9030 change -0.0495 inside 0.9560 share 0.061
+  tabpfn-full-usual              pair 0.8961 removed 0.8596 change -0.0366 inside 0.9083 share 0.090
+  tabpfn-full-mundlak            pair 0.9231 removed 0.8653 change -0.0578 inside 0.9333 share 0.054
+  tabpfn-full-centred            pair 0.9330 removed 0.8806 change -0.0524 inside 0.9464 share 0.053
+  tabpfn-classical-usual         pair 0.8698 removed 0.8394 change -0.0304 inside 0.8754 share 0.090
+  tabpfn-classical-mundlak       pair 0.9392 removed 0.8702 change -0.0690 inside 0.9424 share 0.048
+  tabpfn-classical-centred       pair 0.9472 removed 0.8848 change -0.0624 inside 0.9504 share 0.047
+  trees-full-usual               pair 0.9053 removed 0.8783 change -0.0270 inside 0.9167 share 0.088
+  trees-full-mundlak             pair 0.9435 removed 0.9018 change -0.0417 inside 0.9457 share 0.065
+  trees-full-centred             pair 0.9534 removed 0.9077 change -0.0457 inside 0.9609 share 0.058
+  trees-classical-usual          pair 0.8199 removed 0.8241 change +0.0042 inside 0.8099 share 0.064
+  trees-classical-mundlak        pair 0.9530 removed 0.8809 change -0.0721 inside 0.9550 share 0.042
+  trees-classical-centred        pair 0.9587 removed 0.9147 change -0.0440 inside 0.9619 share 0.039
+  FF-TabPFN (KADID-10k)          pair 0.9646 removed 0.9458 change -0.0188 inside 0.9718 share 0.049
+  TabICL (KADID-10k)             pair 0.9651 removed 0.9458 change -0.0193 inside 0.9724 share 0.047
+  TOPIQ-FR, ours (KADID-10k)     pair 0.9652 removed 0.9440 change -0.0211 inside 0.9709 share 0.046
+  ConvNeXt-T (KADID-10k)         pair 0.9704 removed 0.9490 change -0.0215 inside 0.9748 share 0.041
+  DINOv2-S (KADID-10k)           pair 0.9686 removed 0.9468 change -0.0218 inside 0.9734 share 0.042
+
+=== kadid10k (absolute ratings), 81 references, 10125 images, between-pool share of the ratings 0.0136
+mean change, all              -0.0026 [-0.0047, -0.0006] p 0.0084; higher for 7 of 20
+mean change, classical        +0.0002 [-0.0031, +0.0035] p 0.9162; higher for 6 of 13
+mean change, learned          -0.0079 [-0.0105, -0.0054] p 0.0004; higher for 1 of 7
+mean change, not seen before  -0.0070 [-0.0097, -0.0046] p 0.0004; higher for 1 of 5
+order of the metrics: {"kendall_pair_removed": 0.9263157894736842, "best_pair": "MDSI", "best_removed": "MDSI", "pairs_reversed": 7, "pairs": 190} | share of the scores between pools against change, SROCC 0.448
+mean change with the ratings made pool-relative: -0.0018
+  PSNR                   pair 0.6757 removed 0.6927 change +0.0170 [+0.0112, +0.0228] inside 0.7064 share 0.012 PLCC 0.5557 identity 0.5581 | ratings made relative: 0.6780 -> 0.6975
+  SSIM                   pair 0.6335 removed 0.6293 change -0.0043 [-0.0096, +0.0010] inside 0.6497 share 0.007 PLCC 0.5858 identity 0.5900 | ratings made relative: 0.6384 -> 0.6338
+  MS-SSIM                pair 0.8020 removed 0.7944 change -0.0076 [-0.0142, -0.0010] inside 0.8126 share 0.009 PLCC 0.6796 identity 0.6854 | ratings made relative: 0.8074 -> 0.7977
+  IW-SSIM                pair 0.8499 removed 0.8393 change -0.0107 [-0.0167, -0.0050] inside 0.8588 share 0.010 PLCC 0.7178 identity 0.7205 | ratings made relative: 0.8518 -> 0.8451
+  VIFp                   pair 0.6501 removed 0.6512 change +0.0012 [-0.0021, +0.0042] inside 0.6620 share 0.016 PLCC 0.6477 identity 0.6492 | ratings made relative: 0.6513 -> 0.6555
+  VIF                    pair 0.6792 removed 0.6825 change +0.0033 [-0.0002, +0.0065] inside 0.6904 share 0.011 PLCC 0.6845 identity 0.6887 | ratings made relative: 0.6834 -> 0.6873
+  FSIM                   pair 0.8537 removed 0.8432 change -0.0105 [-0.0153, -0.0057] inside 0.8612 share 0.007 PLCC 0.7094 identity 0.7129 | ratings made relative: 0.8572 -> 0.8495
+  GMSD                   pair 0.8474 removed 0.8503 change +0.0029 [-0.0008, +0.0068] inside 0.8600 share 0.013 PLCC 0.8048 identity 0.8110 | ratings made relative: 0.8527 -> 0.8550
+  VSI                    pair 0.8780 removed 0.8684 change -0.0096 [-0.0158, -0.0035] inside 0.8895 share 0.011 PLCC 0.6947 identity 0.7014 | ratings made relative: 0.8845 -> 0.8709
+  MDSI                   pair 0.8853 removed 0.8943 change +0.0090 [+0.0048, +0.0137] inside 0.8995 share 0.015 PLCC 0.8446 identity 0.8517 | ratings made relative: 0.8919 -> 0.8996
+  HaarPSI                pair 0.8849 removed 0.8843 change -0.0006 [-0.0031, +0.0017] inside 0.8923 share 0.005 PLCC 0.8410 identity 0.8454 | ratings made relative: 0.8894 -> 0.8906
+  NLPD                   pair 0.8119 removed 0.8276 change +0.0158 [+0.0084, +0.0236] inside 0.8358 share 0.042 PLCC 0.7792 identity 0.7863 | ratings made relative: 0.8179 -> 0.8322
+  DSS                    pair 0.8604 removed 0.8572 change -0.0032 [-0.0070, +0.0008] inside 0.8715 share 0.012 PLCC 0.7908 identity 0.7942 | ratings made relative: 0.8631 -> 0.8630
+  LPIPS (AlexNet)        pair 0.8225 removed 0.8052 change -0.0173 [-0.0226, -0.0118] inside 0.8286 share 0.015 PLCC 0.7484 identity 0.7494 | ratings made relative: 0.8241 -> 0.8131
+  LPIPS (VGG)            pair 0.7201 removed 0.7119 change -0.0082 [-0.0115, -0.0047] inside 0.7253 share 0.011 PLCC 0.7003 identity 0.7020 | ratings made relative: 0.7219 -> 0.7175
+  LPIPS+ (VGG)           pair 0.7818 removed 0.7778 change -0.0039 [-0.0068, -0.0008] inside 0.7884 share 0.009 PLCC 0.7689 identity 0.7722 | ratings made relative: 0.7855 -> 0.7840
+  ST-LPIPS               pair 0.7407 removed 0.7363 change -0.0044 [-0.0078, -0.0009] inside 0.7480 share 0.009 PLCC 0.6977 identity 0.7023 | ratings made relative: 0.7454 -> 0.7414
+  PieAPP                 pair 0.8647 removed 0.8730 change +0.0083 [+0.0027, +0.0140] inside 0.8821 share 0.021 PLCC 0.7708 identity 0.7804 | ratings made relative: 0.8729 -> 0.8755
+  DeepDC                 pair 0.8218 removed 0.8148 change -0.0071 [-0.0120, -0.0020] inside 0.8350 share 0.023 PLCC 0.7746 identity 0.7784 | ratings made relative: 0.8264 -> 0.8215
+  MS-SWD                 pair 0.4817 removed 0.4589 change -0.0228 [-0.0329, -0.0136] inside 0.4884 share 0.009 PLCC 0.4111 identity 0.4139 | ratings made relative: 0.4832 -> 0.4601
+  TOPIQ (PIPAL)          pair 0.8947 removed 0.9174 change +0.0227 [+0.0150, +0.0301] inside 0.9275 share 0.038 PLCC 0.8719 identity 0.8783 | ratings made relative: 0.9027 -> 0.9250  (not in the means)
+  f1-tq-usual plain              pair 0.8463 removed 0.8686 change +0.0222 inside 0.8809 share 0.021
+  f1-tq-usual anchored           pair 0.8708 removed 0.8686 change -0.0023 inside 0.8809 share 0.010
+  f1-tq-within plain             pair 0.8212 removed 0.8946 change +0.0733 inside 0.9045 share 0.110
+  f1-tq-within anchored          pair 0.8928 removed 0.8946 change +0.0018 inside 0.9045 share 0.014
+  f1-cx-usual plain              pair 0.8134 removed 0.8516 change +0.0382 inside 0.8625 share 0.027
+  f1-cx-usual anchored           pair 0.8530 removed 0.8516 change -0.0013 inside 0.8625 share 0.008
+  f1-cx-within plain             pair 0.8739 removed 0.8785 change +0.0045 inside 0.8892 share 0.012
+  f1-cx-within anchored          pair 0.8815 removed 0.8785 change -0.0030 inside 0.8892 share 0.008
+  f1-public plain                pair 0.8945 removed 0.9173 change +0.0229 inside 0.9275 share 0.038
+  f1-public anchored             pair 0.9194 removed 0.9173 change -0.0021 inside 0.9275 share 0.014
+  tabpfn-full-usual              pair 0.8759 removed 0.8871 change +0.0112 inside 0.8913 share 0.011
+  tabpfn-full-mundlak            pair 0.9159 removed 0.9169 change +0.0010 inside 0.9257 share 0.006
+  tabpfn-full-centred            pair 0.9215 removed 0.9195 change -0.0020 inside 0.9298 share 0.004
+  tabpfn-classical-usual         pair 0.7960 removed 0.8069 change +0.0110 inside 0.8112 share 0.012
+  tabpfn-classical-mundlak       pair 0.8818 removed 0.8806 change -0.0012 inside 0.8885 share 0.003
+  tabpfn-classical-centred       pair 0.8821 removed 0.8795 change -0.0026 inside 0.8895 share 0.004
+  trees-full-usual               pair 0.9048 removed 0.9049 change +0.0001 inside 0.9126 share 0.005
+  trees-full-mundlak             pair 0.9254 removed 0.9241 change -0.0013 inside 0.9318 share 0.004
+  trees-full-centred             pair 0.9265 removed 0.9239 change -0.0026 inside 0.9319 share 0.004
+  trees-classical-usual          pair 0.7968 removed 0.8034 change +0.0066 inside 0.8066 share 0.005
+  trees-classical-mundlak        pair 0.9022 removed 0.8965 change -0.0056 inside 0.9092 share 0.006
+  trees-classical-centred        pair 0.9001 removed 0.8993 change -0.0007 inside 0.9082 share 0.007
+RUN DONE

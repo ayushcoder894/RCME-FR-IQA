@@ -942,3 +942,42 @@ Confirmed = predicted sign and Holm p < .05.
 **Limits, written now.** The levels rest on 540 cross-content pairs for 25 contents, so they are themselves uncertain; only 25 references; the JOD scale contains the original votes and is no independent experiment for the order inside a pool. If K1 is not confirmed, the explanation of the pool effect by the rating scale is not supported by this check, and the paper says so.
 
 **Rules.** The script is written after this entry, because the columns of the file are not known; it follows the definitions above, and is committed before it is run. One run.
+
+### 2027-01-01 — Results of the final measurement F4 (run once, by `code/pool_effect.py` at commit c72e2ae)
+
+**Run.** The preparation passed: 125 VIF values computed again, 20 other pairs agree with their stored values, all five metrics reproduce 100 CSIQ pairs (SROCC .99998 or higher). All pooled correlations before and after the removal were computed again on another machine: identical (difference below 1e-15); intervals and p values were not.
+
+**Mean change of SROCC over the 20 metrics when the pool mean of the scores is removed:**
+
+| database | ratings | share of the ratings between pools | change [95% interval] | p (Holm) | metrics that gain |
+|---|---|---|---|---|---|
+| TID2013 | pool-relative | .0000 | +.0123 [.0052, .0187] | .0016 | 16 of 20 |
+| PIPAL training part | pool-relative | .0009 | +.0695 [.0598, .0790] | .0016 | 20 of 20 |
+| LIVE | absolute | .0210 | −.0157 [−.0251, −.0069] | .0016 | 2 of 20 |
+| CSIQ | absolute | .0457 | −.0415 [−.0611, −.0208] | .0016 | 1 of 20 |
+| KADID-10k | absolute | .0136 | −.0026 [−.0047, −.0006] | no prediction (raw p .0084) | 7 of 20 |
+
+All four predicted signs are confirmed. "Not seen before" metrics, the only part that counts as a test: TID2013 +.0132 (p .015), PIPAL +.0512, LIVE −.0209, CSIQ −.0330, KADID-10k −.0070.
+
+**Reading by the rules fixed before.** C1 is stated with these numbers. KADID-10k is not positive, so the additional statement foreseen for that case is not needed; its change is small, and for the classical metrics alone it is zero (+.0002). Metrics with a negative change on TID2013: MS-SSIM −.0012, FSIM −.0047, VSI −.0065, MS-SWD −.0313.
+
+**Matched control** (ratings of the absolute databases made pool-relative): LIVE +.0042, CSIQ +.0218, KADID-10k −.0018. Larger on all three, as predicted; positive on two of three, so the second part of the prediction **fails for KADID-10k**. Pool-relative ratings alone therefore do not guarantee a gain for every database.
+
+**Order of the metrics**, pair mode against removal, Kendall (pairs of 190 that change places): TID2013 .905 (9), PIPAL .547 (43), LIVE .642 (34), CSIQ .537 (44), KADID-10k .926 (7). Best metric: TID2013 VSI, then MDSI; PIPAL PieAPP in both; LIVE and CSIQ HaarPSI, then MDSI; KADID-10k MDSI in both.
+
+### 2027-01-01 — Results of the external check F6 (run once, by `code/jod_check.py` at commit c0d9dcf)
+
+**Run.** File fetched on the server, MD5 correct. The correlations of the 20 metrics with JOD were computed again on another machine: identical; those of the models, the intervals and the p values were not.
+
+**Scale.** Share of the variance between pools: original .0000, JOD .0642. SROCC between the two scales: pooled .9526, inside the pools .9952. The publication gives .9407 for the pooled value; the reason for the difference is not known. All 3,000 names match, and the value inside the pools shows that the rows are joined correctly.
+
+| | comparison (SROCC, all 3,000 images) | difference [95% interval] | p (Holm) | |
+|---|---|---|---|---|
+| K1 | change by removal of the pool mean, 20 metrics: JOD minus original | −.0438 [−.0700, −.0152]; original +.0123, JOD −.0316 [−.0553, −.0067] | .0048 | confirmed |
+| K2 | public TOPIQ (PIPAL), anchored − plain, JOD | +.0172 [−.0035, +.0374] | .105 | **not confirmed** |
+| K3 | `f1-cx-within` anchored − `f1-cx-usual` plain, JOD | +.0513 [.0329, .0699] | .0016 | confirmed |
+| K4 | trees, 57 features, Mundlak − usual, JOD | +.0188 [.0119, .0268] | .0016 | confirmed |
+
+**Reading.** For the same images the removal helps with ratings that carry no level and harms with ratings whose levels were measured: the sign follows the rating scale. The pool-aware fit and the complete network design also hold on the JOD scale. The gain of the anchor on the public TOPIQ weights has the predicted sign there, but with 25 references it cannot be told from zero; the paper must say so.
+
+**The control did not return to the original value.** After removal of the pool means from JOD, the change is +.0352, not about +.0123. Looked at after the result, so this is an explanation and not a test: JOD pools differ in spread as well as in level (coefficient of variation of the pool SD .202, original ratings .037; correlation of pool mean and pool SD −.74). When the spread of the JOD pools is made equal too, the change is +.0074. The two scales therefore differ in level and in spread, and K1 cannot be assigned to the level alone.
