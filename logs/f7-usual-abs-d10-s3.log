@@ -10,3 +10,11 @@ f7-usual-abs-d10-s3 (run 20270101-193357-62256e)
     step 4000/5566 loss 0.015 891s
     step 4500/5566 loss 0.029 1003s
     step 5000/5566 loss 0.101 1111s
+    step 5500/5566 loss 0.017 1190s
+  trained 5566 steps in 1199s, peak 2.3 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 12s
+  csiq: 866 scores in 11s
+  tid2013: 3000 scores in 22s
+POOLFR PREDICT FINISHED

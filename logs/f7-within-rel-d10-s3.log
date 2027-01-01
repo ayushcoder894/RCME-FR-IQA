@@ -16,3 +16,5 @@ f7-within-rel-d10-s3 (run 20270101-193357-39cdfe)
 POOLFR TRAIN FINISHED
   live: 779 scores in 16s
   csiq: 866 scores in 14s
+  tid2013: 3000 scores in 31s
+POOLFR PREDICT FINISHED
