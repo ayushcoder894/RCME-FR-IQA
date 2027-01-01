@@ -1168,3 +1168,29 @@ Passed as in F1. Secondary (uncorrected): the same on TID2013 and KADID-10k; com
 **Reading, fixed now.** S1 to S4 passed: the anchor is stated as a general addition to training without pool levels. S5 to S8 passed: the complete design is better than the known methods as they are normally used. If rank or offset with the anchor is better than the complete design, the paper says so, and recommends the better loss together with the anchor as a finding of this test, not as a planned method. LIVE and CSIQ have been used in F1 to F9, so this is a comparison of methods and no confirmation on unseen data; that is F10.
 
 **Rules.** As in F1: one scoring after everything is complete (`code/alternatives.py score`), no repetition because of a result.
+
+### 2027-01-02 — Results of the final test F10 on the two reserved databases (scored once, by `code/reserve.py` at commit fc4e979)
+
+**Runs.** Images identical to the copies on the laptop; three networks and all 12 tree fits reproduce their stored CSIQ scores (SROCC 1.000000). All 56 rows, all differences, and here also the intervals and p values of the primary comparisons were computed again on another machine: identical.
+
+**None of the five primary comparisons is passed.**
+
+| | comparison (SROCC, pair mode) | mean [95% interval] | p (Holm) | VCL@FER | LIVE Multiply Distorted |
+|---|---|---|---|---|---|
+| R1 | TOPIQ, complete design − usual | +.0145 [−.0005, .0299] | .246 | +.0272 [.0130, .0406] | +.0017 [−.0230, .0299] |
+| R2 | ConvNeXt, complete design − usual | +.0136 [−.0011, .0273] | .246 | +.0351 [.0162, .0523] | −.0079 [−.0291, .0140] |
+| R3 | public TOPIQ, anchored − plain | +.0095 [−.0070, .0260] | .597 | +.0266 [.0099, .0426] | −.0076 [−.0346, .0222] |
+| R4 | AHIQ, anchored − plain | +.0084 [−.0139, .0292] | .597 | +.0099 [−.0229, .0382] | +.0069 [−.0216, .0361] |
+| R5 | trees, Mundlak − usual | +.0095 [.0001, .0198] | .244 | +.0298 [.0207, .0398] | −.0108 [−.0268, .0074] |
+
+**Mean SROCC of the two databases:** HaarPSI .9068 (VCL@FER .9465, LIVE Multiply Distorted .8672); public TOPIQ plain .8962, anchored .9057; TOPIQ usual .8731, complete .8876; ConvNeXt usual .8660, complete .8796; trees usual .8766, Mundlak .8861; AHIQ .8569, anchored .8653.
+
+**Reading by the rules fixed before.**
+- No claim is confirmed on unseen databases. Each is stated with this result next to it.
+- The interval includes the earlier gain for R1 (H1 +.0167) and R4 (J3 +.0209): there the test does not decide. It does not include it for R2 (H2 +.0320), R3 (H3 +.0277) and R5 (F3, trees, LIVE and CSIQ +.0250): there the gain is smaller than on LIVE and CSIQ.
+- The prediction for the control failed: the anchor costs .0097 [.0017, .0172] for the public weights trained on KADID-10k. The anchor is not harmless for models trained on absolute ratings, and the paper must not recommend it for them.
+- HaarPSI, which is not trained, is above three of the four pool-aware models (TOPIQ −.0193, ConvNeXt −.0272, trees −.0207) and level with the public TOPIQ with anchor (−.0012, p .72).
+
+**Seen after the result, not a test.** Single distortions (VCL@FER) show gains of the size of F1 to F3 for four of five models; two distortions one after the other (LIVE Multiply Distorted) show none, in neither of its two sessions. Possible reasons are the kind of distortion, the larger share of the rating variance between pools (.086 against .020) and chance with 14 references; this test cannot separate them. The unadjusted intervals on VCL@FER alone must not be presented as a confirmation.
+
+No database is in reserve any more.
