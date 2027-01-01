@@ -1,0 +1,7 @@
+f11-cx-rank-s2 (run 20270101-234611-706c8e)
+  22852 training rows in 197 pools, 2856 steps per epoch, 5712 steps; offsets start at [2.019]
+    step 500/5712 loss 0.073 77s
+    step 1000/5712 loss 0.144 153s
+    step 1500/5712 loss 0.162 230s
+    step 2000/5712 loss 0.089 306s
+    step 2500/5712 loss 0.128 382s

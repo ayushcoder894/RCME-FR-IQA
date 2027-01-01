@@ -1,0 +1,14 @@
+f11-tq-offset-s1 (run 20270101-232418-e170d4)
+  22852 training rows in 197 pools, 1428 steps per epoch, 25704 steps; offsets start at [2.019]
+    step 500/25704 loss 0.359 145s
+    step 1000/25704 loss 0.566 287s
+    step 1500/25704 loss 0.509 433s
+    step 2000/25704 loss 0.207 574s
+    step 2500/25704 loss 0.312 717s
+    step 3000/25704 loss 0.396 860s
+    step 3500/25704 loss 0.347 1001s
+    step 4000/25704 loss 0.389 1140s
+    step 4500/25704 loss 0.236 1284s
+    step 5000/25704 loss 0.360 1426s
+    step 5500/25704 loss 0.126 1569s
+    step 6000/25704 loss 0.316 1713s
