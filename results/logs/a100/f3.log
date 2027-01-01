@@ -1,0 +1,53 @@
+SELFTEST PASSED
+pipal (22968, 164) 198 {'classical': 11, 'base': 57, 'all': 118} finite True
+live (779, 164) 29 {'classical': 11, 'base': 57, 'all': 118} finite True
+csiq (866, 164) 30 {'classical': 11, 'base': 57, 'all': 118} finite True
+tid2013 (3000, 164) 25 {'classical': 11, 'base': 57, 'all': 118} finite True
+kadid10k (10125, 156) 81 {'classical': 11, 'base': 57, 'all': 118} finite True
+57-2500 usual: KADID-10k SROCC 0.8804 (27s)
+57-2500 mundlak: KADID-10k SROCC 0.9195 (33s)
+57-10000 usual: KADID-10k SROCC 0.8524 (32s)
+57-10000 mundlak: KADID-10k SROCC 0.9124 (63s)
+118-2500 usual: KADID-10k SROCC 0.8604 (35s)
+118-2500 mundlak: KADID-10k SROCC 0.8983 (69s)
+118-10000 usual: KADID-10k SROCC 0.8505 (66s)
+118-10000 mundlak: KADID-10k SROCC 0.8841 (169s)
+chosen: 57-2500 
+DEV DONE
+tabpfn full usual seed 1 (33s)
+tabpfn full usual seed 2 (31s)
+tabpfn full usual seed 3 (31s)
+tabpfn full mundlak seed 1 (113s)
+tabpfn full mundlak seed 2 (113s)
+tabpfn full mundlak seed 3 (113s)
+tabpfn full centred seed 1 (66s)
+tabpfn full centred seed 2 (66s)
+tabpfn full centred seed 3 (66s)
+tabpfn classical usual seed 1 (11s)
+tabpfn classical usual seed 2 (11s)
+tabpfn classical usual seed 3 (11s)
+tabpfn classical mundlak seed 1 (30s)
+tabpfn classical mundlak seed 2 (30s)
+tabpfn classical mundlak seed 3 (30s)
+tabpfn classical centred seed 1 (22s)
+tabpfn classical centred seed 2 (23s)
+tabpfn classical centred seed 3 (23s)
+trees full usual seed 1 (1s)
+trees full usual seed 2 (1s)
+trees full usual seed 3 (1s)
+trees full mundlak seed 1 (3s)
+trees full mundlak seed 2 (3s)
+trees full mundlak seed 3 (3s)
+trees full centred seed 1 (2s)
+trees full centred seed 2 (2s)
+trees full centred seed 3 (2s)
+trees classical usual seed 1 (1s)
+trees classical usual seed 2 (1s)
+trees classical usual seed 3 (1s)
+trees classical mundlak seed 1 (1s)
+trees classical mundlak seed 2 (1s)
+trees classical mundlak seed 3 (1s)
+trees classical centred seed 1 (1s)
+trees classical centred seed 2 (1s)
+trees classical centred seed 3 (1s)
+FIT DONE 240 score vectors

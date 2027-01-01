@@ -854,3 +854,38 @@ Trained models, as a table without tests: all arms of F1, F2 and F3 and the five
 **Left out.** The external check with the re-scaled TID2013 scores (Mikhailiuk et al.) needs a file that the owner has not yet released for download; it is not part of this run. VCL@FER and LIVE Multiply Distorted are not used.
 
 **Rules.** Run once, by `code/server/run_features.sh f4`, after F3 has been scored; nothing is changed after a result is seen.
+
+### 2027-01-01 — Results of the final test F3 (scored once, by `code/feature_model.py` at commit 72f5bf0)
+
+**Runs.** All 8 fits of the setting and all 36 final fits went through at the first try. Files: `results/exp/poolfr/f3_dev.json`, `f3_scores.npz`, `f3_tests.json`; logs `results/logs/a100/f3*.log`. All 80 rows of correlations were computed again on another machine from the stored scores: identical; intervals and p values were not computed a second time.
+
+**Setting.** KADID-10k, state 0, usual / Mundlak: 57 features with 2,500 rows .8804 / .9195 (taken); 57 with 10,000 .8524 / .9124; 118 with 2,500 .8604 / .8983; 118 with 10,000 .8505 / .8841.
+
+**Primary comparisons, TabPFN** (the smallest p that 5,000 draws allow is .0004):
+
+| | comparison | difference [95% interval] | p (Holm) | |
+|---|---|---|---|---|
+| G1 | Mundlak − usual, pair mode, LIVE and CSIQ | +.0200 [.0128, .0272]; LIVE +.0130, CSIQ +.0270 | .0012 | passed |
+| G2 | Mundlak − usual, pair mode, TID2013 | +.0304 [.0194, .0409] | .0012 | passed |
+| G3 | TID2013, own pool, Mundlak − usual, pool mean of the scores removed from both | +.0302 [.0235, .0370] | .0012 | passed |
+
+**SROCC, pair mode** (mean of three random states):
+
+| model | LIVE | CSIQ | TID2013 | KADID-10k (development) |
+|---|---|---|---|---|
+| TabPFN, 57 features: usual / Mundlak / centred | .9402 / .9532 / .9545 | .8961 / .9231 / .9330 | .8601 / .8906 / .8940 | .8759 / .9159 / .9215 |
+| trees, 57 features | .9459 / .9576 / .9608 | .9053 / .9435 / .9534 | .8730 / .8957 / .8832 | .9048 / .9254 / .9265 |
+| TabPFN, 11 classical metrics | .9096 / .9403 / .9500 | .8698 / .9392 / .9472 | .7704 / .8361 / .8645 | .7960 / .8818 / .8821 |
+| trees, 11 classical metrics | .9310 / .9575 / .9594 | .8199 / .9530 / .9587 | .7538 / .8686 / .8683 | .7968 / .9022 / .9001 |
+| own pool, 57 features, Mundlak: TabPFN / trees | .9552 / .9517 | .9204 / .9511 | .9223 / .9158 | .9294 / .9230 |
+| published, PIPAL-trained | .941 | .925 | .838 | .895 |
+
+**Secondary** (uncorrected, p .0004 unless given). Centred − usual, TabPFN: LIVE and CSIQ +.0256 [.0185, .0331], TID2013 +.0338 [.0211, .0459]. Trees, Mundlak − usual: +.0250 [.0195, .0304] and +.0227 [.0165, .0293]. Classical metrics alone, Mundlak − usual: TabPFN +.0501 [.0404, .0603] and +.0657 [.0506, .0792]; trees +.0798 [.0643, .0974] and +.1148 [.0971, .1317]. Own pool instead of average pool, LIVE and CSIQ: −.0003 [−.0087, .0079], p .99.
+
+**Predictions checked.** Right: G1 and G2 positive; the gain with the classical metrics alone is larger. Wrong: G3 was expected inside ±.01 and not passed (+.0302, passed). Not confirmed: that the own pool lowers LIVE and CSIQ (no change on average). P2 had compared models fitted on TID2013 itself; for a model that comes from another database the pool-aware fit also improves the order inside a pool (TID2013, inside: .9228 against .8921).
+
+**Reading.**
+1. Claim C4 is kept in this form: a fit that separates the pool from the image transfers better from PIPAL than the usual fit, for both regressors, for both feature sets, on all four targets and for the Mundlak and the centred form alike, with one pair per call at test time.
+2. The gain belongs to the form of the fit and not to the in-context regressor. In pair mode with 57 features the trees are above TabPFN in the usual and in the Mundlak form on all four databases (no test registered). The paper must not present TabPFN as the reason. The centred form is at least as good as the Mundlak form in most cells; it was secondary and is reported as such.
+3. Against published values: TabPFN Mundlak is above on LIVE, TID2013 and KADID-10k and below on CSIQ; the trees in the Mundlak form are above on all four. This describes secondary arms of one experiment and is not a selected winner.
+4. A limit that has to stand next to every such sentence: metrics without any training are already higher on two of the targets. HaarPSI has .9683 on LIVE and .9603 on CSIQ, above every PIPAL-trained model of F1 and F3 and above the published values; on TID2013 VSI has .8949, level with the best of them in pair mode. "Above the published PIPAL-trained models" is therefore not "the best metric" on LIVE and CSIQ.
