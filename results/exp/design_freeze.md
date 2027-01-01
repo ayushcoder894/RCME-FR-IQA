@@ -1109,3 +1109,25 @@ Confirmed = positive and Holm p < .05. Secondary: gains per set, anchor and loss
 **Reading, fixed now.** Both confirmed: the cost on TID2013 is put down to the small number of photographs, and the paper advises against the loss inside pools for such databases. N2 alone: the cost appears without level differences, whatever the number of photographs. N2 not confirmed: the cost on TID2013 stays unexplained, and the paper says so. The two sets also differ in images per photograph (120 against 40); these cannot be separated at equal size.
 
 **Rules.** As in F1: one scoring after everything is complete (`code/photos.py score`), no repetition because of a result.
+
+### 2027-01-02 — Protocol of the final test F10 (the two databases kept in reserve), fixed before F9 is known and before anything is computed on them
+
+**Why.** LIVE, CSIQ and TID2013 have now been used in F1 to F8. VCL@FER and LIVE Multiply Distorted have never been scored with a model trained on PIPAL. The owner approved their use for one final test on 2 January. After it no database is in reserve; nothing may be changed in the models because of it.
+
+**Data.** VCL@FER: 23 references, 552 images, four distortions, MOS. LIVE Multiply Distorted: 14 references (without "wheel", which KADID-10k also has), 420 images, two distortions one after the other, DMOS of two sessions pooled as in E17. Both have absolute ratings. No photograph shared with PIPAL (`overlap_pipal_extra.log`). Models trained on KADID-10k were scored on both before (stages 6 to 8), and HaarPSI and VSI as well (HaarPSI on VCL@FER .9465), so the level of difficulty is known; the between-pool share of their ratings was measured on training parts of VCL@FER.
+
+**Models.** Stored weights of F1 (TOPIQ and ConvNeXt, usual and complete design, seeds 1 to 3), public TOPIQ trained on PIPAL, AHIQ, and the trees of F3 (57 features and 11 classical metrics, usual and Mundlak), which are fitted again with the same settings and must give the stored CSIQ scores. Nothing is trained or chosen. Three networks must reproduce their stored CSIQ scores (SROCC above .9999). The images must have the digest of the copies on the laptop.
+
+**Primary comparisons (five, Holm; SROCC in pair mode, mean of the two databases; bootstrap over whole references, 5,000 draws, seed 0). Predicted: all positive.**
+- R1: TOPIQ, complete design − usual.
+- R2: ConvNeXt, complete design − usual.
+- R3: public TOPIQ, anchored − plain.
+- R4: AHIQ, anchored − plain.
+- R5: trees, 57 features, Mundlak − usual.
+Passed = positive, Holm p < .05, and no database below −.005, as in F1.
+
+**Secondary** (uncorrected): anchor and loss separately; control with the public weights trained on KADID-10k (predicted: below .005 in size); trees with classical metrics; the gain on far minus the gain on near pools for the networks of F8; our four pool-aware models against HaarPSI.
+
+**Reading, fixed now.** A claim that is passed is stated as confirmed on unseen databases. A claim that is not passed is stated with this result next to it in the same table; with 23 and 14 references the intervals are wide, so "not passed" is not read as "no effect" when the interval includes the gain of F1, F3 or F5. The comparison with HaarPSI is reported whatever it gives.
+
+**Rules.** One scoring after everything is complete (`code/reserve.py score`). No repetition because of a result. Ratings of these databases are not printed or stored in the repository. VCL@FER is downloaded from its own page only, after the owner has accepted its terms, and is not passed on.

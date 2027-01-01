@@ -11,6 +11,9 @@
 # bash code/server/run_features.sh f7      trees of the controlled experiment F7 (CPU); f7score scores F7 once, after run_f7.sh as well
 # bash code/server/run_features.sh f8score scores F8 once, after run_f8.sh
 # bash code/server/run_features.sh f9score scores F9 once, after run_f9.sh
+# bash code/server/run_features.sh f10livem   LIVE Multiply Distorted: download, check of the images, network scores (GPU); nothing is scored
+# bash code/server/run_features.sh f10vclfer  the same for VCL@FER, after its owner-approved download into $IQA_DATA/vclfer/vcl_fer
+# bash code/server/run_features.sh f10trees   tree models (CPU), after both; f10score scores F10 once
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$RCME_ROOT"
@@ -38,5 +41,16 @@ case "${1:-}" in
   f7score) "$PY" code/dose.py score 2>&1 | tee "$RCME_HOME/logs/f7_tests.log" ;;
   f8score) "$PY" code/halves.py selftest; "$PY" code/halves.py score 2>&1 | tee "$RCME_HOME/logs/f8_tests.log" ;;
   f9score) "$PY" code/photos.py selftest; "$PY" code/photos.py score 2>&1 | tee "$RCME_HOME/logs/f9_tests.log" ;;
-  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score|f9score"; exit 1 ;;
+  f10livem)
+    f="$IQA_DATA/livem.tgz" sum=ee5abefa71520522494d5d9f4c1d7bac17b14b1ffc46f108420120aebadecec0
+    if [ ! -d "$IQA_DATA/livem" ]; then
+      curl -sSL --fail --retry 5 -C - -o "$f" https://huggingface.co/datasets/chaofengc/IQA-PyTorch-Datasets/resolve/main/livem.tgz
+      echo "$sum  $f" | sha256sum -c -
+      tar xf "$f" -C "$IQA_DATA" --no-same-owner && mv "$IQA_DATA/LIVEmultidistortiondatabase" "$IQA_DATA/livem" && rm -- "$f"
+    fi
+    "$PY" code/reserve.py selftest; "$PY" code/reserve.py nets livem ;;
+  f10vclfer) mkdir -p results/labels; "$PY" code/strip_labels.py --labels; "$PY" code/reserve.py nets vclfer ;;
+  f10trees) "$P2" code/reserve.py trees ;;
+  f10score) "$PY" code/reserve.py score 2>&1 | tee "$RCME_HOME/logs/f10_tests.log" ;;
+  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score|f9score|f10livem|f10vclfer|f10trees|f10score"; exit 1 ;;
 esac
