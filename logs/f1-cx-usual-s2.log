@@ -1,0 +1,12 @@
+f1-cx-usual-s2 (run 20270101-110027-8a7cbb)
+  22852 training rows in 197 pools, 2856 steps per epoch, 5712 steps; offsets start at [2.019]
+    step 500/5712 loss 0.206 108s
+    step 1000/5712 loss 0.378 211s
+    step 1500/5712 loss 0.137 324s
+    step 2000/5712 loss 0.316 427s
+    step 2500/5712 loss 0.247 529s
+    step 3000/5712 loss 0.629 631s
+    step 3500/5712 loss 0.495 728s
+    step 4000/5712 loss 0.205 835s
+    step 4500/5712 loss 0.081 934s
+    step 5000/5712 loss 0.353 1034s

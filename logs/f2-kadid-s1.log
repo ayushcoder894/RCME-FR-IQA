@@ -10,3 +10,15 @@ f2-kadid-s1 (run 20270101-103413-a523b2)
     step 4000/7590 loss 0.089 640s
     step 4500/7590 loss 0.028 736s
     step 5000/7590 loss 0.059 840s
+    step 5500/7590 loss 0.025 936s
+    step 6000/7590 loss 0.029 1045s
+    step 6500/7590 loss 0.187 1156s
+    step 7000/7590 loss 0.024 1262s
+    step 7500/7590 loss 0.024 1374s
+  trained 7590 steps in 1392s, peak 2.3 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 15s
+  csiq: 866 scores in 13s
+  tid2013: 3000 scores in 29s
+POOLFR PREDICT FINISHED

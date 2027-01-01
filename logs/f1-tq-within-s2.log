@@ -1,0 +1,48 @@
+f1-tq-within-s2 (run 20270101-105844-9cace0)
+  22852 training rows in 197 pools, 1428 steps per epoch, 25704 steps; offsets start at [2.019]
+Traceback (most recent call last):
+  File "/workspace/ayush/rcme/RCME-FR-IQA/code/poolfr.py", line 695, in <module>
+    model, info, held = train(cfg, state)
+                        ^^^^^^^^^^^^^^^^^
+  File "/workspace/ayush/rcme/RCME-FR-IQA/code/poolfr.py", line 371, in train
+    loss.backward()
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 66.88 MiB is free. Process 1285188 has 3.95 GiB memory in use. Process 1285186 has 3.95 GiB memory in use. Process 1449182 has 2.65 GiB memory in use. Process 1449112 has 3.12 GiB memory in use. Process 1449046 has 2.65 GiB memory in use. Process 1448977 has 2.64 GiB memory in use. Process 1449113 has 3.11 GiB memory in use. Process 1449058 has 2.64 GiB memory in use. Process 1448978 has 2.64 GiB memory in use. Process 1449183 has 2.64 GiB memory in use. Process 1718014 has 3.95 GiB memory in use. Process 1724732 has 910.00 MiB memory in use. Process 1728213 has 844.00 MiB memory in use. Process 1800050 has 3.70 GiB memory in use. Of the allocated memory 2.97 GiB is allocated by PyTorch, and 216.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+f1-tq-within-s2 (run 20270101-105918-5904d3)
+  22852 training rows in 197 pools, 1428 steps per epoch, 25704 steps; offsets start at [2.019]
+Traceback (most recent call last):
+  File "/workspace/ayush/rcme/RCME-FR-IQA/code/poolfr.py", line 695, in <module>
+    model, info, held = train(cfg, state)
+                        ^^^^^^^^^^^^^^^^^
+  File "/workspace/ayush/rcme/RCME-FR-IQA/code/poolfr.py", line 371, in train
+    loss.backward()
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 50.88 MiB is free. Process 1285188 has 3.95 GiB memory in use. Process 1285186 has 3.95 GiB memory in use. Process 1449182 has 2.65 GiB memory in use. Process 1449112 has 3.12 GiB memory in use. Process 1449046 has 2.65 GiB memory in use. Process 1448977 has 2.64 GiB memory in use. Process 1449113 has 3.12 GiB memory in use. Process 1449058 has 2.64 GiB memory in use. Process 1448978 has 2.64 GiB memory in use. Process 1449183 has 2.64 GiB memory in use. Process 1718014 has 3.95 GiB memory in use. Process 1724732 has 910.00 MiB memory in use. Process 1728213 has 852.00 MiB memory in use. Process 1804672 has 3.70 GiB memory in use. Of the allocated memory 2.97 GiB is allocated by PyTorch, and 216.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+f1-tq-within-s2 (run 20270101-105952-f213f0)
+  22852 training rows in 197 pools, 1428 steps per epoch, 25704 steps; offsets start at [2.019]
+Traceback (most recent call last):
+  File "/workspace/ayush/rcme/RCME-FR-IQA/code/poolfr.py", line 695, in <module>
+    model, info, held = train(cfg, state)
+                        ^^^^^^^^^^^^^^^^^
+  File "/workspace/ayush/rcme/RCME-FR-IQA/code/poolfr.py", line 371, in train
+    loss.backward()
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/_tensor.py", line 648, in backward
+    torch.autograd.backward(
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/autograd/__init__.py", line 353, in backward
+    _engine_run_backward(
+  File "/workspace/ayush/rcme/venv/lib/python3.11/site-packages/torch/autograd/graph.py", line 824, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 39.49 GiB of which 34.88 MiB is free. Process 1285188 has 3.95 GiB memory in use. Process 1285186 has 3.95 GiB memory in use. Process 1449182 has 2.65 GiB memory in use. Process 1449112 has 3.12 GiB memory in use. Process 1449046 has 2.65 GiB memory in use. Process 1448977 has 2.64 GiB memory in use. Process 1449113 has 3.12 GiB memory in use. Process 1449058 has 2.64 GiB memory in use. Process 1448978 has 2.64 GiB memory in use. Process 1449183 has 2.64 GiB memory in use. Process 1718014 has 3.95 GiB memory in use. Process 1724732 has 910.00 MiB memory in use. Process 1728213 has 852.00 MiB memory in use. Process 1808541 has 3.70 GiB memory in use. Of the allocated memory 2.97 GiB is allocated by PyTorch, and 216.97 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
