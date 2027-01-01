@@ -921,3 +921,24 @@ Trained models, as a table without tests: all arms of F1, F2 and F3 and the five
 ### 2027-01-01 — F4, technical change before the run: VIF of one KADID-10k reference
 
 The preparation of F4 stopped at a check: VIF (pyiqa) is not a number for the 125 versions of KADID-10k reference I23. Cause, found on the server: a quadratic form that cannot be negative comes out slightly negative in 32-bit arithmetic for one band of this reference, and a logarithm of a negative number follows. None of the other 80 references has such a value. Change: for these 125 pairs the quadratic form is limited to 0 from below; all other values stay as they are, and 20 of them, computed again with the limit, have to agree with the stored ones. No rating was used in the search for the cause or for the choice of the remedy, and F4 has not been run. The comparison of the server with the laptop on 100 CSIQ pairs gave SROCC above .9999 for all five metrics.
+
+### 2027-01-01 — Protocol of the external check F6 (the same TID2013 images with ratings that can be compared across references), fixed before the rating file is opened
+
+**Data.** `tid2013_crosscontent_scaled.zip` (308,744 bytes, MD5 0c3429f442869a98d5744173691fc15b), DOI 10.17863/CAM.21517, CC BY 4.0, Mikhailiuk, Pérez-Ortiz and Mantiuk (QoMEX 2018); download approved by the owner on 1 January. Read so far: the README and the list of files, not the scores. The file gives a JOD value for each of the 3,000 distorted images of TID2013, from the original votes together with 15,000 new judgements (540 pairs across contents, 140 pairs with the reference, 20 pairs within a content); the reference image has the value 0. So images, distortions and most votes are those of TID2013, and the main difference is that the pools have levels that were measured. Known from the literature (QoMEX 2018): SROCC between the two scales .9407. Not known to us: the spread of the pool levels on the JOD scale and any correlation of a metric or model with it. The results of F4 and F5 are not known while this is written.
+
+**Questions.** (1) Is the gain from removing the pool mean of the scores on TID2013 a consequence of the rating scale? Then it must become smaller when the same images are rated on a scale with levels. (2) Do the gains of the anchored score and of the pool-aware fit in pair mode hold on TID2013 when the levels of the pools are measured?
+
+**Predictors.** The 20 metrics of F4 (same directions), and the stored scores of F1, F2, F3 and of the five heads trained on KADID-10k. Nothing is fitted.
+
+**Primary comparisons (four, Holm).** SROCC on all 3,000 images; bootstrap over the 25 references, 5,000 draws, seed 0, the same draws for both scales.
+- K1: mean over the 20 metrics of (change on JOD minus change on the original ratings), where change is SROCC after the pool mean of the scores is removed minus SROCC in pair mode. Predicted: negative.
+- K2: public TOPIQ weights trained on PIPAL, anchored minus plain, pair mode, JOD. Predicted: positive.
+- K3: `f1-cx-within` anchored minus `f1-cx-usual` plain, pair mode, JOD. Predicted: positive.
+- K4: trees, 57 features, fitted on PIPAL, Mundlak minus usual, pair mode, JOD. Predicted: positive.
+Confirmed = predicted sign and Holm p < .05.
+
+**Side numbers.** Share of the variance of the JOD values that lies between pools; SROCC between the two scales, pooled and inside the pools; for every metric and model pair mode, pool mean removed, inside and predicted against measured pool levels on both scales; the change on JOD after the pool means of the JOD values are removed (control: should return to about the value of the original ratings); order of the 20 metrics on both scales.
+
+**Limits, written now.** The levels rest on 540 cross-content pairs for 25 contents, so they are themselves uncertain; only 25 references; the JOD scale contains the original votes and is no independent experiment for the order inside a pool. If K1 is not confirmed, the explanation of the pool effect by the rating scale is not supported by this check, and the paper says so.
+
+**Rules.** The script is written after this entry, because the columns of the file are not known; it follows the definitions above, and is committed before it is run. One run.
