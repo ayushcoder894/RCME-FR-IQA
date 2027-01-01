@@ -1,0 +1,4 @@
+f9-within-n25-s3 (run 20270101-214854-c20a8a)
+  3000 training rows in 25 pools, 187 steps per epoch, 11220 steps; offsets start at [1.585]
+    step 500/11220 loss 0.068 140s
+    step 1000/11220 loss 0.040 280s
