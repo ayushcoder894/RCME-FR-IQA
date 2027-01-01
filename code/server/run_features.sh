@@ -3,6 +3,8 @@
 # bash code/server/run_features.sh env     separate environment with TabPFN (the one of the networks is not changed)
 # bash code/server/run_features.sh f3      checks, choice of the setting on KADID-10k, all fits; nothing is scored on LIVE, CSIQ, TID2013
 # bash code/server/run_features.sh score   scores F3 once
+# bash code/server/run_features.sh f4prep  five metrics on KADID-10k (GPU) and the check of this machine on 100 CSIQ pairs; no rating
+# bash code/server/run_features.sh f4      the measurement F4, once (CPU); needs the scores of F1, F2 and F3
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$RCME_ROOT"
@@ -18,5 +20,8 @@ case "${1:-}" in
     echo "ENV DONE" ;;
   f3) "$P2" code/feature_model.py selftest; "$P2" code/feature_model.py check; "$P2" code/feature_model.py dev; "$P2" code/feature_model.py fit ;;
   score) "$P2" code/feature_model.py score 2>&1 | tee "$RCME_HOME/logs/f3_tests.log" ;;
-  *) echo "usage: run_features.sh env|f3|score"; exit 1 ;;
+  f4prep) "$PY" code/pool_effect.py selftest; "$PY" code/pool_effect.py directions
+    "$PY" code/extract_more.py csiq 100; "$PY" code/extract_more.py kadid10k; "$PY" code/pool_effect.py mor ;;
+  f4) OMP_NUM_THREADS=1 "$PY" code/pool_effect.py run 2>&1 | tee "$RCME_HOME/logs/f4_pool_effect.log" ;;
+  *) echo "usage: run_features.sh env|f3|score|f4prep|f4"; exit 1 ;;
 esac

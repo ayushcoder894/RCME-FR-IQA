@@ -831,3 +831,26 @@ Without the shared photographs the public weights give CSIQ .9066 plain and .953
 **Predictions written now.** G1 and G2 positive. G3 between −.01 and +.01 and not passed (pilot P2: copies of the features relative to the pool did no more than the removal of the pool mean). The gain with the classical metrics alone is larger than with all features. Own pool instead of average pool lowers the SROCC on LIVE and CSIQ.
 
 **Rules.** No rating of LIVE, CSIQ or TID2013 is read before all arms are complete; `code/feature_model.py score` refuses otherwise and scores once. An arm is not fitted again because of its result. What is found is reported whatever it is; if G1 and G2 are not passed, claim C4 is dropped.
+
+### 2027-01-01 — Protocol of the final measurement F4 (pool effect for all metrics, claim C1), fixed before it is run
+
+**What is known beforehand, so that nothing is presented as new.** F4 is mainly a measurement. The change after removal of the pool mean was already printed on 23 December for 15 of the 20 metrics below on TID2013, LIVE and CSIQ (E22b), and looked at for some of them on the PIPAL training set (mean of the 20 best features +.057). Not looked at so far: the five metrics VIF, LPIPS+ (VGG), ST-LPIPS, DeepDC and MS-SWD on any database, and the change of every single metric on KADID-10k. Only the numbers marked "not seen before" can count as a test. The F3 results are not known while this is written.
+
+**Databases.** Pool-relative by their rating procedure: TID2013 (25 references), PIPAL training part (198 references). Absolute: LIVE, CSIQ, KADID-10k. PIPAL and KADID-10k ratings were used for training or development of our models; the metrics below have not seen them, apart from the four named.
+
+**Metrics** (published directions, fixed in `code/pool_effect.py`; a check without ratings shows that they agree with each other on PIPAL). 13 classical: PSNR, SSIM, MS-SSIM, IW-SSIM, VIFp, VIF, FSIM, GMSD, VSI, MDSI, HaarPSI, NLPD, DSS. Seven learned without ratings of these five databases: LPIPS (AlexNet, VGG), LPIPS+ (VGG), ST-LPIPS, PieAPP, DeepDC, MS-SWD. Shown but not part of any mean: DISTS, WaDIQaM and TOPIQ trained on KADID-10k (not on KADID-10k itself), TOPIQ trained on PIPAL (not on PIPAL itself). The values of five metrics on KADID-10k do not exist yet and are computed on the server; the server must reproduce the stored values of 100 CSIQ pairs (SROCC above .999 for each metric).
+Trained models, as a table without tests: all arms of F1, F2 and F3 and the five heads trained on KADID-10k (targets TID2013, LIVE, CSIQ; PIPAL-trained arms also KADID-10k). The stored PIPAL predictions of the KADID-10k-trained heads belong to experiment E12, have not been scored, and are not touched here.
+
+**Numbers per metric and database.** Pooled SROCC of the scores (pair mode); the same after the pool mean of the scores is removed; their difference, called the change; mean SROCC inside a reference; share of the variance of the scores that lies between pools, and the same share for the ratings; pooled PLCC without a mapping, next to the value that the identity of 23 December gives (PLCC inside the pools x sqrt(1 − share)).
+
+**Test.** Mean change over the 20 metrics in one database; 95 % interval and two-sided p from 5,000 draws of whole references (seed 0; the metrics are fixed, not sampled). Predicted signs: TID2013 and PIPAL positive, LIVE and CSIQ negative; Holm correction over these four. For KADID-10k no sign is predicted: its ratings are absolute, but only about 1.4 % of their variance lies between pools, and every pool holds the same distortions, so the pool means of the scores may be mostly effects of the image content. The same means for the classical, the learned and the "not seen before" metrics are given next to it.
+
+**Matched control.** On the three absolute databases the ratings are made pool-relative by removing their pool means, and the change is computed again with the same images and the same scores. Prediction: the mean change becomes larger on all three and positive on all three. The direction follows almost by construction; the number shows how large the effect of the rating procedure alone is.
+
+**Order of the metrics.** Kendall correlation between the order of the 20 metrics in pair mode and after the removal, number of metric pairs that change places, best metric in both. No prediction.
+
+**Reading, fixed now.** If TID2013 and PIPAL are positive and LIVE and CSIQ negative (Holm p < .05), C1 is stated with these numbers. If KADID-10k turns out positive, the paper must say that the removal can also help on a database with absolute ratings, when the levels of the scores are mostly content and the rated levels differ little; the rule of C2 (remove the pool mean only for pool-relative ratings) is then a matter of what the ratings mean and not of what raises the correlation. Metrics with a negative change on TID2013 are named.
+
+**Left out.** The external check with the re-scaled TID2013 scores (Mikhailiuk et al.) needs a file that the owner has not yet released for download; it is not part of this run. VCL@FER and LIVE Multiply Distorted are not used.
+
+**Rules.** Run once, by `code/server/run_features.sh f4`, after F3 has been scored; nothing is changed after a result is seen.
