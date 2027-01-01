@@ -2,3 +2,16 @@ f9-within-n25-s2 (run 20270101-214853-ea95ab)
   3000 training rows in 25 pools, 187 steps per epoch, 11220 steps; offsets start at [1.617]
     step 500/11220 loss 0.073 141s
     step 1000/11220 loss 0.054 282s
+    step 1500/11220 loss 0.054 423s
+    step 2000/11220 loss 0.128 564s
+    step 2500/11220 loss 0.032 704s
+    step 3000/11220 loss 0.034 845s
+    step 3500/11220 loss 0.074 986s
+    step 4000/11220 loss 0.045 1126s
+    step 4500/11220 loss 0.013 1266s
+    step 5000/11220 loss 0.023 1405s
+    step 5500/11220 loss 0.027 1546s
+    step 6000/11220 loss 0.019 1686s
+    step 6500/11220 loss 0.019 1825s
+    step 7000/11220 loss 0.014 1965s
+    step 7500/11220 loss 0.042 2106s
