@@ -14,3 +14,18 @@ f9-within-n25-s3 (run 20270101-214854-c20a8a)
     step 6000/11220 loss 0.020 1686s
     step 6500/11220 loss 0.035 1826s
     step 7000/11220 loss 0.055 1966s
+    step 7500/11220 loss 0.028 2107s
+    step 8000/11220 loss 0.039 2246s
+    step 8500/11220 loss 0.014 2386s
+    step 9000/11220 loss 0.014 2527s
+    step 9500/11220 loss 0.042 2667s
+    step 10000/11220 loss 0.031 2807s
+    step 10500/11220 loss 0.010 2948s
+    step 11000/11220 loss 0.021 3088s
+  trained 11220 steps in 3144s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 20s
+  csiq: 866 scores in 19s
+  tid2013: 3000 scores in 36s
+POOLFR PREDICT FINISHED
