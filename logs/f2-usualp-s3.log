@@ -1,0 +1,25 @@
+f2-usualp-s3 (run 20270101-125113-c10ac9)
+  32977 training rows in 278 pools, 4152 steps per epoch, 8304 steps; offsets start at [1.591, 2.019]
+    step 500/8304 loss 0.449 58s
+    step 1000/8304 loss 0.563 116s
+    step 1500/8304 loss 0.264 173s
+    step 2000/8304 loss 0.537 230s
+    step 2500/8304 loss 0.149 287s
+    step 3000/8304 loss 0.421 345s
+    step 3500/8304 loss 0.444 409s
+    step 4000/8304 loss 0.215 475s
+    step 4500/8304 loss 0.115 542s
+    step 5000/8304 loss 0.312 609s
+    step 5500/8304 loss 0.041 676s
+    step 6000/8304 loss 0.113 744s
+    step 6500/8304 loss 0.163 812s
+    step 7000/8304 loss 0.023 880s
+    step 7500/8304 loss 0.125 945s
+    step 8000/8304 loss 0.133 1009s
+  trained 8304 steps in 1049s, peak 1.7 GB
+  judgement: offsets [0.0, -0.186], scales [1.0, 1.184]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 12s
+  csiq: 866 scores in 11s
+  tid2013: 3000 scores in 24s
+POOLFR PREDICT FINISHED

@@ -3,3 +3,23 @@ f2-usual-s3 (run 20270101-124516-eb6723)
     step 500/8244 loss 0.436 72s
     step 1000/8244 loss 0.409 143s
     step 1500/8244 loss 0.276 214s
+    step 2000/8244 loss 0.351 285s
+    step 2500/8244 loss 0.281 351s
+    step 3000/8244 loss 0.392 421s
+    step 3500/8244 loss 0.447 492s
+    step 4000/8244 loss 0.082 563s
+    step 4500/8244 loss 0.774 635s
+    step 5000/8244 loss 0.500 708s
+    step 5500/8244 loss 0.193 788s
+    step 6000/8244 loss 0.158 871s
+    step 6500/8244 loss 0.333 954s
+    step 7000/8244 loss 0.062 1038s
+    step 7500/8244 loss 0.136 1122s
+    step 8000/8244 loss 0.083 1207s
+  trained 8244 steps in 1249s, peak 2.3 GB
+  judgement: offsets [0.0, -0.157], scales [1.0, 1.211]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 12s
+  csiq: 866 scores in 11s
+  tid2013: 3000 scores in 26s
+POOLFR PREDICT FINISHED

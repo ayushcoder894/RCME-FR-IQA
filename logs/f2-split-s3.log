@@ -15,3 +15,11 @@ f2-split-s3 (run 20270101-123251-99ab9e)
     step 6500/8304 loss 0.150 810s
     step 7000/8304 loss 0.066 874s
     step 7500/8304 loss 0.073 937s
+    step 8000/8304 loss 0.125 1001s
+  trained 8304 steps in 1039s, peak 1.8 GB
+  judgement: offsets [1.394, 2.025], scales [1.0, 1.258]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 11s
+  csiq: 866 scores in 10s
+  tid2013: 3000 scores in 22s
+POOLFR PREDICT FINISHED
