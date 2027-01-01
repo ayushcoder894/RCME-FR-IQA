@@ -10,3 +10,4 @@ f5-tq-within-s1 (run 20270101-150552-be3f33)
     step 4000/11220 loss 0.036 992s
     step 4500/11220 loss 0.024 1112s
     step 5000/11220 loss 0.050 1231s
+    step 5500/11220 loss 0.025 1350s
