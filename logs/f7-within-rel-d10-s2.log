@@ -1,0 +1,8 @@
+f7-within-rel-d10-s2 (run 20270101-191210-f89c8e)
+  4050 training rows in 81 pools, 526 steps per epoch, 5786 steps; offsets start at [1.656]
+    step 500/5786 loss 0.098 92s
+    step 1000/5786 loss 0.080 170s
+    step 1500/5786 loss 0.047 250s
+    step 2000/5786 loss 0.069 342s
+    step 2500/5786 loss 0.010 431s
+    step 3000/5786 loss 0.055 521s

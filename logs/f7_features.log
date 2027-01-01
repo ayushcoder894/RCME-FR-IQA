@@ -1,0 +1,28 @@
+SELFTEST PASSED
+PIPAL near 98 pools, median share of the classical metrics between them 0.067
+PIPAL far 98 pools, median share of the classical metrics between them 0.381
+rel-d0 1
+abs-d0 1
+rel-d0 2
+abs-d0 2
+rel-d0 3
+abs-d0 3
+rel-d5 1
+abs-d5 1
+rel-d5 2
+abs-d5 2
+rel-d5 3
+abs-d5 3
+rel-d10 1
+abs-d10 1
+rel-d10 2
+abs-d10 2
+rel-d10 3
+abs-d10 3
+pipal-near 1
+pipal-near 2
+pipal-near 3
+pipal-far 1
+pipal-far 2
+pipal-far 3
+FEATURES DONE 288 score vectors

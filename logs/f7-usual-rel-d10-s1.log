@@ -1,0 +1,20 @@
+f7-usual-rel-d10-s1 (run 20270101-185320-b04439)
+  4050 training rows in 81 pools, 506 steps per epoch, 5566 steps; offsets start at [1.65]
+    step 500/5566 loss 0.165 112s
+    step 1000/5566 loss 0.103 225s
+    step 1500/5566 loss 0.062 337s
+    step 2000/5566 loss 0.086 450s
+    step 2500/5566 loss 0.050 562s
+    step 3000/5566 loss 0.112 674s
+    step 3500/5566 loss 0.068 786s
+    step 4000/5566 loss 0.054 898s
+    step 4500/5566 loss 0.071 1010s
+    step 5000/5566 loss 0.043 1115s
+    step 5500/5566 loss 0.130 1224s
+  trained 5566 steps in 1237s, peak 2.3 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 16s
+  csiq: 866 scores in 14s
+  tid2013: 3000 scores in 30s
+POOLFR PREDICT FINISHED

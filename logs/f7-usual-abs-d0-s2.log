@@ -1,0 +1,5 @@
+f7-usual-abs-d0-s2 (run 20270101-191518-b5227d)
+  4050 training rows in 81 pools, 506 steps per epoch, 5566 steps; offsets start at [1.534]
+    step 500/5566 loss 0.211 114s
+    step 1000/5566 loss 0.221 225s
+    step 1500/5566 loss 0.060 337s
