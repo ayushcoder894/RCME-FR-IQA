@@ -51,3 +51,5 @@
 2027-01-01 13:29:18 ALL JOBS ENDED: 24 of 25 complete
 2027-01-01 13:31:18 rerun of out-of-memory runs: N=4, 30599 MiB GPU memory free, 24 of 25 complete
 2027-01-01 13:31:18 f1-tq-within-s2 attempt 1
+2027-01-01 14:02:43 f1-tq-within-s2 complete
+2027-01-01 14:02:43 ALL JOBS ENDED: 25 of 25 complete
