@@ -11,3 +11,20 @@ f5-tq-usual-s1 (run 20270101-150552-626924)
     step 4500/11220 loss 0.030 1112s
     step 5000/11220 loss 0.076 1231s
     step 5500/11220 loss 0.052 1352s
+    step 6000/11220 loss 0.033 1472s
+    step 6500/11220 loss 0.034 1592s
+    step 7000/11220 loss 0.013 1712s
+    step 7500/11220 loss 0.047 1832s
+    step 8000/11220 loss 0.010 1952s
+    step 8500/11220 loss 0.058 2073s
+    step 9000/11220 loss 0.049 2210s
+    step 9500/11220 loss 0.012 2348s
+    step 10000/11220 loss 0.014 2495s
+    step 10500/11220 loss 0.016 2642s
+    step 11000/11220 loss 0.029 2784s
+  trained 11220 steps in 2851s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  csiq: 866 scores in 21s
+  kadid10k: 10125 scores in 172s
+POOLFR PREDICT FINISHED

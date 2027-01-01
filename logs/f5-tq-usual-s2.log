@@ -3,3 +3,16 @@ f5-tq-usual-s2 (run 20270101-152038-7669e3)
     step 500/11220 loss 0.198 133s
     step 1000/11220 loss 0.337 249s
     step 1500/11220 loss 0.027 367s
+    step 2000/11220 loss 0.108 486s
+    step 2500/11220 loss 0.051 604s
+    step 3000/11220 loss 0.060 723s
+    step 3500/11220 loss 0.175 843s
+    step 4000/11220 loss 0.111 963s
+    step 4500/11220 loss 0.035 1082s
+    step 5000/11220 loss 0.071 1205s
+    step 5500/11220 loss 0.028 1343s
+    step 6000/11220 loss 0.030 1480s
+    step 6500/11220 loss 0.056 1631s
+    step 7000/11220 loss 0.011 1775s
+    step 7500/11220 loss 0.012 1920s
+    step 8000/11220 loss 0.026 2064s
