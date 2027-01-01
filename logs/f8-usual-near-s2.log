@@ -1,0 +1,11 @@
+f8-usual-near-s2 (run 20270101-201857-350007)
+  11368 training rows in 98 pools, 1421 steps per epoch, 5684 steps; offsets start at [2.032]
+    step 500/5684 loss 0.461 97s
+    step 1000/5684 loss 0.374 175s
+    step 1500/5684 loss 0.035 258s
+    step 2000/5684 loss 0.235 353s
+    step 2500/5684 loss 0.169 445s
+    step 3000/5684 loss 0.639 539s
+    step 3500/5684 loss 0.188 633s
+    step 4000/5684 loss 0.383 726s
+    step 4500/5684 loss 0.389 820s

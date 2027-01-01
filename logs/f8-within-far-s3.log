@@ -1,0 +1,10 @@
+f8-within-far-s3 (run 20270101-202216-bb2b34)
+  11368 training rows in 98 pools, 1421 steps per epoch, 5684 steps; offsets start at [2.004]
+    step 500/5684 loss 0.039 76s
+    step 1000/5684 loss 0.222 152s
+    step 1500/5684 loss 0.241 227s
+    step 2000/5684 loss 0.276 301s
+    step 2500/5684 loss 0.552 376s
+    step 3000/5684 loss 0.100 451s
+    step 3500/5684 loss 0.501 526s
+    step 4000/5684 loss 0.075 601s
