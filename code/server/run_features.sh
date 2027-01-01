@@ -9,6 +9,7 @@
 # bash code/server/run_features.sh f5score scores F5 once, after run_f5.sh is complete as well
 # bash code/server/run_features.sh f6      external check on the JOD scale of TID2013, once (CPU); needs the scores of F1 to F3
 # bash code/server/run_features.sh f7      trees of the controlled experiment F7 (CPU); f7score scores F7 once, after run_f7.sh as well
+# bash code/server/run_features.sh f8score scores F8 once, after run_f8.sh
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$RCME_ROOT"
@@ -34,5 +35,6 @@ case "${1:-}" in
   f6) "$PY" code/jod_check.py selftest; "$PY" code/jod_check.py get; "$PY" code/jod_check.py run 2>&1 | tee "$RCME_HOME/logs/f6_jod.log" ;;
   f7) "$PY" code/dose.py selftest; "$PY" code/dose.py features ;;
   f7score) "$PY" code/dose.py score 2>&1 | tee "$RCME_HOME/logs/f7_tests.log" ;;
-  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score"; exit 1 ;;
+  f8score) "$PY" code/halves.py selftest; "$PY" code/halves.py score 2>&1 | tee "$RCME_HOME/logs/f8_tests.log" ;;
+  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score"; exit 1 ;;
 esac

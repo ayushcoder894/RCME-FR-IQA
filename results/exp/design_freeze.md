@@ -1027,3 +1027,22 @@ Confirmed = positive and Holm p < .05. Secondary: every gain at every dose, anch
 **Reading, fixed now.** L1 to L4 confirmed: the paper states the condition, the disagreement of levels, as the reason, and recommends the design only when the between-pool share of the measurements is clearly above that of the ratings, which can be checked without training. L2 not confirmed: the network design stays a finding on PIPAL. L1 and L3 not confirmed: the explanation is dropped. L5 decides whether the explanation is also claimed for natural data. The intervals hold for the chosen selections and random states.
 
 **Rules.** As in F1: one scoring after everything is complete (`code/dose.py score`), no repetition because of a result, technical repetitions are named.
+
+### 2027-01-02 — Protocol of the test F8 (the network design on two halves of PIPAL), fixed before any run and before F7 is scored
+
+**Why.** F7 changes the level differences between pools by selecting images of KADID-10k. Its part B looks at natural differences in PIPAL, but only with trees. F8 does part B with the network, because the network design is the claim that failed on TID2013 (J1, J2).
+
+**State.** Known: F1 to F6. F7 is running and not scored; its tree scores exist on the server and have not been read against any rating.
+
+**Data.** The halves of F7 part B, drawn without ratings (`code/halves.py rows`, `f8_rows.npz`): "near", the 98 training pools of PIPAL whose mean classical metrics are closest to the average pool (median between-pool share of the 11 classical metrics .067), and "far", the 98 farthest (.381). 11,368 images each. Ratings as published.
+
+**Models.** ConvNeXt-T network as in F1: usual loss, plain score (8 x 1), and the complete design, loss inside pools with anchored score (2 x 4). 4 epochs, 5,684 steps, the number of steps of F1. Seeds 1, 2, 3: 12 runs. Targets LIVE, CSIQ, TID2013, pair mode, mean of the three.
+
+**Primary comparisons (two, Holm; bootstrap over the references of the targets, 5,000 draws). Predicted: both positive.**
+- M1: (complete design − usual on far) − (the same on near).
+- M2: complete design − usual on far.
+Confirmed = positive and Holm p < .05. Secondary: the gain on near, anchor and loss separately.
+
+**Reading, fixed now.** M1 confirmed: on natural data too, the gain of the network design grows with the level differences. M2 alone: the design helps on far pools, but the dependence is not shown. Neither: the paper does not claim the explanation for networks on natural data, whatever F7 gives. The two halves can differ in other ways (kind of content, mean quality), which the paper says.
+
+**Rules.** As in F1: one scoring after everything is complete (`code/halves.py score`), no repetition because of a result.

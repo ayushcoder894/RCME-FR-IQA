@@ -308,7 +308,7 @@ def gather(spec, holdout, split):
 
 
 def select_rows(cfg, y, key, tr):
-    with np.load(os.path.join(OUT, 'f7_rows.npz')) as z:
+    with np.load(os.path.join(OUT, 'f8_rows.npz' if cfg['data'][0][0] == 'pipal' else 'f7_rows.npz')) as z:
         keep = z[cfg['rows']]
     assert len(cfg['data']) == 1 and not cfg['holdout'] and not cfg['split'] and keep.dtype == bool and keep.shape == tr.shape and not (keep & ~tr).any()
     y = np.where(keep, y, np.nan)
