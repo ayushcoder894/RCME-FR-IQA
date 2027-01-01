@@ -1,5 +1,7 @@
 # Versions used for the paper (Python 3.11.9, CUDA 11.8, Windows 11).
-# numpy: the results were computed with 2.3.5; 2.2.6 is the newest release that opencv-python 4.12 accepts.
+# NOTE on numpy: the results were computed with 2.3.5, in all three environments. pip refuses it together with opencv-python 4.12, so 2.2.6, the newest
+# release that opencv-python accepts, is pinned here. To use the original version, run afterwards: pip install --no-deps numpy==2.3.5
+# pyiqa is restricted to non-commercial use (CC BY-NC-SA 4.0 and S-Lab License 1.0).
 # transformers is installed by pyiqa in the version it needs. final_code_8711.py additionally needs lpips and openpyxl.
 # Install PyTorch first for your CUDA version, see https://pytorch.org/get-started/
 torch==2.7.1
@@ -19,4 +21,4 @@ pandas==2.3.3
 opencv-python==4.12.0.88
 pillow==12.1.1
 scikit-image==0.25.2
-matplotlib==3.10.8
+matplotlib==3.10.3

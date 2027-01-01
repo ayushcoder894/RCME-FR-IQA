@@ -717,3 +717,47 @@ TOPIQ-FR architecture, PIPAL, 18 epochs, seed 0; SROCC; `results/exp/poolfr/scor
 1. For a model trained with the loss inside pools (alone, or on the pool-relative part of joint training) the score is defined as q = s(D, R) − s(R, R). The anchor is part of the model, not an option; a plain s(D, R) of such a model has an untrained level and is not a meaningful score.
 2. The final test F1 compares, for each architecture, usual loss against loss inside pools, each in the form its design prescribes (usual: s(D, R), as published models are used; inside pools: anchored), and reports the anchored form of the usual loss beside it, three seeds. Its protocol is still to be written before any scoring of LIVE, CSIQ or TID2013.
 3. Open question for a further pilot (to be fixed in its own entry before it is run): training **with** the anchor in the loss (`--anchor=1`) on PIPAL alone changes nothing (s(R, R) cancels inside a pool); a term that trains the level of s(R, R) is only present in joint training with an absolute database. So the PIPAL-only arm relies on the untrained anchor, the mixed arm trains it.
+
+### 2027-01-01 — Protocol of the final tests F1 and F2, fixed before any training run of them and before any PIPAL-trained model of `code/poolfr.py` is scored on LIVE, CSIQ or TID2013
+
+**State.** Up to this entry no model trained on PIPAL (alone or jointly) by `code/poolfr.py`, and no run adopted by it, has been scored on LIVE, CSIQ or TID2013 (`results/exp/poolfr/scorings.log` holds KADID-10k and PIPAL only). Known beforehand, from the stored frozen feature and not from this code: the public TOPIQ-FR PIPAL weights in plain form give LIVE .9432, CSIQ .9075, TID2013 .8198 (pair mode). The anchored form of these weights has not been looked at on these three databases. VCL@FER and LIVE Multiply Distorted are not used here and stay untouched for these models.
+
+**Machine.** All runs are made on one NVIDIA A100 (40 GB) in one software environment (`requirements.txt`; torch 2.7.1, CUDA 11.8), by `code/server/run_final.sh`. Nothing is taken over from the pilots on the laptop. Seed 0 was used for development; the final tests use **seeds 1, 2 and 3**.
+
+**Training data.** PIPAL: all public training references except A0028, A0218 (also in KADID-10k) and A0165 (also in CSIQ), 197 references, pool-relative, none held out. KADID-10k: all 81 references, absolute.
+
+**F1: trained on PIPAL alone.** Settings are those of the pilots, no further tuning.
+
+| arm | network | loss | batch (references x versions) | other settings | score |
+|---|---|---|---|---|---|
+| `f1-tq-usual` | TOPIQ-FR architecture | usual | 4 x 4 (better than 16 x 1 in the pilots) | 18 epochs, crop 224, lr 1e-4 / 1e-4, wd 1e-5 | s(D, R) |
+| `f1-tq-within` | the same | inside pools | 4 x 4 | the same | s(D, R) − s(R, R) |
+| `f1-cx-usual` | ConvNeXt-T network | usual | 8 x 1 (random batches; 2 x 4 cost this loss .019 in the pilots) | 2 epochs, crop 256, default rates | s(D, R) |
+| `f1-cx-within` | the same | inside pools | 2 x 4 | the same | s(D, R) − s(R, R) |
+| `f1-public` | public TOPIQ-FR PIPAL weights, not trained by us | — | — | — | both forms |
+
+**F2: joint training, ConvNeXt-T network,** crop 256, default rates.
+
+| arm | data | loss | batch | epochs | score |
+|---|---|---|---|---|---|
+| `f2-split` | KADID-10k absolute + PIPAL pool-relative | split, anchor trained (the approved design) | 2 x 4 | 2 | s(D, R) − s(R, R) |
+| `f2-usual` | the same | usual | 8 x 1 | 2 | s(D, R) |
+| `f2-usualp` | the same | usual | 2 x 4 | 2 | s(D, R) |
+| `f2-kadid` | KADID-10k alone | usual | 8 x 1 | 6 (about as many steps as the joint runs) | s(D, R) |
+
+**Targets.** LIVE and CSIQ in pair mode (primary). TID2013 in pair mode and in pool mode, and KADID-10k for F1 (a development target, marked as such), are secondary.
+
+**Primary comparisons (four).** The statistic is the difference in SROCC, mean over the three seeds and over LIVE and CSIQ:
+- H1: `f1-tq-within` minus `f1-tq-usual`.
+- H2: `f1-cx-within` minus `f1-cx-usual`.
+- H3: `f1-public` anchored minus plain (one set of weights, no seeds).
+- H4: `f2-split` minus `f2-usual`.
+Confidence interval and two-sided p value: bootstrap over whole references, drawn separately in each database, the same draw for both arms and all seeds, 5,000 draws, generator seed 0. Holm correction over the four. A comparison is **passed** if the difference is positive, its corrected p is below .05, and the difference is not below −.005 on either database alone. Everything else is reported as not passed, with its numbers. The bootstrap treats references as the sample; the spread over seeds is reported next to it (three seeds do not support a test of their own).
+
+**What H1, H2 and H4 do and do not show.** They compare two complete designs (loss, form of the score and, for the ConvNeXt-T network, batches). To separate the parts, both forms of the score are reported for every arm; the difference between the losses with both arms anchored is a secondary number.
+
+**Other secondary numbers.** PLCC after the logistic mapping; SROCC inside a reference; correlation of predicted and rated pool means; `f2-split` against `f2-kadid` and against `f2-usualp`; comparison with the best published values that we verified (PIPAL to LIVE .941, CSIQ .925, TID2013 .838, KADID-10k .895; KADID-10k to LIVE .977, CSIQ .970, TID2013 .921). A model is called above a published value only if its mean over the seeds is above it; no test is possible against a printed number. For `f1-public` the values are also given without CSIQ `aerial_city` and KADID-10k I38 and I71, whose photographs were in the training data of its authors.
+
+**Predictions written now.** H1, H2 and H3 positive. H1 larger than H2, because the plain score of the TOPIQ architecture carries a larger part that depends on the reference alone. H4 small (below .01) and possibly not passed: in the pilot the split loss repaired the levels of KADID-10k but gained only .002 to .004 in SROCC. On TID2013 pool mode gives the same value for both forms of one set of weights (they differ by a constant inside a pool), and is above pair mode for every arm.
+
+**Rules.** (1) No rating of LIVE, CSIQ or TID2013 is used before all 24 training runs and all predictions are complete; `code/final_tests.py` refuses otherwise and then scores everything once. (2) A run that breaks off goes on from its last saved epoch. A run is repeated from the start only if it has no usable state; it is never repeated because of its result. (3) A run whose loss becomes non-finite is reported as failed; its comparison is then made with the remaining seeds of both arms, and that is stated. (4) A short timing run (prefix `dry-`) tries out the commands; it is not scored. (5) Changes after this entry are listed here with their reason and time.

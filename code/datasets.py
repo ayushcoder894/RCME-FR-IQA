@@ -79,4 +79,45 @@ def livem():
     return [i for i in items if i['ref_id'] != 'wheel']
 
 
-LOADERS = {'csiq': csiq, 'kadid10k': kadid10k, 'tid2013': tid2013, 'live': live, 'livem': livem}
+def vclfer():
+    """VCL@FER (Zaric et al., Automatika 2012): 23 references, 552 distorted images (JPEG, JPEG2000, white noise, blur), MOS.
+    Used only as an untouched test database. data/vclfer/vclfer_mos.csv lists image, reference and MOS (from the 'mean' sheet of
+    the distributed results.xls). The images may not be redistributed: download them from http://www.vcl.fer.hr/quality/vclfer.html."""
+    root = os.path.join(DATA, 'vclfer')
+    items = []
+    for line in open(os.path.join(root, 'vclfer_mos.csv')).read().split('\n')[1:]:
+        if not line:
+            continue
+        dist, ref, mos = line.split(',')
+        items.append(dict(dist=os.path.join(root, 'vcl_fer', dist), ref=os.path.join(root, 'vcl_fer', ref), ref_id=ref.split('.')[0],
+                          score=float(mos), dtype=dist.split('_')[2].lower()))
+    return items
+
+
+def pipal(full=False):
+    """PIPAL (Gu et al., ECCV 2020), public training part: 200 references, 23,200 distorted images of 288 x 288, Elo scores (the winner of a
+    comparison gains points, so higher = better; pyiqa also lists it with lower_better: false). Used only as a transfer target (E12), scored
+    once. The scores may not be redistributed. The distortion family is the first code of the file name <ref>_<family>_<number>.bmp: pipal_00
+    to pipal_06, names in cross_pipal.py. The Val_ files of the archive are not used.
+    full=True: everything. Otherwise two files in $RCME_STAGE8 (default results/exp/stage8) are applied, if they exist: pipal_overlap.json
+    (check_overlap.py; references shared with KADID-10k are dropped) and then pipal_decision.json (cross_pipal.py time; if it says so, only
+    the first 100 of RandomState(0).permutation(sorted(references)) are kept)."""
+    import json
+    root = os.path.join(DATA, 'PIPAL')
+    refs = sorted(f[:-4] for f in os.listdir(os.path.join(root, 'Train_Label')) if f.endswith('.txt'))
+    for name in () if full else ('pipal_overlap.json', 'pipal_decision.json'):
+        path = os.path.join(os.environ.get('RCME_STAGE8', os.path.join(ROOT, 'results', 'exp', 'stage8')), name)
+        rule = json.load(open(path)) if os.path.exists(path) else {}
+        refs = [r for r in refs if r not in rule.get('removed', [])]
+        if rule.get('subsample'):
+            refs = sorted(np.random.RandomState(0).permutation(refs)[:100].tolist())
+    items = []
+    for r in refs:
+        for line in open(os.path.join(root, 'Train_Label', r + '.txt')).read().split():
+            name, elo = line.split(',')
+            items.append(dict(dist=os.path.join(root, 'Dist_Imgs', name), ref=os.path.join(root, 'Train_Ref', r + '.bmp'), ref_id=r,
+                              score=float(elo), dtype='pipal_' + name.split('_')[1]))
+    return items
+
+
+LOADERS = {'csiq': csiq, 'kadid10k': kadid10k, 'tid2013': tid2013, 'live': live, 'livem': livem, 'vclfer': vclfer, 'pipal': pipal}

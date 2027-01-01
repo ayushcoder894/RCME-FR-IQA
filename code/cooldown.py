@@ -4,14 +4,23 @@ import time
 import subprocess
 
 LIMIT = float(os.environ.get('GPU_MAX_TEMP', 83))
+RESUME = float(os.environ.get('GPU_RESUME_TEMP', LIMIT - 5))  # once paused, wait until this much cooler
+MAX_WAIT = float(os.environ.get('GPU_MAX_WAIT', 300))  # seconds per call
+
+
+def _temp():
+    q = subprocess.run(['nvidia-smi', '--query-gpu=temperature.gpu', '--format=csv,noheader'], capture_output=True, text=True, timeout=10)
+    return float(q.stdout.split()[0])
 
 
 def cooldown():
-    for _ in range(40):  # at most two minutes per call
-        try:
-            q = subprocess.run(['nvidia-smi', '--query-gpu=temperature.gpu', '--format=csv,noheader'], capture_output=True, text=True, timeout=10)
-            if float(q.stdout.split()[0]) < LIMIT:
-                return
-        except Exception:
+    try:
+        if _temp() < LIMIT:
             return
-        time.sleep(3)
+        t0 = time.time()
+        while time.time() - t0 < MAX_WAIT:
+            time.sleep(5)
+            if _temp() < RESUME:
+                return
+    except Exception:
+        return
