@@ -1,0 +1,8 @@
+f5-cx-usual-s3 (run 20270101-161718-b2f8f7)
+  3000 training rows in 25 pools, 375 steps per epoch, 5625 steps; offsets start at [1.761]
+    step 500/5625 loss 0.370 97s
+    step 1000/5625 loss 0.119 195s
+    step 1500/5625 loss 0.032 293s
+    step 2000/5625 loss 0.088 393s
+    step 2500/5625 loss 0.047 492s
+    step 3000/5625 loss 0.040 590s
