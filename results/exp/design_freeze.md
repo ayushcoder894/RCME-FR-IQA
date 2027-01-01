@@ -808,3 +808,26 @@ Without the shared photographs the public weights give CSIQ .9066 plain and .953
 4. Against published values: trained on PIPAL, the public TOPIQ weights with the anchored score are above the best verified value on all four databases; `f1-cx-within` is above on LIVE, CSIQ and TID2013 and below on KADID-10k; `f1-tq-within` is above on TID2013 only. `f2-kadid` and `f2-split` are below the published KADID-10k-trained values on all three. No test is possible against printed numbers.
 
 **Predictions checked.** Right: H1, H2, H3 positive; pool mode above pair mode on TID2013 for every arm. Wrong: H1 larger than H2 (.0167 against .0320); H4 below .01 and possibly not passed (.0173, passed). The pilot on KADID-10k did not show how much the anchor gives on CSIQ.
+
+### 2027-01-01 — Protocol of the final test F3 (feature model), fixed before any feature model fitted on PIPAL is scored on LIVE, CSIQ or TID2013
+
+**State.** The plan of 23 December names F3 as "the feature model in the Mundlak form with the in-context regressor" (claim C4). Known: on KADID-10k (development target, pair mode) ExtraTrees with 57 frozen features .9055 usual, .9258 Mundlak, .9264 centred; ridge .8915, .9008, .8991. The in-context regressor has not been fitted on PIPAL before. No feature model fitted on PIPAL has been scored on LIVE, CSIQ or TID2013. F1 and F2 have been scored on these databases with networks; their results (entry above) are known while this is written. VCL@FER and LIVE Multiply Distorted stay untouched.
+
+**Data.** Training: PIPAL, 197 references (without A0028, A0218, A0165), all rows. Targets: LIVE and CSIQ (pair mode), TID2013 (pair mode and with the own pool), KADID-10k (development target, reported as such). Features: those of the earlier feature models, computed before and stored without ratings in `results/exp/poolfr/features.npz`; every feature trained on ratings of PIPAL or KADID-10k is left out.
+
+**Forms** (x: features of a pair, m: mean of x over the pool, m0: mean of m over the training pools, y: rating). usual: f(x) fitted to y. Mundlak: f(x, m) fitted to y; pair mode uses m0 in place of m for every test pair, so one pair is enough; own-pool mode uses the mean of the target pool. Centred: f(x − m) fitted to y minus its pool mean; pair mode f(x − m0).
+
+**Regressors.** TabPFN v2 (tabpfn 2.1.0), frozen, training rows as context: main regressor. ExtraTrees (300 trees, minimum leaf 3, a third of the features): comparison. Random states 1, 2, 3; the SROCC is averaged over them, as in F1.
+
+**One setting, chosen on KADID-10k before anything else is predicted.** Features 57 or 118 x context rows per ensemble member 2,500 (16 members) or 10,000 (8 members), random state 0. Taken is the setting with the highest mean SROCC of the usual and the Mundlak form together, so that the choice does not favour one form; the same setting serves every TabPFN arm, and its feature set serves the trees. A setting that does not fit into the free GPU memory after three tries at different times is left out, and that is reported. In addition every arm is fitted on the 11 classical metrics alone.
+
+**Primary comparisons (three, Holm correction), TabPFN.** Statistic, bootstrap (whole references, 5,000 draws, seed 0) and the rule for "passed" as in F1/F2.
+- G1: Mundlak minus usual, pair mode, mean of LIVE and CSIQ.
+- G2: Mundlak minus usual, pair mode, TID2013.
+- G3: TID2013 with the own pool: Mundlak with the mean of the target pool minus the usual form, the pool mean of the scores removed from both. Both sides use the same information (the pool, no rating), so this tests whether knowing the pool at the level of the features adds to the simple removal of the pool mean of the scores.
+
+**Secondary** (uncorrected): the same comparisons for the centred form, for the trees and for the classical metrics alone; own pool against average pool on LIVE and CSIQ; PLCC, SROCC inside a reference, predicted against rated pool means; the values next to the best verified published ones for PIPAL-trained models (LIVE .941, CSIQ .925, TID2013 .838, KADID-10k .895) and next to the networks of F1. Above a published value means: the mean over the random states is above it; no test is possible.
+
+**Predictions written now.** G1 and G2 positive. G3 between −.01 and +.01 and not passed (pilot P2: copies of the features relative to the pool did no more than the removal of the pool mean). The gain with the classical metrics alone is larger than with all features. Own pool instead of average pool lowers the SROCC on LIVE and CSIQ.
+
+**Rules.** No rating of LIVE, CSIQ or TID2013 is read before all arms are complete; `code/feature_model.py score` refuses otherwise and scores once. An arm is not fitted again because of its result. What is found is reported whatever it is; if G1 and G2 are not passed, claim C4 is dropped.

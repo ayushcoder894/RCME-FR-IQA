@@ -1,0 +1,22 @@
+#!/bin/bash
+# Final tests F3 and F4 on the server (protocols: results/exp/design_freeze.md). Each step can be started again; finished parts are kept.
+# bash code/server/run_features.sh env     separate environment with TabPFN (the one of the networks is not changed)
+# bash code/server/run_features.sh f3      checks, choice of the setting on KADID-10k, all fits; nothing is scored on LIVE, CSIQ, TID2013
+# bash code/server/run_features.sh score   scores F3 once
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
+cd "$RCME_ROOT"
+V2="$RCME_HOME/venv_tab" P2="$RCME_HOME/venv_tab/bin/python"
+case "${1:-}" in
+  env)
+    [ -x "$P2" ] || uv venv --python 3.11 "$V2"
+    uv pip install --python "$P2" torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu118
+    uv pip install --python "$P2" -r requirements.txt
+    "$P2" -c "import cv2" 2>/dev/null || { uv pip uninstall --python "$P2" opencv-python; uv pip install --python "$P2" --reinstall opencv-python-headless==4.12.0.88; }
+    uv pip install --python "$P2" --no-deps tabpfn==2.1.0
+    TABPFN_DISABLE_TELEMETRY=1 "$P2" -c "import torch, tabpfn, sklearn; assert torch.cuda.is_available(); print('tabpfn', tabpfn.__version__, 'sklearn', sklearn.__version__)"
+    echo "ENV DONE" ;;
+  f3) "$P2" code/feature_model.py selftest; "$P2" code/feature_model.py check; "$P2" code/feature_model.py dev; "$P2" code/feature_model.py fit ;;
+  score) "$P2" code/feature_model.py score 2>&1 | tee "$RCME_HOME/logs/f3_tests.log" ;;
+  *) echo "usage: run_features.sh env|f3|score"; exit 1 ;;
+esac
