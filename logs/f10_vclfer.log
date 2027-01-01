@@ -1,0 +1,37 @@
+wrote /workspace/ayush/rcme/data/vclfer/vclfer_mos.csv
+wrote /workspace/ayush/rcme/RCME-FR-IQA/results/labels/vclfer.npz (552 images; ignored by git, do not redistribute)
+wrote /workspace/ayush/rcme/RCME-FR-IQA/results/labels/livem.npz (420 images; ignored by git, do not redistribute)
+pipal: no folder /workspace/ayush/rcme/data/pipal, skipped
+vclfer: IMAGES IDENTICAL
+vclfer f1-tq-usual-s1
+vclfer f1-tq-usual-s2
+vclfer f1-tq-usual-s3
+  f1-tq-within-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+vclfer f1-tq-within-s1
+vclfer f1-tq-within-s2
+vclfer f1-tq-within-s3
+vclfer f1-cx-usual-s1
+vclfer f1-cx-usual-s2
+vclfer f1-cx-usual-s3
+  f1-cx-within-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+vclfer f1-cx-within-s1
+vclfer f1-cx-within-s2
+vclfer f1-cx-within-s3
+  f1-public: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+vclfer f1-public
+vclfer f5-kadid-public
+vclfer f8-usual-near-s1
+vclfer f8-usual-near-s2
+vclfer f8-usual-near-s3
+vclfer f8-usual-far-s1
+vclfer f8-usual-far-s2
+vclfer f8-usual-far-s3
+vclfer f8-within-near-s1
+vclfer f8-within-near-s2
+vclfer f8-within-near-s3
+vclfer f8-within-far-s1
+vclfer f8-within-far-s2
+vclfer f8-within-far-s3
+vclfer ahiq
+NETS DONE vclfer 27 models
+exit 0

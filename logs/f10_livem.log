@@ -1,0 +1,35 @@
+/workspace/ayush/rcme/data/livem.tgz: OK
+SELFTEST PASSED
+livem: IMAGES IDENTICAL
+livem f1-tq-usual-s1
+livem f1-tq-usual-s2
+livem f1-tq-usual-s3
+  f1-tq-within-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+livem f1-tq-within-s1
+livem f1-tq-within-s2
+livem f1-tq-within-s3
+livem f1-cx-usual-s1
+livem f1-cx-usual-s2
+livem f1-cx-usual-s3
+  f1-cx-within-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+livem f1-cx-within-s1
+livem f1-cx-within-s2
+livem f1-cx-within-s3
+  f1-public: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+livem f1-public
+livem f5-kadid-public
+livem f8-usual-near-s1
+livem f8-usual-near-s2
+livem f8-usual-near-s3
+livem f8-usual-far-s1
+livem f8-usual-far-s2
+livem f8-usual-far-s3
+livem f8-within-near-s1
+livem f8-within-near-s2
+livem f8-within-near-s3
+livem f8-within-far-s1
+livem f8-within-far-s2
+livem f8-within-far-s3
+livem ahiq
+NETS DONE livem 27 models
+exit 0
