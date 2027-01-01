@@ -25,3 +25,6 @@ f5-tq-usual-s3 (run 20270101-161411-d0a550)
   trained 11220 steps in 2576s, peak 3.4 GB
   judgement: offsets [0.0], scales [1.0]
 POOLFR TRAIN FINISHED
+  csiq: 866 scores in 14s
+  kadid10k: 10125 scores in 115s
+POOLFR PREDICT FINISHED
