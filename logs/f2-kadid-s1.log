@@ -1,0 +1,12 @@
+f2-kadid-s1 (run 20270101-103413-a523b2)
+  10125 training rows in 81 pools, 1265 steps per epoch, 7590 steps; offsets start at [1.591]
+    step 500/7590 loss 0.497 80s
+    step 1000/7590 loss 0.040 152s
+    step 1500/7590 loss 0.066 223s
+    step 2000/7590 loss 0.078 294s
+    step 2500/7590 loss 0.069 366s
+    step 3000/7590 loss 0.073 446s
+    step 3500/7590 loss 0.017 543s
+    step 4000/7590 loss 0.089 640s
+    step 4500/7590 loss 0.028 736s
+    step 5000/7590 loss 0.059 840s
