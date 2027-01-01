@@ -1,0 +1,6 @@
+f2-usualp-s2 (run 20270101-114456-8b1de6)
+  32977 training rows in 278 pools, 4152 steps per epoch, 8304 steps; offsets start at [1.591, 2.019]
+    step 500/8304 loss 0.300 57s
+    step 1000/8304 loss 0.321 113s
+    step 1500/8304 loss 0.420 169s
+    step 2000/8304 loss 0.293 226s

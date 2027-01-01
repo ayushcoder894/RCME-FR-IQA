@@ -18,3 +18,11 @@
 2027-01-01 10:59:49 f1-tq-within-s2 attempt 3
 2027-01-01 11:00:23 f1-tq-within-s2 FAILED after 3 attempts
 2027-01-01 11:00:23 f1-cx-usual-s2 attempt 1
+2027-01-01 11:22:43 f1-cx-usual-s2 complete
+2027-01-01 11:22:43 f1-cx-within-s2 attempt 1
+2027-01-01 11:38:12 f1-cx-within-s2 complete
+2027-01-01 11:38:12 f2-split-s2 attempt 1
+2027-01-01 11:44:52 f1-tq-within-s1 complete
+2027-01-01 11:44:52 f2-usual-s2 attempt 1
+2027-01-01 11:44:53 f1-tq-usual-s1 complete
+2027-01-01 11:44:53 f2-usualp-s2 attempt 1

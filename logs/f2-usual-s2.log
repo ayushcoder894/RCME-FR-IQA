@@ -1,0 +1,5 @@
+f2-usual-s2 (run 20270101-114455-fe9745)
+  32977 training rows in 278 pools, 4122 steps per epoch, 8244 steps; offsets start at [1.591, 2.019]
+    step 500/8244 loss 0.489 70s
+    step 1000/8244 loss 0.159 140s
+    step 1500/8244 loss 0.424 210s

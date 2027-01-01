@@ -40,3 +40,22 @@ f1-tq-within-s1 (run 20270101-095036-45b86a)
     step 19000/25704 loss 0.162 4935s
     step 19500/25704 loss 0.126 5086s
     step 20000/25704 loss 0.102 5232s
+    step 20500/25704 loss 0.200 5376s
+    step 21000/25704 loss 0.088 5496s
+    step 21500/25704 loss 0.185 5616s
+    step 22000/25704 loss 0.139 5738s
+    step 22500/25704 loss 0.052 5861s
+    step 23000/25704 loss 0.125 5983s
+    step 23500/25704 loss 0.228 6105s
+    step 24000/25704 loss 0.204 6227s
+    step 24500/25704 loss 0.138 6347s
+    step 25000/25704 loss 0.059 6466s
+    step 25500/25704 loss 0.101 6588s
+  trained 25704 steps in 6638s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 19s
+  csiq: 866 scores in 17s
+  tid2013: 3000 scores in 38s
+  kadid10k: 10125 scores in 126s
+POOLFR PREDICT FINISHED
