@@ -4,3 +4,22 @@ f2-usualp-s2 (run 20270101-114456-8b1de6)
     step 1000/8304 loss 0.321 113s
     step 1500/8304 loss 0.420 169s
     step 2000/8304 loss 0.293 226s
+    step 2500/8304 loss 0.266 282s
+    step 3000/8304 loss 0.648 338s
+    step 3500/8304 loss 0.092 395s
+    step 4000/8304 loss 0.919 451s
+    step 4500/8304 loss 0.276 508s
+    step 5000/8304 loss 0.244 565s
+    step 5500/8304 loss 0.055 621s
+    step 6000/8304 loss 0.103 674s
+    step 6500/8304 loss 0.051 727s
+    step 7000/8304 loss 0.066 784s
+    step 7500/8304 loss 0.083 841s
+    step 8000/8304 loss 0.253 898s
+  trained 8304 steps in 932s, peak 1.7 GB
+  judgement: offsets [0.0, -0.225], scales [1.0, 1.22]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 11s
+  csiq: 866 scores in 10s
+  tid2013: 3000 scores in 22s
+POOLFR PREDICT FINISHED

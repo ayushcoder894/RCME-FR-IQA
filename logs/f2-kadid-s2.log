@@ -1,0 +1,24 @@
+f2-kadid-s2 (run 20270101-115701-7c0e7d)
+  10125 training rows in 81 pools, 1265 steps per epoch, 7590 steps; offsets start at [1.591]
+    step 500/7590 loss 0.235 72s
+    step 1000/7590 loss 0.136 143s
+    step 1500/7590 loss 0.098 213s
+    step 2000/7590 loss 0.179 279s
+    step 2500/7590 loss 0.136 351s
+    step 3000/7590 loss 0.043 422s
+    step 3500/7590 loss 0.083 488s
+    step 4000/7590 loss 0.072 561s
+    step 4500/7590 loss 0.040 633s
+    step 5000/7590 loss 0.022 705s
+    step 5500/7590 loss 0.051 778s
+    step 6000/7590 loss 0.022 851s
+    step 6500/7590 loss 0.013 923s
+    step 7000/7590 loss 0.038 996s
+    step 7500/7590 loss 0.011 1068s
+  trained 7590 steps in 1081s, peak 2.3 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 11s
+  csiq: 866 scores in 10s
+  tid2013: 3000 scores in 21s
+POOLFR PREDICT FINISHED
