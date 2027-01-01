@@ -45,3 +45,17 @@ f1-tq-usual-s2 (run 20270101-104820-13e40d)
     step 21500/25704 loss 0.103 5179s
     step 22000/25704 loss 0.190 5277s
     step 22500/25704 loss 0.242 5382s
+    step 23000/25704 loss 0.138 5488s
+    step 23500/25704 loss 0.155 5592s
+    step 24000/25704 loss 0.242 5697s
+    step 24500/25704 loss 0.295 5802s
+    step 25000/25704 loss 0.180 5907s
+    step 25500/25704 loss 0.080 6013s
+  trained 25704 steps in 6056s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 17s
+  csiq: 866 scores in 13s
+  tid2013: 3000 scores in 36s
+  kadid10k: 10125 scores in 124s
+POOLFR PREDICT FINISHED

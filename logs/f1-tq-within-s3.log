@@ -8,3 +8,20 @@ f1-tq-within-s3 (run 20270101-120502-5678f0)
     step 3000/25704 loss 0.323 628s
     step 3500/25704 loss 0.151 730s
     step 4000/25704 loss 0.227 835s
+    step 4500/25704 loss 0.245 940s
+    step 5000/25704 loss 0.157 1045s
+    step 5500/25704 loss 0.228 1150s
+    step 6000/25704 loss 0.260 1256s
+    step 6500/25704 loss 0.156 1361s
+    step 7000/25704 loss 0.546 1463s
+    step 7500/25704 loss 0.323 1559s
+    step 8000/25704 loss 0.350 1653s
+    step 8500/25704 loss 0.098 1752s
+    step 9000/25704 loss 0.197 1855s
+    step 9500/25704 loss 0.149 1958s
+    step 10000/25704 loss 0.291 2061s
+    step 10500/25704 loss 0.347 2163s
+    step 11000/25704 loss 0.241 2266s
+    step 11500/25704 loss 0.173 2365s
+    step 12000/25704 loss 0.192 2463s
+    step 12500/25704 loss 0.156 2566s

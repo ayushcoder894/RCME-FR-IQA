@@ -10,3 +10,21 @@ f1-tq-usual-s3 (run 20270101-120131-6346fe)
     step 4000/25704 loss 0.433 828s
     step 4500/25704 loss 0.256 931s
     step 5000/25704 loss 0.283 1036s
+    step 5500/25704 loss 0.250 1141s
+    step 6000/25704 loss 0.298 1246s
+    step 6500/25704 loss 0.192 1351s
+    step 7000/25704 loss 0.559 1456s
+    step 7500/25704 loss 0.343 1562s
+    step 8000/25704 loss 0.264 1667s
+    step 8500/25704 loss 0.329 1759s
+    step 9000/25704 loss 0.248 1855s
+    step 9500/25704 loss 0.168 1953s
+    step 10000/25704 loss 0.290 2056s
+    step 10500/25704 loss 0.414 2159s
+    step 11000/25704 loss 0.251 2261s
+    step 11500/25704 loss 0.141 2364s
+    step 12000/25704 loss 0.220 2466s
+    step 12500/25704 loss 0.159 2565s
+    step 13000/25704 loss 0.223 2664s
+    step 13500/25704 loss 0.290 2767s
+    step 14000/25704 loss 0.152 2870s

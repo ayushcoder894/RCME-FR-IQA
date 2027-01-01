@@ -1,0 +1,5 @@
+f2-usual-s3 (run 20270101-124516-eb6723)
+  32977 training rows in 278 pools, 4122 steps per epoch, 8244 steps; offsets start at [1.591, 2.019]
+    step 500/8244 loss 0.436 72s
+    step 1000/8244 loss 0.409 143s
+    step 1500/8244 loss 0.276 214s

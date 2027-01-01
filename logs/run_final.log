@@ -34,3 +34,9 @@
 2027-01-01 12:04:58 f1-tq-within-s3 attempt 1
 2027-01-01 12:16:01 f2-kadid-s2 complete
 2027-01-01 12:16:01 f1-cx-usual-s3 attempt 1
+2027-01-01 12:32:08 f1-cx-usual-s3 complete
+2027-01-01 12:32:08 f1-cx-within-s3 attempt 1
+2027-01-01 12:32:48 f1-tq-usual-s2 complete
+2027-01-01 12:32:48 f2-split-s3 attempt 1
+2027-01-01 12:45:13 f1-cx-within-s3 complete
+2027-01-01 12:45:13 f2-usual-s3 attempt 1

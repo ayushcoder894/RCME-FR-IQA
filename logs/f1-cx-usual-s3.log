@@ -2,3 +2,20 @@ f1-cx-usual-s3 (run 20270101-121604-4a9ef2)
   22852 training rows in 197 pools, 2856 steps per epoch, 5712 steps; offsets start at [2.019]
     step 500/5712 loss 0.561 73s
     step 1000/5712 loss 0.324 146s
+    step 1500/5712 loss 0.162 219s
+    step 2000/5712 loss 0.465 291s
+    step 2500/5712 loss 0.264 364s
+    step 3000/5712 loss 0.244 438s
+    step 3500/5712 loss 0.099 511s
+    step 4000/5712 loss 0.761 583s
+    step 4500/5712 loss 0.246 656s
+    step 5000/5712 loss 0.210 728s
+    step 5500/5712 loss 0.253 799s
+  trained 5712 steps in 827s, peak 2.3 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 11s
+  csiq: 866 scores in 9s
+  tid2013: 3000 scores in 21s
+  kadid10k: 10125 scores in 79s
+POOLFR PREDICT FINISHED
