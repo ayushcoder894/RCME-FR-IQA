@@ -1,0 +1,35 @@
+{
+ "data": [
+  [
+   "kadid10k",
+   "abs"
+  ]
+ ],
+ "loss": "usual",
+ "anchor": 0,
+ "bb": "topiq",
+ "epochs": 0,
+ "crop": 0,
+ "pools": 0,
+ "per": 0,
+ "seed": 0,
+ "lr": 0.0,
+ "lr_bb": 0.0,
+ "lr_j": 0.0,
+ "wd": 0.0,
+ "holdout": {},
+ "split": {},
+ "public": "cfanet_fr_kadid_res50",
+ "run": "20270101-150514-1d3585",
+ "tag": "f5-kadid-public",
+ "held": "da39a3ee5e6b4b0d",
+ "judge": {
+  "a": [
+   0.0
+  ],
+  "b": [
+   1.0
+  ]
+ },
+ "time": "2027-01-01 15:05:17"
+}

@@ -1,0 +1,12 @@
+f5-tq-usual-s1 (run 20270101-150552-626924)
+  3000 training rows in 25 pools, 187 steps per epoch, 11220 steps; offsets start at [1.761]
+    step 500/11220 loss 0.133 119s
+    step 1000/11220 loss 0.128 237s
+    step 1500/11220 loss 0.096 356s
+    step 2000/11220 loss 0.049 484s
+    step 2500/11220 loss 0.057 617s
+    step 3000/11220 loss 0.054 737s
+    step 3500/11220 loss 0.047 863s
+    step 4000/11220 loss 0.053 992s
+    step 4500/11220 loss 0.030 1112s
+    step 5000/11220 loss 0.076 1231s

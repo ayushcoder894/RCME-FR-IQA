@@ -1,0 +1,34 @@
+SELFTEST PASSED
+{'PSNR': 0.837, 'SSIM': 0.918, 'MS-SSIM': 0.846, 'IW-SSIM': 0.841, 'VIFp': 0.876, 'VIF': 0.859, 'FSIM': 0.963, 'GMSD': 0.878, 'VSI': 0.952, 'MDSI': 1.0, 'HaarPSI': 0.87, 'NLPD': 0.851, 'DSS': 0.785, 'LPIPS (AlexNet)': 0.785, 'LPIPS (VGG)': 0.766, 'LPIPS+ (VGG)': 0.794, 'ST-LPIPS': 0.759, 'PieAPP': 0.726, 'DeepDC': 0.693, 'MS-SWD': 0.511, 'DISTS (KADID-10k)': 0.718, 'WaDIQaM (KADID-10k)': 0.887, 'TOPIQ (KADID-10k)': 0.847, 'TOPIQ (PIPAL)': 0.684}
+DIRECTIONS AGREE
+Loading pretrained model STLPIPS from /workspace/ayush/rcme/cache/torch/hub/pyiqa/vgg_shift_tolerant.pth
+Loading pretrained model LPIPS from /workspace/ayush/rcme/cache/torch/hub/pyiqa/LPIPS_v0.1_vgg-a78928a0.pth
+Loading pretrained model MS_SWD_learned from /workspace/ayush/rcme/cache/torch/hub/pyiqa/msswd_weights.pth
+Loading pretrained model DISTS from /workspace/ayush/rcme/cache/torch/hub/pyiqa/DISTS_weights-f5e65c96.pth
+Loading pretrained model WaDIQaM from /workspace/ayush/rcme/cache/torch/hub/pyiqa/WaDIQaM-kadid-f7541ea5.pth
+Loading pretrained model CFANet from /workspace/ayush/rcme/cache/torch/hub/pyiqa/cfanet_fr_pipal_res50-69bbe5ba.pth
+Loading pretrained model CFANet from /workspace/ayush/rcme/cache/torch/hub/pyiqa/cfanet_fr_kadid_res50-2c4cc61d.pth
+csiq 100 pairs, 0 to do
+saved csiq (100, 8) {'kad_topiq': (100, 512), 'mor_topiqp': (100, 512)}
+MORE EXTRACTION FINISHED
+Loading pretrained model STLPIPS from /workspace/ayush/rcme/cache/torch/hub/pyiqa/vgg_shift_tolerant.pth
+Loading pretrained model LPIPS from /workspace/ayush/rcme/cache/torch/hub/pyiqa/LPIPS_v0.1_vgg-a78928a0.pth
+Loading pretrained model MS_SWD_learned from /workspace/ayush/rcme/cache/torch/hub/pyiqa/msswd_weights.pth
+Loading pretrained model CFANet from /workspace/ayush/rcme/cache/torch/hub/pyiqa/cfanet_fr_pipal_res50-69bbe5ba.pth
+kadid10k 10125 pairs, 0 to do
+Traceback (most recent call last):
+  File "/workspace/ayush/rcme/RCME-FR-IQA/code/extract_more.py", line 110, in <module>
+    main(name, models, lim)
+  File "/workspace/ayush/rcme/RCME-FR-IQA/code/extract_more.py", line 94, in main
+    assert np.isfinite(X).all() and all(np.isfinite(v).all() for v in D.values())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+extract_more.py stopped at its check of finite values (VIF of reference I23); the parts are saved and pool_effect.py mor goes on
+VIF not finite: 125 pairs of ['I23']
+computed again: 125 ; 20 other pairs agree with their stored values
+KADID-10k: ['mor_deepdc', 'mor_lpips_vggp', 'mor_msswd', 'mor_stlpips_vgg', 'mor_vif_sp'] (10125, 5)
+check of this machine, mor_deepdc: 100 CSIQ pairs, largest difference 1.05e-03, SROCC 0.999988
+check of this machine, mor_lpips_vggp: 100 CSIQ pairs, largest difference 1.08e-05, SROCC 1.000000
+check of this machine, mor_msswd: 100 CSIQ pairs, largest difference 2.95e-04, SROCC 1.000000
+check of this machine, mor_stlpips_vgg: 100 CSIQ pairs, largest difference 6.77e-05, SROCC 1.000000
+check of this machine, mor_vif_sp: 100 CSIQ pairs, largest difference 4.23e-04, SROCC 0.999988

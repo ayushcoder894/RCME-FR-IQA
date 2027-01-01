@@ -1,0 +1,19 @@
+f5-cx-within-s1 (run 20270101-150552-234add)
+  3000 training rows in 25 pools, 375 steps per epoch, 5625 steps; offsets start at [1.761]
+    step 500/5625 loss 0.152 65s
+    step 1000/5625 loss 0.072 130s
+    step 1500/5625 loss 0.087 194s
+    step 2000/5625 loss 0.076 259s
+    step 2500/5625 loss 0.047 324s
+    step 3000/5625 loss 0.044 389s
+    step 3500/5625 loss 0.040 459s
+    step 4000/5625 loss 0.012 535s
+    step 4500/5625 loss 0.005 606s
+    step 5000/5625 loss 0.016 671s
+    step 5500/5625 loss 0.048 737s
+  trained 5625 steps in 753s, peak 1.7 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  csiq: 866 scores in 12s
+  kadid10k: 10125 scores in 99s
+POOLFR PREDICT FINISHED
