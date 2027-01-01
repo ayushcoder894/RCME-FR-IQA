@@ -1,0 +1,10 @@
+f7-usual-rel-d0-s3 (run 20270101-193657-c6211e)
+  4050 training rows in 81 pools, 506 steps per epoch, 5566 steps; offsets start at [1.565]
+    step 500/5566 loss 0.280 109s
+    step 1000/5566 loss 0.283 222s
+    step 1500/5566 loss 0.242 335s
+    step 2000/5566 loss 0.057 447s
+    step 2500/5566 loss 0.091 560s
+    step 3000/5566 loss 0.008 672s
+    step 3500/5566 loss 0.020 784s
+    step 4000/5566 loss 0.008 891s

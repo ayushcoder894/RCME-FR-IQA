@@ -4,3 +4,17 @@ f7-within-rel-d0-s2 (run 20270101-191518-7a1f40)
     step 1000/5786 loss 0.026 181s
     step 1500/5786 loss 0.089 271s
     step 2000/5786 loss 0.023 360s
+    step 2500/5786 loss 0.067 450s
+    step 3000/5786 loss 0.028 539s
+    step 3500/5786 loss 0.015 628s
+    step 4000/5786 loss 0.228 720s
+    step 4500/5786 loss 0.033 809s
+    step 5000/5786 loss 0.022 898s
+    step 5500/5786 loss 0.019 986s
+  trained 5786 steps in 1037s, peak 1.7 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 15s
+  csiq: 866 scores in 13s
+  tid2013: 3000 scores in 33s
+POOLFR PREDICT FINISHED

@@ -1,0 +1,12 @@
+f7-usual-abs-d10-s3 (run 20270101-193357-62256e)
+  4050 training rows in 81 pools, 506 steps per epoch, 5566 steps; offsets start at [1.472]
+    step 500/5566 loss 0.095 112s
+    step 1000/5566 loss 0.222 215s
+    step 1500/5566 loss 0.041 329s
+    step 2000/5566 loss 0.099 442s
+    step 2500/5566 loss 0.026 554s
+    step 3000/5566 loss 0.067 667s
+    step 3500/5566 loss 0.095 779s
+    step 4000/5566 loss 0.015 891s
+    step 4500/5566 loss 0.029 1003s
+    step 5000/5566 loss 0.101 1111s
