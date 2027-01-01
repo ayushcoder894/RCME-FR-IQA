@@ -27,6 +27,24 @@
 !/results/logs/types_tid_challenge.log
 !/results/logs/types_tid_all.log
 
+# scores of VCL@FER and LIVE Multiply Distorted: not redistributed. code/strip_labels.py writes the copies without scores (preds/nolabels/).
+# results/labels is a whitelist, so that the scores of a new database are never added by accident
+/results/labels/*
+!/results/labels/NOTICE
+!/results/labels/live.npz
+!/results/labels/csiq.npz
+!/results/labels/tid2013.npz
+!/results/labels/kadid10k.npz
+/results/exp/preds/*vclfer*.npz
+/results/exp/preds/*livem*.npz
+/results/exp/seeds10/preds/*vclfer*.npz
+/results/exp/seeds10/preds/*livem*.npz
+
+# working files of the stage-8 scripts
+/results/exp/**/*.tmp
+/results/exp/**/*.tmp.npz
+/results/exp/**/*.lock
+
 # never commit
 __pycache__/
 *.pyc
