@@ -1,0 +1,7 @@
+Loading pretrained model CFANet from /workspace/ayush/rcme/cache/torch/hub/pyiqa/cfanet_fr_pipal_res50-69bbe5ba.pth
+f1-public: public weights cfanet_fr_pipal_res50 (trained by their authors on pipal; no row of it is held out)
+  live: 779 scores in 6s
+  csiq: 866 scores in 6s
+  tid2013: 3000 scores in 11s
+  kadid10k: 10125 scores in 43s
+POOLFR PREDICT FINISHED

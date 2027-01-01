@@ -1,0 +1,14 @@
+f2-split-s1 (run 20270101-100407-1f2dad)
+  32977 training rows in 278 pools, 4152 steps per epoch, 8304 steps; offsets start at [1.591, 2.019]
+    step 500/8304 loss 0.449 62s
+    step 1000/8304 loss 0.395 130s
+    step 1500/8304 loss 0.376 197s
+    step 2000/8304 loss 0.138 260s
+    step 2500/8304 loss 0.274 328s
+    step 3000/8304 loss 0.171 395s
+    step 3500/8304 loss 0.159 458s
+    step 4000/8304 loss 0.061 522s
+    step 4500/8304 loss 0.223 589s
+    step 5000/8304 loss 0.320 685s
+    step 5500/8304 loss 0.210 789s
+    step 6000/8304 loss 0.165 893s
