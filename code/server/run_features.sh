@@ -14,6 +14,7 @@
 # bash code/server/run_features.sh f10livem   LIVE Multiply Distorted: download, check of the images, network scores (GPU); nothing is scored
 # bash code/server/run_features.sh f10vclfer  the same for VCL@FER, after its owner-approved download into $IQA_DATA/vclfer/vcl_fer
 # bash code/server/run_features.sh f10trees   tree models (CPU), after both; f10score scores F10 once
+# bash code/server/run_features.sh f11score scores F11 once, after run_f11.sh
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$RCME_ROOT"
@@ -52,5 +53,6 @@ case "${1:-}" in
   f10vclfer) mkdir -p results/labels; "$PY" code/strip_labels.py --labels; "$PY" code/reserve.py nets vclfer ;;
   f10trees) "$P2" code/reserve.py trees ;;
   f10score) "$PY" code/reserve.py score 2>&1 | tee "$RCME_HOME/logs/f10_tests.log" ;;
-  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score|f9score|f10livem|f10vclfer|f10trees|f10score"; exit 1 ;;
+  f11score) "$PY" code/alternatives.py selftest; "$PY" code/alternatives.py score 2>&1 | tee "$RCME_HOME/logs/f11_tests.log" ;;
+  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score|f9score|f10livem|f10vclfer|f10trees|f10score|f11score"; exit 1 ;;
 esac

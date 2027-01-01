@@ -217,6 +217,16 @@ def loss_fn(q, t, a, b, free, pools, per):
     return F.smooth_l1_loss(p, t, beta=0.5) + 0.5 * corr_loss(p, t)
 
 
+def rank_loss(q, t, pools, per):
+    """Comparison method (alternatives.py): fidelity loss on all pairs of versions of the same reference (UNIQUE, A-FINE). Only the order
+    of the two ratings is used; the predicted probability is Phi((q_i - q_j) / sqrt(2)), a Thurstone model."""
+    i, j = torch.triu_indices(per, per, 1, device=q.device)
+    Q, Y = q.float().view(pools, per), t.view(pools, per)
+    ph = torch.special.ndtr((Q[:, i] - Q[:, j]) / 2 ** 0.5)
+    y = 0.5 * (torch.sign(Y[:, i] - Y[:, j]) + 1)
+    return (1 - torch.sqrt(y * ph + 1e-8) - torch.sqrt((1 - y) * (1 - ph) + 1e-8)).mean()
+
+
 def crop_pool(ds, r, size, rng):
     """One window and one flip for the reference and all its versions."""
     h, w = r.shape[:2]
@@ -350,12 +360,18 @@ def train(cfg, resume=None):
     hd = [p for n, p in model.named_parameters() if n.startswith('net.') and not n.startswith('net.bb.')]
     jd = list(model.judge.parameters())
     assert len(bb) + len(hd) + len(jd) == len(list(model.parameters()))
-    opt = torch.optim.AdamW([dict(params=bb, lr=cfg['lr_bb']), dict(params=hd, lr=cfg['lr']), dict(params=jd, lr=cfg['lr_j'], weight_decay=0.0)],
-                            weight_decay=cfg.get('wd', 0.02))
+    groups = [dict(params=bb, lr=cfg['lr_bb']), dict(params=hd, lr=cfg['lr']), dict(params=jd, lr=cfg['lr_j'], weight_decay=0.0)]
+    off = None
+    if cfg['loss'] == 'offset':  # comparison method (alternatives.py): one free offset per training pool, not used for prediction
+        names = {k: n for n, k in enumerate(by_ref)}
+        pool_no = torch.tensor([names.get(k, -1) for k in key], device=DEV)
+        off = nn.Parameter(torch.zeros(len(names), device=DEV))
+        groups.append(dict(params=[off], lr=cfg['lr_j'], weight_decay=0.0))
+    opt = torch.optim.AdamW(groups, weight_decay=cfg.get('wd', 0.02))
     steps = len(epoch_plan(by_ref, per, pools, np.random.default_rng(0)))
     steps = min(steps, DRY) if DRY else steps
     total = cfg['epochs'] * steps
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[cfg['lr_bb'], cfg['lr'], cfg['lr_j']], total_steps=total, pct_start=0.08)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=[cfg['lr_bb'], cfg['lr'], cfg['lr_j']] + [cfg['lr_j']] * (off is not None), total_steps=total, pct_start=0.08)
     ema = copy.deepcopy(model).eval()
     ep_, np_ = list(ema.parameters()), list(model.parameters())
     pairs = N.Pairs(items)
@@ -366,6 +382,8 @@ def train(cfg, resume=None):
         assert ck['cfg'] == json.loads(json.dumps(same)) and ck['steps'] == steps, 'the saved state belongs to other settings'
         model.load_state_dict(ck['model']); ema.load_state_dict(ck['ema']); opt.load_state_dict(ck['opt']); sched.load_state_dict(ck['sched'])
         rng.bit_generator.state = ck['rng']
+        if off is not None:
+            off.data.copy_(ck['off'])
         torch.set_rng_state(ck['torch_rng'])
         step, ep0 = ck['step'], ck['ep']
         cfg['resumed'] = cfg.get('resumed', []) + [dict(after_epoch=ep0, run_before=ck['run'])]
@@ -381,7 +399,9 @@ def train(cfg, resume=None):
             with amp():
                 q = model.net.pool_scores(d, r, per, cfg['anchor'])
             a, b = model.judge(dbp)
-            loss = loss_fn(q, t_, a, b, free[dbp], pools, per)
+            if off is not None:
+                a = a + off[pool_no[torch.as_tensor(rows[::per], device=DEV)]]
+            loss = rank_loss(q, t_, pools, per) if cfg['loss'] == 'rank' else loss_fn(q, t_, a, b, free[dbp], pools, per)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(np_, 1.0)
@@ -397,7 +417,7 @@ def train(cfg, resume=None):
         if resume and ep + 1 < cfg['epochs']:
             torch.save(dict(cfg=json.loads(json.dumps(same)), steps=steps, model=model.state_dict(), ema=ema.state_dict(), opt=opt.state_dict(),
                             sched=sched.state_dict(), rng=rng.bit_generator.state, torch_rng=torch.get_rng_state(), step=step, ep=ep + 1,
-                            run=cfg['run']), resume + '.tmp')
+                            run=cfg['run'], **({} if off is None else dict(off=off.detach()))), resume + '.tmp')
             os.replace(resume + '.tmp', resume)
             if os.environ.get('POOLFR_STOP_AFTER') == str(ep + 1):
                 raise SystemExit(f'stopped after epoch {ep + 1} (POOLFR_STOP_AFTER)')
@@ -668,7 +688,7 @@ def parse(argv):
     assert ('rows' in o) == ('level' in o), '--rows and --level belong together'
     names = [n for n, *_ in cfg['data']]
     assert all(len(x) == 2 and x[0] in LOADERS and x[1] in ('abs', 'rel') for x in cfg['data']) and len(set(names)) == len(names), '--data=db:abs|rel,...'
-    assert cfg['loss'] in ('split', 'usual', 'within') and cfg['anchor'] in (0, 1)
+    assert cfg['loss'] in ('split', 'usual', 'within', 'rank', 'offset') and cfg['anchor'] in (0, 1)
     assert set(cfg['holdout']) | set(cfg['split']) <= set(names), 'hold-out or split of a database that is not in --data'
     assert not set(cfg['holdout']) & set(cfg['split']), 'a database has either a hold-out or a split'
     return cfg, o

@@ -1148,3 +1148,23 @@ Complete design − usual: +.0029 with 25 photographs, +.0031 with 75. Loss alon
 **Limits.** Tested with KADID-10k only; an interaction with something else in TID2013 is not excluded. The three n75 selections share 69 or 70 of their 75 references (81 exist), so they are less independent than the n25 selections (7 to 9 shared).
 
 **Before F10.** `code/strip_labels.py`, which writes the local rating files, was missing in the repository; it was added in commit cdbd7be together with the ignore rules. F10 had not been scored.
+
+### 2027-01-02 — Protocol of the test F11 (comparison with known ways to train without pool levels), fixed before any run and before the result of F10 is known
+
+**Why.** F1 compares the complete design only with the usual loss. Two known methods also avoid wrong pool levels in training: a loss on the order inside a reference, and a free offset for every pool. Without them the paper cannot say whether the design adds anything. The argument for the anchor also makes a prediction: no method of this kind tells the network the level of a pool in training, so the level of its plain score is arbitrary in pair mode, and the anchor should help all of them.
+
+**Methods.** PIPAL as in F1 (197 references), both architectures, seeds 1 to 3, settings of F1; only the loss differs (checked field by field). Nothing is tuned.
+- "rank": fidelity loss on all pairs of versions of the same reference in the batch, Thurstone probability with fixed variance, only the order of the ratings (as in UNIQUE and A-FINE). Batches as for the complete design.
+- "offset": usual loss on prediction plus one learned offset per training pool (fixed effects); the offsets are not used for prediction. Batches as for the usual loss; learning rate of the offsets ten times that of the head, no weight decay.
+These are our implementations of the ideas inside our training, not the published systems. The usual and the complete arms are the stored runs of F1, whose results are known.
+
+**Primary comparisons (eight, Holm; SROCC in pair mode, mean of LIVE and CSIQ as in F1; bootstrap over references, 5,000 draws). Predicted: all positive.**
+- S1, S2: rank, anchored − plain (TOPIQ, ConvNeXt).
+- S3, S4: offset, anchored − plain (TOPIQ, ConvNeXt).
+- S5, S6: complete design − rank plain (TOPIQ, ConvNeXt).
+- S7, S8: complete design − offset plain (TOPIQ, ConvNeXt).
+Passed as in F1. Secondary (uncorrected): the same on TID2013 and KADID-10k; complete design − anchored rank and − anchored offset; rank and offset plain − usual plain.
+
+**Reading, fixed now.** S1 to S4 passed: the anchor is stated as a general addition to training without pool levels. S5 to S8 passed: the complete design is better than the known methods as they are normally used. If rank or offset with the anchor is better than the complete design, the paper says so, and recommends the better loss together with the anchor as a finding of this test, not as a planned method. LIVE and CSIQ have been used in F1 to F9, so this is a comparison of methods and no confirmation on unseen data; that is F10.
+
+**Rules.** As in F1: one scoring after everything is complete (`code/alternatives.py score`), no repetition because of a result.
