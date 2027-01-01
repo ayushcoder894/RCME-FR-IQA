@@ -1,0 +1,21 @@
+== tq
+dry-tq (run 20270101-094621-66e513)
+  22852 training rows in 197 pools, 300 steps per epoch, 300 steps; offsets start at [2.019]
+  trained 300 steps in 20s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+  kadid10k: 10125 scores in 43s
+POOLFR TRAIN FINISHED
+== cx
+dry-cx (run 20270101-094733-a15ac7)
+  22852 training rows in 197 pools, 300 steps per epoch, 300 steps; offsets start at [2.019]
+  trained 300 steps in 13s, peak 1.7 GB
+  judgement: offsets [0.0], scales [1.0]
+  kadid10k: 10125 scores in 32s
+POOLFR TRAIN FINISHED
+== mx
+dry-mx (run 20270101-094826-8db05b)
+  32977 training rows in 278 pools, 300 steps per epoch, 300 steps; offsets start at [1.591, 2.019]
+  trained 300 steps in 16s, peak 1.8 GB
+  judgement: offsets [1.55, 2.018], scales [1.0, 1.063]
+  kadid10k: no held-out rows, nothing to predict
+POOLFR TRAIN FINISHED
