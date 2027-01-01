@@ -8,3 +8,13 @@ f8-within-near-s2 (run 20270101-202215-47153f)
     step 3000/5684 loss 0.281 451s
     step 3500/5684 loss 0.129 527s
     step 4000/5684 loss 0.278 601s
+    step 4500/5684 loss 0.396 673s
+    step 5000/5684 loss 0.542 746s
+    step 5500/5684 loss 0.264 824s
+  trained 5684 steps in 849s, peak 1.7 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 14s
+  csiq: 866 scores in 13s
+  tid2013: 3000 scores in 26s
+POOLFR PREDICT FINISHED

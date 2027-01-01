@@ -1,0 +1,20 @@
+f8-within-near-s3 (run 20270101-203725-525b65)
+  11368 training rows in 98 pools, 1421 steps per epoch, 5684 steps; offsets start at [2.032]
+    step 500/5684 loss 0.229 50s
+    step 1000/5684 loss 0.289 96s
+    step 1500/5684 loss 0.118 142s
+    step 2000/5684 loss 0.474 178s
+    step 2500/5684 loss 0.499 214s
+    step 3000/5684 loss 0.229 252s
+    step 3500/5684 loss 0.360 289s
+    step 4000/5684 loss 0.045 325s
+    step 4500/5684 loss 0.019 363s
+    step 5000/5684 loss 0.450 401s
+    step 5500/5684 loss 0.089 435s
+  trained 5684 steps in 447s, peak 1.7 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 7s
+  csiq: 866 scores in 6s
+  tid2013: 3000 scores in 10s
+POOLFR PREDICT FINISHED

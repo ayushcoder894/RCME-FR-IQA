@@ -6,3 +6,15 @@ f8-usual-far-s3 (run 20270101-202215-78726b)
     step 2000/5684 loss 0.644 376s
     step 2500/5684 loss 0.185 469s
     step 3000/5684 loss 0.323 563s
+    step 3500/5684 loss 0.086 653s
+    step 4000/5684 loss 0.103 743s
+    step 4500/5684 loss 0.316 840s
+    step 5000/5684 loss 0.687 919s
+    step 5500/5684 loss 0.390 978s
+  trained 5684 steps in 999s, peak 2.3 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 10s
+  csiq: 866 scores in 8s
+  tid2013: 3000 scores in 18s
+POOLFR PREDICT FINISHED
