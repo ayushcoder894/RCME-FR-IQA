@@ -1131,3 +1131,20 @@ Passed = positive, Holm p < .05, and no database below −.005, as in F1.
 **Reading, fixed now.** A claim that is passed is stated as confirmed on unseen databases. A claim that is not passed is stated with this result next to it in the same table; with 23 and 14 references the intervals are wide, so "not passed" is not read as "no effect" when the interval includes the gain of F1, F3 or F5. The comparison with HaarPSI is reported whatever it gives.
 
 **Rules.** One scoring after everything is complete (`code/reserve.py score`). No repetition because of a result. Ratings of these databases are not printed or stored in the repository. VCL@FER is downloaded from its own page only, after the owner has accepted its terms, and is not passed on.
+
+### 2027-01-02 — Results of the test F9 (scored once, by `code/photos.py` at commit 53ffcf1)
+
+**Runs.** 12 of 12 at the first try. All 24 rows of correlations and all differences were computed again on another machine: identical; intervals and p values were not. Settings and selection of every run were checked from the stored files.
+
+| | comparison (SROCC, mean of LIVE, CSIQ, TID2013) | difference [95% interval] | p (Holm) | |
+|---|---|---|---|---|
+| N1 | gain of the complete design with 75 photographs minus with 25 | +.0002 [−.0020, .0026]; seeds +.0051, +.0029, −.0073 | .78 | **not confirmed** |
+| N2 | usual − complete design, 25 photographs | −.0029 [−.0050, −.0009]; seeds −.0013, −.0032, −.0042 | .0128 | **not confirmed, opposite sign** |
+
+Complete design − usual: +.0029 with 25 photographs, +.0031 with 75. Loss alone with 25 photographs: +.0035.
+
+**Reading by the rules fixed before.** The cost of the complete design on TID2013 (J1, J2) is not explained by the small number of photographs, and the paper says that it is unexplained. Both predictions were wrong.
+
+**Limits.** Tested with KADID-10k only; an interaction with something else in TID2013 is not excluded. The three n75 selections share 69 or 70 of their 75 references (81 exist), so they are less independent than the n25 selections (7 to 9 shared).
+
+**Before F10.** `code/strip_labels.py`, which writes the local rating files, was missing in the repository; it was added in commit cdbd7be together with the ignore rules. F10 had not been scored.
