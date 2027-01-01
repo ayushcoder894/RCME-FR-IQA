@@ -186,26 +186,57 @@ def directions():
 
 
 def mor():
-    feat = os.environ.get('RCME_FEATURES', os.path.join(T.ROOT, 'results', 'features'))
+    """Reads the saved parts of extract_more.py. VIF of the pyiqa package is not finite for one reference of KADID-10k (I23): a quadratic form
+    that cannot be negative comes out slightly negative in 32-bit arithmetic. Only the values that are not finite are computed again, with this
+    form limited to 0 from below; 20 other pairs are computed in the same way and must equal their stored values."""
+    import glob
+    import torch
+    import pyiqa
+    import features as FT
     from poolfr import load_db
-    with open(os.path.join(feat, 'kadid10k_more.pkl'), 'rb') as h:
-        d = pickle.load(h)
-    at = {F.key(i['dtype'], i['dist']): j for j, i in enumerate(load_db('kadid10k'))}
-    assert d['files'] == [os.path.basename(i['dist']) for i in load_db('kadid10k')]
+    feat = os.environ.get('RCME_FEATURES', os.path.join(T.ROOT, 'results', 'features'))
+    its, got = load_db('kadid10k'), {}
+    for f in glob.glob(os.path.join(feat, 'kadid10k_more_chunks', '*.pkl')):
+        with open(f, 'rb') as h:
+            got.update(pickle.load(h))
+    names = sorted(got[its[0]['dist']][0])
+    X = np.array([[got[i['dist']][0][n] for n in names] for i in its], float)
+    assert len(names) == 5
+    c = names.index('mor_vif_sp')
+    bad = np.where(~np.isfinite(X[:, c]))[0]
+    assert np.isfinite(np.delete(X, c, 1)).all() and len(bad) <= 125
+    print('VIF not finite:', len(bad), 'pairs of', sorted({its[i]['ref_id'] for i in bad}))
+    m = pyiqa.create_metric('vif', device=FT.DEVICE, as_loss=False)
+    old = m.net.refparams_vecgsm
+
+    def limited(org):
+        ss, l, cu = old(org)
+        return [v.clamp(min=0) for v in ss], l, cu
+    m.net.refparams_vecgsm = limited
+    same = np.random.RandomState(0).permutation(np.setdiff1d(np.arange(len(its)), bad))[:20]
+    with torch.no_grad():
+        for i in np.concatenate([same, bad]):
+            d, r = FT.load_rgb(its[i]['dist']), FT.load_rgb(its[i]['ref'])
+            v = float(m(FT.to_t(d), FT.to_t(r)).item())
+            assert np.isfinite(v) and (i in bad or abs(v - X[i, c]) < 1e-4), (its[i]['dist'], v, X[i, c])
+            if i in bad:
+                X[i, c] = v
+    print('computed again:', len(bad), '; 20 other pairs agree with their stored values')
+    at = {F.key(i['dtype'], i['dist']): j for j, i in enumerate(its)}
     with np.load(F.FEAT) as f:
         keys = f['kadid10k_keys']
     ix = [at[k] for k in keys.tolist()]
-    np.savez(MOR, keys=keys, **{n: d['X'][ix, j].astype(np.float32) for j, n in enumerate(d['names'])})
-    print('KADID-10k:', d['names'], d['X'].shape)
+    assert np.isfinite(X).all()
+    np.savez(MOR, keys=keys, **{n: X[ix, j].astype(np.float32) for j, n in enumerate(names)})
+    print('KADID-10k:', names, X.shape)
     done = {}
-    import glob
     for f in glob.glob(os.path.join(feat, 'csiq_more_chunks', '*.pkl')):
         with open(f, 'rb') as h:
             done.update(pickle.load(h))
-    X, names, _ = F.table('csiq')
+    Xc, all_names, _ = F.table('csiq')
     rows = [(j, done[i['dist']][0]) for j, i in enumerate(load_db('csiq')) if i['dist'] in done]
-    for n in d['names']:
-        a, b = np.array([X[j, names.index(n)] for j, _ in rows]), np.array([v[n] for _, v in rows])
+    for n in names:
+        a, b = np.array([Xc[j, all_names.index(n)] for j, _ in rows]), np.array([v[n] for _, v in rows])
         print(f'check of this machine, {n}: {len(rows)} CSIQ pairs, largest difference {np.abs(a - b).max():.2e}, SROCC {srocc(a, b):.6f}')
         assert srocc(a, b) > .999
 

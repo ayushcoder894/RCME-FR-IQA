@@ -917,3 +917,7 @@ Trained models, as a table without tests: all arms of F1, F2 and F3 and the five
 **Reading, fixed now.** A claim is called replicated if its comparison is passed: the complete design by J1 and J2, the anchor on published weights by J3, the pool-aware fit by J4. What is not passed is reported in the same table, and the claim is then limited to PIPAL or to TOPIQ.
 
 **Rules.** As in F1: one scoring after everything is complete (`code/replication.py score`), no repetition because of a result, technical repetitions are named.
+
+### 2027-01-01 — F4, technical change before the run: VIF of one KADID-10k reference
+
+The preparation of F4 stopped at a check: VIF (pyiqa) is not a number for the 125 versions of KADID-10k reference I23. Cause, found on the server: a quadratic form that cannot be negative comes out slightly negative in 32-bit arithmetic for one band of this reference, and a logarithm of a negative number follows. None of the other 80 references has such a value. Change: for these 125 pairs the quadratic form is limited to 0 from below; all other values stay as they are, and 20 of them, computed again with the limit, have to agree with the stored ones. No rating was used in the search for the cause or for the choice of the remedy, and F4 has not been run. The comparison of the server with the laptop on 100 CSIQ pairs gave SROCC above .9999 for all five metrics.

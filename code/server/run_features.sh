@@ -23,7 +23,9 @@ case "${1:-}" in
   f3) "$P2" code/feature_model.py selftest; "$P2" code/feature_model.py check; "$P2" code/feature_model.py dev; "$P2" code/feature_model.py fit ;;
   score) "$P2" code/feature_model.py score 2>&1 | tee "$RCME_HOME/logs/f3_tests.log" ;;
   f4prep) "$PY" code/pool_effect.py selftest; "$PY" code/pool_effect.py directions
-    "$PY" code/extract_more.py csiq 100; "$PY" code/extract_more.py kadid10k; "$PY" code/pool_effect.py mor ;;
+    "$PY" code/extract_more.py csiq 100
+    "$PY" code/extract_more.py kadid10k || echo "extract_more.py stopped at its check of finite values (VIF of reference I23); the parts are saved and pool_effect.py mor goes on"
+    "$PY" code/pool_effect.py mor ;;
   f4) OMP_NUM_THREADS=1 "$PY" code/pool_effect.py run 2>&1 | tee "$RCME_HOME/logs/f4_pool_effect.log" ;;
   f5) "$PY" code/replication.py selftest; "$P2" code/replication.py features; "$PY" code/replication.py ahiq ;;
   f5score) "$PY" code/replication.py score 2>&1 | tee "$RCME_HOME/logs/f5_tests.log" ;;
