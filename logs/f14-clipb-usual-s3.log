@@ -1,2 +1,25 @@
 f14-clipb-usual-s3 (run 20270102-075338-e16714)
   22852 training rows in 197 pools, 2856 steps per epoch, 5712 steps; offsets start at [2.019]
+    step 500/5712 loss 0.503 131s
+    step 1000/5712 loss 0.369 261s
+    step 1500/5712 loss 0.267 391s
+    step 2000/5712 loss 0.390 521s
+    step 2500/5712 loss 0.439 651s
+    step 3000/5712 loss 0.374 782s
+    step 3500/5712 loss 0.102 914s
+    step 4000/5712 loss 0.586 1038s
+    step 4500/5712 loss 0.259 1165s
+    step 5000/5712 loss 0.262 1284s
+    step 5500/5712 loss 0.121 1355s
+  trained 5712 steps in 1386s, peak 3.5 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 11s
+  csiq: 866 scores in 9s
+  tid2013: 3000 scores in 18s
+  kadid10k: 10125 scores in 74s
+  vclfer: 552 scores in 8s
+  livem: 420 scores in 11s
+  cid22: 4292 scores in 37s
+  cidiq: 690 scores in 15s
+POOLFR PREDICT FINISHED

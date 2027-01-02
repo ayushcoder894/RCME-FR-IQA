@@ -1,2 +1,25 @@
 f14-dinos-usual-s1 (run 20270102-075338-e73dec)
   22852 training rows in 197 pools, 2856 steps per epoch, 5712 steps; offsets start at [2.019]
+    step 500/5712 loss 0.217 91s
+    step 1000/5712 loss 0.310 182s
+    step 1500/5712 loss 0.159 271s
+    step 2000/5712 loss 0.293 362s
+    step 2500/5712 loss 0.124 453s
+    step 3000/5712 loss 0.179 543s
+    step 3500/5712 loss 0.318 634s
+    step 4000/5712 loss 0.446 724s
+    step 4500/5712 loss 0.277 813s
+    step 5000/5712 loss 0.147 905s
+    step 5500/5712 loss 0.117 994s
+  trained 5712 steps in 1031s, peak 1.7 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 13s
+  csiq: 866 scores in 10s
+  tid2013: 3000 scores in 24s
+  kadid10k: 10125 scores in 89s
+  vclfer: 552 scores in 9s
+  livem: 420 scores in 12s
+  cid22: 4292 scores in 46s
+  cidiq: 690 scores in 19s
+POOLFR PREDICT FINISHED
