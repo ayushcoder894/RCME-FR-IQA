@@ -8,3 +8,18 @@ f15-cx-anchor-s3 (run 20270102-082944-494317)
     step 3000/5712 loss 0.377 745s
     step 3500/5712 loss 0.076 869s
     step 4000/5712 loss 0.644 993s
+    step 4500/5712 loss 0.230 1117s
+    step 5000/5712 loss 0.215 1241s
+    step 5500/5712 loss 0.101 1365s
+  trained 5712 steps in 1418s, peak 2.4 GB
+  judgement: offsets [1.322], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 16s
+  csiq: 866 scores in 14s
+  tid2013: 3000 scores in 33s
+  kadid10k: 10125 scores in 116s
+  vclfer: 552 scores in 11s
+  livem: 420 scores in 15s
+  cid22: 4292 scores in 60s
+  cidiq: 690 scores in 22s
+POOLFR PREDICT FINISHED

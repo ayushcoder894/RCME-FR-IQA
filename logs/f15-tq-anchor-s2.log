@@ -5,3 +5,6 @@ f15-tq-anchor-s2 (run 20270102-082943-4e2434)
     step 1500/25704 loss 0.368 611s
     step 2000/25704 loss 0.511 814s
     step 2500/25704 loss 0.249 1017s
+    step 3000/25704 loss 0.417 1221s
+    step 3500/25704 loss 0.114 1421s
+    step 4000/25704 loss 0.233 1613s
