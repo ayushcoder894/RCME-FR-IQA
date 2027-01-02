@@ -1353,3 +1353,18 @@ Reading: confirmed means that the full subtraction, which follows from the argum
 **Correction of wording in the F14 entry.** "No gain with any network" on LIVE Multiply Distorted means no clear gain: the differences there lie between −.008 and +.007 and no interval is above 0.
 
 **Remark on F15, written while it runs and before anything is scored.** `--anchor=1` also frees one learned offset for all images of the training database (start 2.019). F15 therefore differs from f1-*-usual by the anchor and by this offset, which the anchor needs because its zero is the undistorted image. The paper says this. The note in the header of `code/poolfr.py` was completed (comment only): with the usual loss s(R, R) does not cancel and is trained.
+
+### 2027-01-02 — Results of the test F16 (scored once, by `code/explain.py` at commit 5058ed3; F15 was still training)
+
+All values, intervals and p values were computed again on another machine: identical.
+
+| | mean over five networks and eight databases | difference [95% interval] | p (Holm) | without CID22 | |
+|---|---|---|---|---|---|
+| X1 | b = 1 minus b = .5 | +.0208 [.0130, .0282] | .0008 | +.0084 [.0045, .0114] | confirmed |
+| X2 | b = 1 minus b = 1.5 | +.0234 [.0133, .0335] | .0008 | +.0071 [.0027, .0115] | confirmed |
+
+Mean SROCC for b = 0, .25, .5, .75, 1, 1.25, 1.5: .8150, .8331, .8509, .8658, **.8717**, .8638, .8482; without CID22 .8604, .8707, .8792, .8852, **.8876**, .8857, .8805. Both differences are positive for each of the five networks.
+
+**Best b per database (mean of the networks; description, not a test).** LIVE, VCL@FER and CID22 1; CSIQ and KADID-10k 1.25; TID2013 1.5 (end of the grid); CID:IQ .75; LIVE Multiply Distorted .25.
+
+**Reading by the rules fixed before.** The full subtraction, which has no free parameter, is better than half and than one and a half times of it. The paper does not say that b = 1 is the optimum: .75 and 1.25 are close and were not tested, and the best value depends on the database. The curves per database are shown next to the mean. b stays 1.
