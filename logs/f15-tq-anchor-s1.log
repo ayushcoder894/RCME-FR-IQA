@@ -1,0 +1,7 @@
+f15-tq-anchor-s1 (run 20270102-082944-68f6f9)
+  22852 training rows in 197 pools, 1428 steps per epoch, 25704 steps; offsets start at [2.019]
+    step 500/25704 loss 0.418 205s
+    step 1000/25704 loss 0.653 408s
+    step 1500/25704 loss 0.531 612s
+    step 2000/25704 loss 0.158 815s
+    step 2500/25704 loss 0.259 1019s

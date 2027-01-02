@@ -1,0 +1,10 @@
+f15-cx-anchor-s1 (run 20270102-082944-d2ff5f)
+  22852 training rows in 197 pools, 2856 steps per epoch, 5712 steps; offsets start at [2.019]
+    step 500/5712 loss 0.274 124s
+    step 1000/5712 loss 0.283 248s
+    step 1500/5712 loss 0.195 372s
+    step 2000/5712 loss 0.289 496s
+    step 2500/5712 loss 0.128 620s
+    step 3000/5712 loss 0.257 745s
+    step 3500/5712 loss 0.425 869s
+    step 4000/5712 loss 0.483 993s
