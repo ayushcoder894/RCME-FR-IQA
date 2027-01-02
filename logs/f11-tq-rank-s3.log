@@ -1,0 +1,13 @@
+f11-tq-rank-s3 (run 20270102-002545-ac9c1f)
+  22852 training rows in 197 pools, 1428 steps per epoch, 25704 steps; offsets start at [2.019]
+    step 500/25704 loss 0.199 141s
+    step 1000/25704 loss 0.153 281s
+    step 1500/25704 loss 0.148 423s
+    step 2000/25704 loss 0.197 564s
+    step 2500/25704 loss 0.126 703s
+    step 3000/25704 loss 0.130 844s
+    step 3500/25704 loss 0.197 984s
+    step 4000/25704 loss 0.076 1123s
+    step 4500/25704 loss 0.121 1264s
+    step 5000/25704 loss 0.093 1407s
+    step 5500/25704 loss 0.080 1546s

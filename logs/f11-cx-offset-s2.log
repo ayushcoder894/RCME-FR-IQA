@@ -16,3 +16,6 @@ f11-cx-offset-s2 (run 20270102-000343-f6ea55)
 POOLFR TRAIN FINISHED
   live: 779 scores in 14s
   csiq: 866 scores in 11s
+  tid2013: 3000 scores in 28s
+  kadid10k: 10125 scores in 99s
+POOLFR PREDICT FINISHED
