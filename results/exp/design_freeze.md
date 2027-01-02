@@ -1221,3 +1221,28 @@ No database is in reserve any more.
 - For TOPIQ the complete design is not the best on LIVE and CSIQ: the anchored offset method is .0051 better, and the anchored ranking loss is not worse on any pair of databases. The paper says so. No loss is best for both architectures and all databases, so none is recommended as the best one; the within loss is not presented as superior to a ranking loss in general.
 
 **Limits.** The intervals cover the choice of references, not of seeds (three per arm): the sign of the anchored comparisons changes with the seed in several cells. Our implementations, nothing tuned. LIVE and CSIQ are not unseen data, and F10 did not confirm the gain of the anchor on unseen databases. The anchor costs accuracy for weights trained on absolute ratings (F10).
+
+### 2027-01-02 — Protocol of the final test F12 (two databases never used before), fixed before either database is downloaded
+
+**Why.** F10 did not confirm the gains on unseen databases, with 37 references and wide intervals. After F10 the owner decided to go on with experiments. F12 repeats the question with about twice as many references. It was added because of the result of F10; the paper says this, and always reports F10 and F12 together.
+
+**Databases, chosen by their public descriptions only.** CID22, validation set (Cloudinary, CC BY-SA 4.0): 49 references, 4,292 compressed images, ratings on one absolute scale by rated anchor images. CID:IQ (Colourlab, NTNU, Zenodo 17376246, CC BY 4.0): 23 references, 690 images, six distortions. Looked at and not taken: TID2008 (the references of TID2013), DISRQAD (rated without showing the reference), MDID and QADS (no official page without login found). Published correlations of some metrics on CID22 were seen on its page (SSIM, LPIPS and others), none of our models or of HaarPSI.
+
+**Ratings.** CID22: the published score of the image. CID:IQ has ratings at two viewing distances: each set is standardised and the two are averaged. The direction of the scales is taken from the documentation, never from a correlation. Loaders are written from file names and documentation and are committed before the scoring.
+
+**Overlap.** Before the scoring all references are compared with those of PIPAL (training) and KADID-10k. A reference that is also in PIPAL's training part is removed with its pool, and this is recorded.
+
+**Models.** The stored weights of F1 and F11, public TOPIQ (PIPAL and KADID-10k), AHIQ, HaarPSI. No training. The tree models are left out: their 119 features are not computed for these databases.
+
+**Primary comparisons (five, Holm; SROCC in pair mode, mean of the two databases; bootstrap over references, 5,000 draws). Predicted: all positive.**
+- U1, U2: usual loss, anchored − plain (TOPIQ, ConvNeXt).
+- U3: public TOPIQ trained on PIPAL, anchored − plain.
+- U4, U5: complete design − usual (TOPIQ, ConvNeXt).
+U1 and U2 are primary here and were secondary in F10 (+.0106 and +.0156 there), because after F11 the anchor is the main claim. Passed as in F10: Holm p < .05, difference above 0, no database below −.005.
+Secondary (uncorrected): AHIQ; the KADID-10k control (predicted after F10: not above 0); ranking loss and free offsets, anchored − plain; losses alone; differences to HaarPSI; and the mean of the four databases of F10 and F12, a summary and not a test.
+
+**Expected precision, from known data.** On the compressed images of LIVE and CSIQ the five gains are +.012 to +.048 with standard errors of .004 to .010 for 29 or 30 references. CID22 has a narrower quality range, so the gain there may be smaller.
+
+**Reading, fixed now.** Comparisons that pass are stated as confirmed on these two databases, next to F10. If U1 to U3 fail, the paper presents no gain as confirmed on unseen data, and its main claim is the explanation (F4, F6 to F8). **F12 is the last confirmation test: no further database is added because of its result.**
+
+**Rules.** One scoring after everything is complete (`code/fresh.py score`), no repetition because of a result.
