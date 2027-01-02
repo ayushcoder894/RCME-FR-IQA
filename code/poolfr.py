@@ -56,7 +56,7 @@ DEV = os.environ.get('POOLFR_DEVICE', 'cuda')
 OUT = os.path.join(N.ROOT, 'results', 'exp', 'poolfr')
 CKPT = os.environ.get('POOLFR_CKPT', os.path.join(N.ROOT, 'results', 'ckpt', 'poolfr'))
 COOL = int(os.environ.get('COOL_EVERY', 10))  # 0: never ask the GPU temperature (rented machine)
-UNTOUCHED = ('live', 'csiq', 'tid2013', 'vclfer', 'livem')  # scored only with --final, after the protocol is in the design record
+UNTOUCHED = ('live', 'csiq', 'tid2013', 'vclfer', 'livem', 'cid22', 'cidiq')  # scored only with --final, after the protocol is in the design record
 SEED0 = 0
 DRY = int(os.environ.get('POOLFR_DRY', 0))  # > 0: that many steps per epoch and pools per database, to try the code out
 # Photographs that occur in two databases (check_overlap.py; results/logs/overlap_*.log).

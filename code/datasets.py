@@ -120,4 +120,29 @@ def pipal(full=False):
     return items
 
 
-LOADERS = {'csiq': csiq, 'kadid10k': kadid10k, 'tid2013': tid2013, 'live': live, 'livem': livem, 'vclfer': vclfer, 'pipal': pipal}
+def cid22():
+    """CID22 (Sneyers et al., Cloudinary), validation set, CC BY-SA 4.0: 49 references, 4,292 compressed images. Score: MCOS, the opinion score on one
+    scale for all references (higher = better). The rows of the references themselves are left out. Used only in the final test F12."""
+    import csv
+    root = os.path.join(DATA, 'cid22', 'CID22_validation_set')
+    with open(os.path.join(root, 'CID22_validation_set.csv'), encoding='utf-8') as f:
+        rows = [r for r in csv.DictReader(f) if r['encoder'] != 'Reference']
+    return [dict(dist=os.path.join(root, *r['distorted_img'].split('/')), ref=os.path.join(root, *r['reference_img'].split('/')),
+                 ref_id=os.path.splitext(os.path.basename(r['reference_img']))[0], score=float(r['MCOS']), dtype=r['encoder'].lower()) for r in rows]
+
+
+def cidiq():
+    """CID:IQ (Liu, Pedersen and Hardeberg, ICISP 2014; Zenodo 17376246), CC BY 4.0: 23 references, 690 images, six distortions at five levels. The rows of
+    the rating files follow RunMetrics.m of the authors: folder by folder, file names in order. Score: each of the two viewing distances (50 and 100 cm)
+    standardised, then averaged. Used only in the final test F12."""
+    import scipy.io as sio
+    root = os.path.join(DATA, 'cidiq')
+    z = [(m - m.mean()) / m.std() for m in (sio.loadmat(os.path.join(root, f'{k}.mat'))[k].ravel().astype(float) for k in ('MOS50', 'MOS100'))]
+    top = os.path.join(root, 'Images', 'Reproduction')
+    files = [(d, f) for d in sorted(os.listdir(top)) for f in sorted(os.listdir(os.path.join(top, d))) if f.lower().endswith('.bmp')]
+    assert len(files) == len(z[0]) == len(z[1]) == 690
+    return [dict(dist=os.path.join(top, d, f), ref=os.path.join(root, 'Images', 'Original', f[:7] + '.bmp'), ref_id=f[:7], score=float(v), dtype=d[2:].lower())
+            for (d, f), v in zip(files, (z[0] + z[1]) / 2)]
+
+
+LOADERS = {'csiq': csiq, 'kadid10k': kadid10k, 'tid2013': tid2013, 'live': live, 'livem': livem, 'vclfer': vclfer, 'pipal': pipal, 'cid22': cid22, 'cidiq': cidiq}

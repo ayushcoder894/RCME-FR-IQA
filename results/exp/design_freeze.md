@@ -1246,3 +1246,11 @@ Secondary (uncorrected): AHIQ; the KADID-10k control (predicted after F10: not a
 **Reading, fixed now.** Comparisons that pass are stated as confirmed on these two databases, next to F10. If U1 to U3 fail, the paper presents no gain as confirmed on unseen data, and its main claim is the explanation (F4, F6 to F8). **F12 is the last confirmation test: no further database is added because of its result.**
 
 **Rules.** One scoring after everything is complete (`code/fresh.py score`), no repetition because of a result.
+
+### 2027-01-02 — F12: loaders, checks and overlap, before any score and before any rating is used
+
+**Files.** CID22_validation_set.zip (SHA-256 ab358e9b…d1381) and CIDIQ.zip (MD5 as on Zenodo), identical on both machines. CID22: 4,292 images and 49 references, MCOS (higher = better); the 49 rows of the references are left out. CID:IQ: 690 images and 23 references, rows in the order of the authors' RunMetrics.m. Direction of CID:IQ from the paper: 1 "Bad quality", 9 "Excellent quality" (read through a search result; the PDF itself could not be opened). Of the rating files only names, sizes, finiteness and the range of the scale were looked at.
+
+**Overlap.** SIFT with homography against PIPAL and KADID-10k reported 5 pairs at or above the threshold of 25 (CID22 2, CID:IQ 3), and 2 more between the two new databases. All were looked at side by side: different photographs, consistent keypoints on repeated structures. **All 72 references stay.**
+
+**Correction of an earlier step.** The same look at the three PIPAL references left out since December (A0028 and A0218 as shared with KADID-10k I71 and I38, A0165 as shared with CSIQ aerial_city) shows different photographs: these were false matches. The consequence is only that 197 instead of 200 references were used for training, the same for all arms; no result changes and nothing is run again. The paper must not say that these photographs are shared; it says that three references were left out because of an automatic check that was too strict.

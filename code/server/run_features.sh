@@ -15,6 +15,7 @@
 # bash code/server/run_features.sh f10vclfer  the same for VCL@FER, after its owner-approved download into $IQA_DATA/vclfer/vcl_fer
 # bash code/server/run_features.sh f10trees   tree models (CPU), after both; f10score scores F10 once
 # bash code/server/run_features.sh f11score scores F11 once, after run_f11.sh
+# bash code/server/run_features.sh f12data unpacks the two databases of F12, f12nets computes the network scores (GPU), f12score scores F12 once
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$RCME_ROOT"
@@ -54,5 +55,13 @@ case "${1:-}" in
   f10trees) "$P2" code/reserve.py trees ;;
   f10score) "$PY" code/reserve.py score 2>&1 | tee "$RCME_HOME/logs/f10_tests.log" ;;
   f11score) "$PY" code/alternatives.py selftest; "$PY" code/alternatives.py score 2>&1 | tee "$RCME_HOME/logs/f11_tests.log" ;;
-  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score|f9score|f10livem|f10vclfer|f10trees|f10score|f11score"; exit 1 ;;
+  f12data)
+    for d in cid22:CID22_validation_set.zip:ab358e9b3589002d51f27e9d89475af445fd2edf545ec58312c99da9433d1381 cidiq:CIDIQ.zip:331ec284c7c62d14830f6a221bc0f1377c8e5a1786a8fda20ec45491cfe2c6e6; do
+      IFS=: read -r db zip sum <<< "$d"
+      echo "$sum  $IQA_DATA/raw_f12/$zip" | sha256sum -c -
+      [ -d "$IQA_DATA/$db" ] || { mkdir -p "$IQA_DATA/$db.part"; "$PY" -I -c 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$IQA_DATA/raw_f12/$zip" "$IQA_DATA/$db.part"; mv "$IQA_DATA/$db.part" "$IQA_DATA/$db"; }
+    done ;;
+  f12nets) for db in cidiq cid22; do "$PY" code/fresh.py nets "$db"; done 2>&1 | tee -a "$RCME_HOME/logs/f12_nets.log" ;;
+  f12score) "$PY" code/fresh.py selftest; "$PY" code/fresh.py score 2>&1 | tee "$RCME_HOME/logs/f12_tests.log" ;;
+  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score|f9score|f10livem|f10vclfer|f10trees|f10score|f11score|f12data|f12nets|f12score"; exit 1 ;;
 esac
