@@ -54,3 +54,8 @@ f11-tq-rank-s2 (run 20270101-232418-87d42f)
   trained 25704 steps in 7163s, peak 3.4 GB
   judgement: offsets [0.0], scales [1.0]
 POOLFR TRAIN FINISHED
+  live: 779 scores in 22s
+  csiq: 866 scores in 19s
+  tid2013: 3000 scores in 46s
+  kadid10k: 10125 scores in 158s
+POOLFR PREDICT FINISHED

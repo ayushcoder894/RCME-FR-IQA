@@ -42,3 +42,20 @@ f11-tq-offset-s2 (run 20270101-234146-97c059)
     step 20000/25704 loss 0.070 5784s
     step 20500/25704 loss 0.288 5929s
     step 21000/25704 loss 0.072 6074s
+    step 21500/25704 loss 0.075 6208s
+    step 22000/25704 loss 0.208 6345s
+    step 22500/25704 loss 0.218 6478s
+    step 23000/25704 loss 0.122 6617s
+    step 23500/25704 loss 0.160 6756s
+    step 24000/25704 loss 0.217 6896s
+    step 24500/25704 loss 0.297 7041s
+    step 25000/25704 loss 0.181 7181s
+    step 25500/25704 loss 0.097 7323s
+  trained 25704 steps in 7381s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 22s
+  csiq: 866 scores in 16s
+  tid2013: 3000 scores in 38s
+  kadid10k: 10125 scores in 139s
+POOLFR PREDICT FINISHED
