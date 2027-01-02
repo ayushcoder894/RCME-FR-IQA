@@ -1254,3 +1254,32 @@ Secondary (uncorrected): AHIQ; the KADID-10k control (predicted after F10: not a
 **Overlap.** SIFT with homography against PIPAL and KADID-10k reported 5 pairs at or above the threshold of 25 (CID22 2, CID:IQ 3), and 2 more between the two new databases. All were looked at side by side: different photographs, consistent keypoints on repeated structures. **All 72 references stay.**
 
 **Correction of an earlier step.** The same look at the three PIPAL references left out since December (A0028 and A0218 as shared with KADID-10k I71 and I38, A0165 as shared with CSIQ aerial_city) shows different photographs: these were false matches. The consequence is only that 197 instead of 200 references were used for training, the same for all arms; no result changes and nothing is run again. The paper must not say that these photographs are shared; it says that three references were left out because of an automatic check that was too strict.
+
+### 2027-01-02 — Results of the final test F12 (scored once, by `code/fresh.py` at commit bc0c074)
+
+**Runs.** 28 models on both databases; all ten repeated CSIQ scorings reproduce the stored scores. All 46 rows, all differences, and the intervals and p values of the primary comparisons were computed again on another machine: identical.
+
+**All five primary comparisons are passed.**
+
+| | comparison (SROCC, pair mode) | mean [95% interval] | p (Holm) | CID22 | CID:IQ |
+|---|---|---|---|---|---|
+| U1 | TOPIQ, usual loss, anchored − plain | +.1319 [.0833, .1769] | .0020 | +.2226 [.1310, .3077] | +.0412 [.0102, .0716] |
+| U2 | ConvNeXt, usual loss, anchored − plain | +.1706 [.1214, .2115] | .0020 | +.3036 [.2233, .3742] | +.0377 [−.0130, .0799] |
+| U3 | public TOPIQ, anchored − plain | +.1477 [.0910, .1953] | .0020 | +.2414 [.1338, .3354] | +.0540 [.0203, .0851] |
+| U4 | TOPIQ, complete design − usual | +.0647 [.0077, .1152] | .025 | +.0683 [−.0400, .1675] | +.0612 [.0307, .0904] |
+| U5 | ConvNeXt, complete design − usual | +.1789 [.1266, .2233] | .0020 | +.2961 [.2057, .3741] | +.0617 [.0140, .1015] |
+
+**SROCC, mean of the two:** HaarPSI .844 (CID22 .859, CID:IQ .830); public TOPIQ .713, anchored .861; the same network trained on KADID-10k .836, anchored .879; TOPIQ usual .634, anchored .765, complete .698; ConvNeXt usual .641, anchored .811, complete .819; AHIQ .422, anchored .525.
+
+**Reading by the rules fixed before.**
+- U1 to U5 are stated as confirmed on CID22 and CID:IQ, always next to F10, where none of its five comparisons passed.
+- The prediction for the KADID-10k control failed again, now in the other direction (+.0433 [.0235, .0614]; in F10 −.0097). Part of the gain is therefore not specific to training without pool levels. The anchor is not recommended for absolute ratings in general: its effect there has both signs.
+- TOPIQ, loss alone: −.0672 [−.1062, −.0283]. The complete design passes U4 through its anchor only; with F11 this is the second test in which its loss is not the better one for TOPIQ. **The recommendation of the paper is the anchor, not the loss.**
+- No network trained on PIPAL is above HaarPSI on CID22 (best: public TOPIQ with anchor, .839 against .859). On the mean of the two databases that network is level with HaarPSI (+.0170 [−.0044, .0388]).
+- AHIQ: +.245 on CID22, −.038 on CID:IQ.
+
+**F10 and F12 together (mean of four databases, summary and not a test):** U1 +.071, U2 +.093, U3 +.079, U4 +.040, U5 +.096; all intervals above 0. The means are carried by CID22. The `passed` field in this block of f12_tests.json has no meaning.
+
+**Seen after the result, not a test.** Without CID22 the mean of the other three unseen databases is U1 +.021, U2 +.023, U3 +.024, U4 +.030, U5 +.030. On CID22 no single reference carries the gain (U1 +.199 to +.242, U2 +.281 to +.313, U3 +.219 to +.266 when one is left out; almost the same without the four references that are not numbered stock photographs). Inside one reference the anchor changes nothing by construction; there the complete design of TOPIQ is worse than the usual one on CID22 (−.080) and that of ConvNeXt slightly better (+.018).
+
+**No further confirmation test follows.**
