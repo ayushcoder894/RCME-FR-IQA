@@ -1194,3 +1194,30 @@ Passed as in F1. Secondary (uncorrected): the same on TID2013 and KADID-10k; com
 **Seen after the result, not a test.** Single distortions (VCL@FER) show gains of the size of F1 to F3 for four of five models; two distortions one after the other (LIVE Multiply Distorted) show none, in neither of its two sessions. Possible reasons are the kind of distortion, the larger share of the rating variance between pools (.086 against .020) and chance with 14 references; this test cannot separate them. The unadjusted intervals on VCL@FER alone must not be presented as a confirmation.
 
 No database is in reserve any more.
+
+### 2027-01-02 — Results of the test F11 (scored once, by `code/alternatives.py` at commit 7ffbed1)
+
+**Runs.** 12 of 12 at the first try; every stored setting equals that of the F1 run except the loss. All 64 rows, all differences on LIVE and CSIQ, and all intervals and p values were computed again on another machine: identical.
+
+**All eight primary comparisons are passed (SROCC, pair mode, mean of LIVE and CSIQ; Holm p .0032 each).**
+
+| | comparison | TOPIQ | ConvNeXt |
+|---|---|---|---|
+| S1, S2 | rank, anchored − plain | +.0420 [.0280, .0544] | +.0032 [.0014, .0049] |
+| S3, S4 | offset, anchored − plain | +.0208 [.0134, .0269] | +.0227 [.0159, .0280] |
+| S5, S6 | complete design − rank plain | +.0377 [.0238, .0498] | +.0077 [.0043, .0105] |
+| S7, S8 | complete design − offset plain | +.0157 [.0072, .0230] | +.0287 [.0206, .0354] |
+
+**Losses alone, all with the anchor (secondary, uncorrected): complete design minus**
+
+| | TOPIQ, LIVE and CSIQ | TOPIQ, TID2013 and KADID-10k | ConvNeXt, LIVE and CSIQ | ConvNeXt, TID2013 and KADID-10k |
+|---|---|---|---|---|
+| anchored rank | −.0043 [−.0090, .0002] | −.0066 [−.0133, .0001] | +.0045 [.0016, .0073] | +.0319 [.0270, .0369] |
+| anchored offset | −.0051 [−.0095, −.0007] | +.0383 [.0312, .0467] | +.0061 [.0036, .0086] | +.0280 [.0222, .0338] |
+
+**Reading by the rules fixed before.**
+- S1 to S4: the anchor is stated as a general addition to training without pool levels. It helped with every seed. For ConvNeXt with the ranking loss the gain is small.
+- S5 to S8: the complete design is better than the two methods as they are normally used. These comparisons contain the gain of the anchor and say nothing about the loss alone.
+- For TOPIQ the complete design is not the best on LIVE and CSIQ: the anchored offset method is .0051 better, and the anchored ranking loss is not worse on any pair of databases. The paper says so. No loss is best for both architectures and all databases, so none is recommended as the best one; the within loss is not presented as superior to a ranking loss in general.
+
+**Limits.** The intervals cover the choice of references, not of seeds (three per arm): the sign of the anchored comparisons changes with the seed in several cells. Our implementations, nothing tuned. LIVE and CSIQ are not unseen data, and F10 did not confirm the gain of the anchor on unseen databases. The anchor costs accuracy for weights trained on absolute ratings (F10).
