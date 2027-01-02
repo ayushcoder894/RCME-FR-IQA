@@ -1299,3 +1299,23 @@ Reading: if V1 to V3 are confirmed, the paper says that the anchor matters most 
 Reading: confirmed means that the anchor also helps networks with transformer backbones. Failure is reported and limits the claim to the networks where it helped.
 
 **Rules.** Each is scored once (`code/explain.py score13`, `score14`), no repetition because of a result. F13 does not wait for F14.
+
+### 2027-01-02 — Results of the test F13 (scored once, by `code/explain.py` at commit b54606e)
+
+All values, intervals and p values were computed again on another machine: identical.
+
+| | gain of the anchor, mild half − strong half | mean [95% interval] | p (Holm) | CSIQ | TID2013 | KADID-10k | CID:IQ | |
+|---|---|---|---|---|---|---|---|---|
+| V1 | TOPIQ | +.1011 [.0695, .1285] | .0016 | +.196 | +.096 | +.074 | +.039 | confirmed |
+| V2 | ConvNeXt | +.1459 [.1113, .1711] | .0016 | +.272 | +.090 | +.119 | +.103 | confirmed |
+| V3 | public TOPIQ | +.1185 [.0822, .1468] | .0016 | +.274 | +.118 | +.067 | +.015 | confirmed |
+| V4 | rank correlation of ratio and gain, eight databases | +.565 | .051 | | | | | **not confirmed** |
+
+Gain in the mild half +.057 to +.292, in the strong half −.009 to +.042. V4 per network: TOPIQ +.76, ConvNeXt +.69, public TOPIQ +.79, AHIQ +.02. Placebo (level of another reference): a loss in all 32 cells, mean −.047.
+
+**Reading by the rules fixed before.**
+- V1 to V3: the paper says that the anchor matters most for mild distortions, which agrees with the large gain on CID22.
+- V4: the ratio is **not** offered as a check before use. AHIQ is not left out afterwards to make it pass. That the ratio follows the gain for three of four networks may be shown as an observation, with AHIQ and the p value next to it.
+- The placebo shows that the level of the image's own reference is needed.
+
+**Limits.** In the mild half the plain SROCC is far lower (.35 to .73 against .67 to .86), so there is more room for a gain. Two of the intervals on CID:IQ alone include 0. None of this explains the missing gain on LIVE Multiply Distorted beyond its double, hence strong, distortions, which is a guess.
