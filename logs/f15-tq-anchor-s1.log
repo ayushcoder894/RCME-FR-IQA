@@ -43,3 +43,23 @@ f15-tq-anchor-s1 (run 20270102-082944-68f6f9)
     step 20500/25704 loss 0.178 5093s
     step 21000/25704 loss 0.090 5197s
     step 21500/25704 loss 0.179 5301s
+    step 22000/25704 loss 0.169 5405s
+    step 22500/25704 loss 0.046 5508s
+    step 23000/25704 loss 0.168 5612s
+    step 23500/25704 loss 0.189 5716s
+    step 24000/25704 loss 0.228 5820s
+    step 24500/25704 loss 0.262 5923s
+    step 25000/25704 loss 0.089 6027s
+    step 25500/25704 loss 0.112 6131s
+  trained 25704 steps in 6171s, peak 3.6 GB
+  judgement: offsets [1.66], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 13s
+  csiq: 866 scores in 11s
+  tid2013: 3000 scores in 25s
+  kadid10k: 10125 scores in 90s
+  vclfer: 552 scores in 8s
+  livem: 420 scores in 11s
+  cid22: 4292 scores in 47s
+  cidiq: 690 scores in 14s
+POOLFR PREDICT FINISHED
