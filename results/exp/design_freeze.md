@@ -1368,3 +1368,18 @@ Mean SROCC for b = 0, .25, .5, .75, 1, 1.25, 1.5: .8150, .8331, .8509, .8658, **
 **Best b per database (mean of the networks; description, not a test).** LIVE, VCL@FER and CID22 1; CSIQ and KADID-10k 1.25; TID2013 1.5 (end of the grid); CID:IQ .75; LIVE Multiply Distorted .25.
 
 **Reading by the rules fixed before.** The full subtraction, which has no free parameter, is better than half and than one and a half times of it. The paper does not say that b = 1 is the optimum: .75 and 1.25 are close and were not tested, and the best value depends on the database. The curves per database are shown next to the mean. b stays 1.
+
+### 2027-01-02 — Results of the test F15 (scored once, by `code/explain.py` at commit 5058ed3)
+
+**Runs.** 6 of 6 at the first try; the stored settings equal those of F1 except the anchor and the learned global offset (end values 1.55 to 1.66 for TOPIQ, 1.30 to 1.32 for ConvNeXt). All values, intervals and p values were computed again on another machine: identical.
+
+| | mean of eight databases | difference [95% interval] | p (Holm) | per seed | without CID22 (not corrected) | |
+|---|---|---|---|---|---|---|
+| Y1 | TOPIQ, anchor afterwards − in the training | +.0412 [.0275, .0523] | .0016 | +.047, +.042, +.035 | +.0089 [.0012, .0146] | confirmed |
+| Y2 | ConvNeXt, the same | +.0162 [.0083, .0240] | .0016 | +.017, +.012, +.020 | +.0036 [−.0023, .0088] | confirmed |
+| Y3 | TOPIQ, anchor in the training − usual | +.0083 [.0011, .0150] | .023 | +.001, +.004, +.020 | +.0159 [.0118, .0203] | confirmed |
+| Y4 | ConvNeXt, the same | +.0465 [.0377, .0528] | .0016 | +.040, +.056, +.044 | +.0247 [.0185, .0294] | confirmed |
+
+Afterwards − in the training per database: above 0 with its interval for both networks on LIVE, CSIQ, VCL@FER and CID22 (TOPIQ +.268, ConvNeXt +.105); no clear difference on TID2013, KADID-10k, LIVE Multiply Distorted and CID:IQ.
+
+**Reading by the rules fixed before.** The paper recommends the anchor afterwards: it is better in the mean, needs no new training, and on no database is the training with the anchor clearly better. It says that much of the advantage comes from CID22, and that without it the advantage is small for TOPIQ and not clear for ConvNeXt. The result agrees with the argument (wrong pool levels go into s(R, R) and are removed with it), but does not prove it.
