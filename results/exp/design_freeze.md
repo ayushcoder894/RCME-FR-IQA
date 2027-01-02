@@ -1332,3 +1332,22 @@ Gain in the mild half +.057 to +.292, in the strong half −.009 to +.042. V4 pe
 Per database (DINOv2 / CLIP): LIVE +.015 / +.012, CSIQ +.041 / +.039, TID2013 +.048 / +.040, KADID-10k +.039 / +.029, VCL@FER +.028 / +.028, LIVE Multiply Distorted +.001 / −.000, CID22 +.316 / +.232, CID:IQ +.033 / +.035. The intervals are above 0 for seven of the eight databases, for both networks.
 
 **Reading by the rules fixed before.** The anchor also helps networks with transformer backbones. The paper always gives the mean with and without CID22, and says that LIVE Multiply Distorted shows no gain with any network. This is no confirmation on unseen data, and it says nothing about the complete design. Both stay below HaarPSI on CID22 (.769 and .723 against .859).
+
+### 2027-01-02 — Protocol of the tests F15 and F16, fixed before anything of them is computed
+
+**Status.** Added because the owner asked for more experiments after F14. Both examine the method itself on the eight databases already used; neither is a confirmation on unseen data.
+
+**F15: the anchor in the training or afterwards?** So far the anchor is subtracted after a training with the usual loss. The obvious alternative is to train with it. Argument for afterwards: PIPAL's ratings hide the level of each pool. With s(R, R) = 0 forced in the training, the network has to explain wrong pool levels by the distortions; without it, it can put them into s(R, R), which the anchor then removes.
+Runs: TOPIQ and ConvNeXt, seeds 1 to 3, settings of f1-tq-usual and f1-cx-usual (checked field by field), only the anchor is on. Mean of the eight databases, SROCC in pair mode.
+- Y1, Y2 (TOPIQ, ConvNeXt): anchor afterwards − anchor in the training. Predicted: positive.
+- Y3, Y4 (TOPIQ, ConvNeXt): anchor in the training − usual without anchor. Predicted: positive.
+Holm over the four. Secondary: the same without CID22.
+Reading: Y1 and Y2 confirmed: the paper recommends the anchor afterwards, which needs no new training. If the training with the anchor is better, the paper says so and recommends it where a new training is possible. No clear difference: both are named as possible, and the one without training is preferred for its cost only.
+
+**F16: how much is subtracted?** Score q = s(D, R) − b · s(R, R) with b from 0 to 1.5 in steps of .25, for the five networks TOPIQ, ConvNeXt, public TOPIQ, DINOv2 and CLIP (usual training; stored scores), mean over networks and the eight databases.
+- X1: b = 1 minus b = .5. X2: b = 1 minus b = 1.5. Predicted: both positive. Holm over the two. Secondary: per network, and without CID22; the whole curve is shown.
+Reading: confirmed means that the full subtraction, which follows from the argument and has no free parameter, is also better than half or one and a half times of it. If another b is better, the paper shows the curve and keeps b = 1 as the value fixed in advance; b is not tuned on these databases.
+
+**Rules.** Each is scored once (`code/explain.py score15`, `score16`), bootstrap over references with 5,000 draws, no repetition because of a result. F16 does not wait for F15.
+
+**Correction of wording in the F14 entry.** "No gain with any network" on LIVE Multiply Distorted means no clear gain: the differences there lie between −.008 and +.007 and no interval is above 0.

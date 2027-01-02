@@ -3,6 +3,8 @@
 python explain.py levels     no rating: the mild and the strong half of each database, checked with HaarPSI
 python explain.py score13    stored scores only, once -> f13_tests.json
 python explain.py score14    after run_f14.sh, once -> f14_tests.json
+python explain.py score15    after run_f15.sh, once -> f15_tests.json       (F15: anchor in the training or afterwards; protocol after F14)
+python explain.py score16    stored scores only, once -> f16_tests.json    (F16: how much of s(R, R) is subtracted)
 python explain.py selftest   made-up numbers"""
 import os
 import re
@@ -28,7 +30,7 @@ VITS = {'DINOv2': 'f14-dinos-usual', 'CLIP': 'f14-clipb-usual'}
 
 def scores(tag, db):
     """Plain score s(D, R) and s(R, R)."""
-    if db in STORE and not tag.startswith('f14'):
+    if db in STORE and not tag.startswith(('f14', 'f15')):
         with np.load(os.path.join(OUT, STORE[db])) as z:
             return z[f'{tag}|q'], z[f'{tag}|rr']
     if tag == 'ahiq':
@@ -127,6 +129,43 @@ def tests14(S, y, g):
     return prim, sec
 
 
+INTRAIN = {'TOPIQ': 'f15-tq-anchor', 'ConvNeXt': 'f15-cx-anchor'}
+BS = (0, .25, .5, .75, 1, 1.25, 1.5)
+NETS5 = {**{k: ARMS[k] for k in ('TOPIQ', 'ConvNeXt', 'public TOPIQ')}, **{k: [f'{t}-s{s}' for s in SEEDS] for k, t in VITS.items()}}
+
+
+def tests15(S, y, g):
+    """S[network][db] = (usual: list of (q, rr), anchor in the training: list of (q, rr))."""
+    B = {(a, db): D.boot({'plain': [q for q, _ in S[a][db][0]], 'after': [q - r for q, r in S[a][db][0]], 'in': [q - r for q, r in S[a][db][1]]},
+                         ['plain', 'after', 'in'], y[db], g[db], [0, k]) for a in INTRAIN for k, db in enumerate(EIGHT)}
+
+    def one(a, i, j, dbs=EIGHT):
+        return dict(arm=a, **entry(np.mean([B[a, db][0][i] - B[a, db][0][j] for db in dbs]), np.mean([B[a, db][1][:, i] - B[a, db][1][:, j] for db in dbs], 0)),
+                    per_db={db: dict(diff=float(B[a, db][0][i] - B[a, db][0][j]), ci95=P.ci(B[a, db][1][:, i] - B[a, db][1][:, j])) for db in dbs})
+    prim = {**{f'Y{n + 1}': one(a, 1, 2) for n, a in enumerate(INTRAIN)}, **{f'Y{n + 3}': one(a, 2, 0) for n, a in enumerate(INTRAIN)}}
+    holm(prim)
+    rest = [db for db in EIGHT if db != 'cid22']
+    sec = {**{f'{a}: after - in training, without CID22': one(a, 1, 2, rest) for a in INTRAIN}, **{f'{a}: in training - plain, without CID22': one(a, 2, 0, rest) for a in INTRAIN}}
+    return prim, sec, {a: {db: dict(zip(('plain', 'after', 'in training'), map(float, B[a, db][0]))) for db in EIGHT} for a in INTRAIN}
+
+
+def tests16(S, y, g):
+    """S[network][db] = list of (q, rr)."""
+    B = {(a, db): D.boot({b: [q - b * r for q, r in S[a][db]] for b in BS}, list(BS), y[db], g[db], [0, k]) for a in NETS5 for k, db in enumerate(EIGHT)}
+    one, half, more = BS.index(1), BS.index(.5), BS.index(1.5)
+
+    def diff(j, nets=NETS5, dbs=EIGHT):
+        return entry(np.mean([B[a, db][0][one] - B[a, db][0][j] for a in nets for db in dbs]), np.mean([B[a, db][1][:, one] - B[a, db][1][:, j] for a in nets for db in dbs], 0))
+    prim = {'X1': diff(half), 'X2': diff(more)}
+    holm(prim)
+    rest = [db for db in EIGHT if db != 'cid22']
+    sec = {'b = 1 minus b = 0.5, without CID22': diff(half, dbs=rest), 'b = 1 minus b = 1.5, without CID22': diff(more, dbs=rest),
+           **{f'{a}: b = 1 minus b = {BS[j]}': diff(j, nets=[a]) for a in NETS5 for j in (half, more)}}
+    curve = {a: {db: dict(zip(map(str, BS), map(float, B[a, db][0]))) for db in EIGHT} for a in NETS5}
+    curve['mean of all'] = {name: {str(b): float(np.mean([curve[a][db][str(b)] for a in NETS5 for db in dbs])) for b in BS} for name, dbs in (('eight', EIGHT), ('without CID22', rest))}
+    return prim, sec, curve
+
+
 def write(name, what, res):
     path = os.path.join(OUT, name)
     json.dump(dict(time=time.strftime('%Y-%m-%d %H:%M:%S'), draws=T.DRAWS, **res), open(path, 'w'), indent=1)
@@ -156,6 +195,19 @@ def score14():
     write('f14_tests.json', 'F14', dict(primary=prim, secondary=sec))
 
 
+def score15():
+    S = {a: {db: ([scores(t, db) for t in ARMS[a]], [scores(f'{n}-s{s}', db) for s in SEEDS]) for db in EIGHT} for a, n in INTRAIN.items()}
+    g = {n: refs(n) for n in EIGHT}
+    prim, sec, table = tests15(S, start('f15_tests.json', 'F15', EIGHT), g)
+    write('f15_tests.json', 'F15', dict(primary=prim, secondary=sec, table=table))
+
+
+def score16():
+    S, g = {a: {db: [scores(t, db) for t in tags] for db in EIGHT} for a, tags in NETS5.items()}, {n: refs(n) for n in EIGHT}
+    prim, sec, curve = tests16(S, start('f16_tests.json', 'F16', EIGHT), g)
+    write('f16_tests.json', 'F16', dict(primary=prim, secondary=sec, curve=curve))
+
+
 def selftest():
     T.DRAWS = 400
     rng, n = np.random.default_rng(0), 400
@@ -175,11 +227,16 @@ def selftest():
     assert sec['placebo, mean change over networks and databases'] < 0 < min(v['gain'] for v in table['TOPIQ'].values())
     p, s = tests14(S, y, g)
     assert all(v['confirmed'] for v in p.values()) and len(s) == 4
+    worse = lambda c: [(q + .6 * rng.normal(size=n), r) for q, r in c]
+    p, s, t = tests15({a: {db: (S[a][db], worse(S[a][db])) for db in EIGHT} for a in INTRAIN}, y, g)
+    assert list(p) == ['Y1', 'Y2', 'Y3', 'Y4'] and all(v['confirmed'] for v in p.values()) and len(s) == 4 and t['TOPIQ']['cid22']['plain'] < t['TOPIQ']['cid22']['after']
+    p, s, c = tests16({a: {db: [one(db) for _ in range(3)] for db in EIGHT} for a in NETS5}, y, g)
+    assert all(v['confirmed'] for v in p.values()) and max(c['mean of all']['eight'], key=c['mean of all']['eight'].get) == '1' and len(s) == 12
     print('SELFTEST PASSED')
 
 
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) == 2 else ''
-    if what not in ('levels', 'score13', 'score14', 'selftest'):
+    if what not in ('levels', 'score13', 'score14', 'score15', 'score16', 'selftest'):
         raise SystemExit(__doc__)
     globals()[what]()
