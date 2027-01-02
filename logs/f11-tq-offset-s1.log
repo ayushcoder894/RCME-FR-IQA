@@ -12,3 +12,15 @@ f11-tq-offset-s1 (run 20270101-232418-e170d4)
     step 5000/25704 loss 0.360 1426s
     step 5500/25704 loss 0.126 1569s
     step 6000/25704 loss 0.316 1713s
+    step 6500/25704 loss 0.188 1856s
+    step 7000/25704 loss 0.120 1999s
+    step 7500/25704 loss 0.153 2145s
+    step 8000/25704 loss 0.232 2288s
+    step 8500/25704 loss 0.124 2428s
+    step 9000/25704 loss 0.171 2574s
+    step 9500/25704 loss 0.151 2717s
+    step 10000/25704 loss 0.571 2860s
+    step 10500/25704 loss 0.270 3004s
+    step 11000/25704 loss 0.157 3147s
+    step 11500/25704 loss 0.156 3292s
+    step 12000/25704 loss 0.173 3437s
