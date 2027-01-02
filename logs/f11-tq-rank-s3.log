@@ -11,3 +11,16 @@ f11-tq-rank-s3 (run 20270102-002545-ac9c1f)
     step 4500/25704 loss 0.121 1264s
     step 5000/25704 loss 0.093 1407s
     step 5500/25704 loss 0.080 1546s
+    step 6000/25704 loss 0.140 1685s
+    step 6500/25704 loss 0.186 1826s
+    step 7000/25704 loss 0.155 1968s
+    step 7500/25704 loss 0.191 2108s
+    step 8000/25704 loss 0.229 2249s
+    step 8500/25704 loss 0.042 2388s
+    step 9000/25704 loss 0.100 2529s
+    step 9500/25704 loss 0.066 2669s
+    step 10000/25704 loss 0.139 2811s
+    step 10500/25704 loss 0.215 2951s
+    step 11000/25704 loss 0.237 3093s
+    step 11500/25704 loss 0.121 3237s
+    step 12000/25704 loss 0.092 3377s

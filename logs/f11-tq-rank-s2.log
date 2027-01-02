@@ -38,3 +38,19 @@ f11-tq-rank-s2 (run 20270101-232418-87d42f)
     step 18000/25704 loss 0.192 4992s
     step 18500/25704 loss 0.072 5136s
     step 19000/25704 loss 0.219 5276s
+    step 19500/25704 loss 0.137 5415s
+    step 20000/25704 loss 0.059 5557s
+    step 20500/25704 loss 0.188 5698s
+    step 21000/25704 loss 0.142 5838s
+    step 21500/25704 loss 0.040 5978s
+    step 22000/25704 loss 0.161 6118s
+    step 22500/25704 loss 0.221 6259s
+    step 23000/25704 loss 0.104 6399s
+    step 23500/25704 loss 0.143 6539s
+    step 24000/25704 loss 0.148 6681s
+    step 24500/25704 loss 0.123 6826s
+    step 25000/25704 loss 0.122 6966s
+    step 25500/25704 loss 0.129 7107s
+  trained 25704 steps in 7163s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
