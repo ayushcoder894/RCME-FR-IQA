@@ -1351,3 +1351,5 @@ Reading: confirmed means that the full subtraction, which follows from the argum
 **Rules.** Each is scored once (`code/explain.py score15`, `score16`), bootstrap over references with 5,000 draws, no repetition because of a result. F16 does not wait for F15.
 
 **Correction of wording in the F14 entry.** "No gain with any network" on LIVE Multiply Distorted means no clear gain: the differences there lie between −.008 and +.007 and no interval is above 0.
+
+**Remark on F15, written while it runs and before anything is scored.** `--anchor=1` also frees one learned offset for all images of the training database (start 2.019). F15 therefore differs from f1-*-usual by the anchor and by this offset, which the anchor needs because its zero is the undistorted image. The paper says this. The note in the header of `code/poolfr.py` was completed (comment only): with the usual loss s(R, R) does not cancel and is trained.

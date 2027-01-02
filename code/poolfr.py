@@ -27,9 +27,11 @@ The usual loss (smooth L1 + correlation) is then applied to (p', t). For 'abs' p
 the differences inside the pool count: with squared error it is the minimum of the loss over a free constant per pool, that is
 the within-pool part of the squared error; the between-pool part, which would ask for equal pool means, is left out.
 --loss=usual: p' = p for every pool (the usual loss on the same batches). --loss=within: the level is replaced for every pool.
-Note. For a 'rel' pool the anchor term s(R, R) cancels in the loss. In a run with 'rel' databases only (or --loss=within) the
-anchor is therefore not trained: it changes nothing in training and acts only at prediction. s(R, R) is stored for every scored
-row (rr_<db>), so both forms can be compared from the same weights.
+Note. With --loss=split and --loss=within the anchor term s(R, R) of a 'rel' pool cancels in the loss. In a run with 'rel' databases
+only (or --loss=within) the anchor is therefore not trained: it changes nothing in training and acts only at prediction. With
+--loss=usual no level is replaced, so s(R, R) stays in the loss and is trained (test F15). --anchor=1 also makes the offset a of the
+first database a learned number that starts at a0; with one database it moves all scores alike and changes no rank correlation, but
+it takes part in the training. s(R, R) is stored for every scored row (rr_<db>), so both forms can be compared from the same weights.
 
 Output: results/exp/poolfr/<tag>.json (settings, no rating), <tag>.npz (q_<db>: scores in pair mode, in the order of load_db();
 rows that were trained on or left out are NaN; rr_<db>: s(R, R) of the row's reference), weights in results/ckpt/poolfr/<tag>.pt
