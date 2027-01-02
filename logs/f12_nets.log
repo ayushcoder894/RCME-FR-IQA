@@ -1,0 +1,65 @@
+  f1-tq-usual-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cidiq f1-tq-usual-s1
+cidiq f1-tq-usual-s2
+cidiq f1-tq-usual-s3
+cidiq f1-tq-within-s1
+cidiq f1-tq-within-s2
+cidiq f1-tq-within-s3
+  f1-cx-usual-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cidiq f1-cx-usual-s1
+cidiq f1-cx-usual-s2
+cidiq f1-cx-usual-s3
+cidiq f1-cx-within-s1
+cidiq f1-cx-within-s2
+cidiq f1-cx-within-s3
+  f1-public: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cidiq f1-public
+cidiq f5-kadid-public
+  f11-tq-rank-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cidiq f11-tq-rank-s1
+cidiq f11-tq-rank-s2
+cidiq f11-tq-rank-s3
+cidiq f11-tq-offset-s1
+cidiq f11-tq-offset-s2
+cidiq f11-tq-offset-s3
+cidiq f11-cx-rank-s1
+cidiq f11-cx-rank-s2
+cidiq f11-cx-rank-s3
+  f11-cx-offset-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cidiq f11-cx-offset-s1
+cidiq f11-cx-offset-s2
+cidiq f11-cx-offset-s3
+cidiq ahiq
+cidiq HaarPSI
+NETS DONE cidiq 28 models
+  f1-tq-usual-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cid22 f1-tq-usual-s1
+cid22 f1-tq-usual-s2
+cid22 f1-tq-usual-s3
+cid22 f1-tq-within-s1
+cid22 f1-tq-within-s2
+cid22 f1-tq-within-s3
+  f1-cx-usual-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cid22 f1-cx-usual-s1
+cid22 f1-cx-usual-s2
+cid22 f1-cx-usual-s3
+cid22 f1-cx-within-s1
+cid22 f1-cx-within-s2
+cid22 f1-cx-within-s3
+  f1-public: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cid22 f1-public
+cid22 f5-kadid-public
+  f11-tq-rank-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cid22 f11-tq-rank-s1
+cid22 f11-tq-rank-s2
+cid22 f11-tq-rank-s3
+cid22 f11-tq-offset-s1
+cid22 f11-tq-offset-s2
+cid22 f11-tq-offset-s3
+cid22 f11-cx-rank-s1
+cid22 f11-cx-rank-s2
+cid22 f11-cx-rank-s3
+  f11-cx-offset-s1: CSIQ scores against the stored ones, SROCC 1.000000 and 1.000000
+cid22 f11-cx-offset-s1
+cid22 f11-cx-offset-s2
+cid22 f11-cx-offset-s3
