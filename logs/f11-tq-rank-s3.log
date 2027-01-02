@@ -40,3 +40,22 @@ f11-tq-rank-s3 (run 20270102-002545-ac9c1f)
     step 19000/25704 loss 0.078 5115s
     step 19500/25704 loss 0.233 5184s
     step 20000/25704 loss 0.237 5245s
+    step 20500/25704 loss 0.062 5309s
+    step 21000/25704 loss 0.177 5370s
+    step 21500/25704 loss 0.156 5436s
+    step 22000/25704 loss 0.223 5499s
+    step 22500/25704 loss 0.099 5562s
+    step 23000/25704 loss 0.158 5626s
+    step 23500/25704 loss 0.124 5686s
+    step 24000/25704 loss 0.092 5749s
+    step 24500/25704 loss 0.066 5811s
+    step 25000/25704 loss 0.098 5871s
+    step 25500/25704 loss 0.213 5934s
+  trained 25704 steps in 5958s, peak 3.4 GB
+  judgement: offsets [0.0], scales [1.0]
+POOLFR TRAIN FINISHED
+  live: 779 scores in 12s
+  csiq: 866 scores in 10s
+  tid2013: 3000 scores in 24s
+  kadid10k: 10125 scores in 83s
+POOLFR PREDICT FINISHED
