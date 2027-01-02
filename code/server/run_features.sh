@@ -16,6 +16,7 @@
 # bash code/server/run_features.sh f10trees   tree models (CPU), after both; f10score scores F10 once
 # bash code/server/run_features.sh f11score scores F11 once, after run_f11.sh
 # bash code/server/run_features.sh f12data unpacks the two databases of F12, f12nets computes the network scores (GPU), f12score scores F12 once
+# bash code/server/run_features.sh f13score scores F13 once (stored scores only); f14score scores F14 once, after run_f14.sh
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 cd "$RCME_ROOT"
@@ -63,5 +64,6 @@ case "${1:-}" in
     done ;;
   f12nets) for db in cidiq cid22; do "$PY" code/fresh.py nets "$db"; done 2>&1 | tee -a "$RCME_HOME/logs/f12_nets.log" ;;
   f12score) "$PY" code/fresh.py selftest; "$PY" code/fresh.py score 2>&1 | tee "$RCME_HOME/logs/f12_tests.log" ;;
-  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score|f9score|f10livem|f10vclfer|f10trees|f10score|f11score|f12data|f12nets|f12score"; exit 1 ;;
+  f13score|f14score) n="${1:1:2}"; "$PY" code/explain.py selftest; "$PY" code/explain.py "score$n" 2>&1 | tee "$RCME_HOME/logs/f${n}_tests.log" ;;
+  *) echo "usage: run_features.sh env|f3|score|f4prep|f4|f5|f5score|f6|f7|f7score|f8score|f9score|f10livem|f10vclfer|f10trees|f10score|f11score|f12data|f12nets|f12score|f13score|f14score"; exit 1 ;;
 esac

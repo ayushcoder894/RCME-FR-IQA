@@ -1283,3 +1283,19 @@ Secondary (uncorrected): AHIQ; the KADID-10k control (predicted after F10: not a
 **Seen after the result, not a test.** Without CID22 the mean of the other three unseen databases is U1 +.021, U2 +.023, U3 +.024, U4 +.030, U5 +.030. On CID22 no single reference carries the gain (U1 +.199 to +.242, U2 +.281 to +.313, U3 +.219 to +.266 when one is left out; almost the same without the four references that are not numbered stock photographs). Inside one reference the anchor changes nothing by construction; there the complete design of TOPIQ is worse than the usual one on CID22 (−.080) and that of ConvNeXt slightly better (+.018).
 
 **No further confirmation test follows.**
+
+### 2027-01-02 — Protocol of the tests F13 and F14, fixed before anything of them is computed
+
+**Status.** Neither is a confirmation on unseen data: all eight databases have been scored before, and the gains of the anchor on them are known (F1, F5, F10, F12). F13 tests an explanation of their different size that was formed after F12. F14 tests whether the gain holds for another family of networks.
+
+**F13: when does the anchor help?** Explanation: a network trained with the usual loss on PIPAL gives every reference its own arbitrary level s(R, R). This level disturbs the order across references the more, the smaller the real quality differences are. Therefore the gain of the anchor should be larger for mild distortions (as in CID22), and the spread of the levels should tell its size without any rating.
+- V1, V2, V3 (TOPIQ usual, ConvNeXt usual, public TOPIQ): gain (anchored − plain, SROCC) on the mild half minus gain on the strong half, mean of CSIQ, TID2013, KADID-10k and CID:IQ. Mild: distortion levels 1 and 2 of the file names; strong: the two highest. Mean HaarPSI falls with the level in all four (checked; no rating). Bootstrap over references, the same draws in both halves, 5,000. Predicted: positive.
+- V4: rank correlation over the eight databases between the ratio SD of s(R, R) over references / SD of the anchored score over images (no rating) and the gain; mean over TOPIQ, ConvNeXt, public TOPIQ and AHIQ. p from all 40,320 permutations of the databases, the same permutation for all networks. Predicted: positive.
+Holm over the four. Secondary: the same subtraction with the level of another reference (placebo; predicted: no gain). Stored scores only, no network is run.
+Reading: if V1 to V3 are confirmed, the paper says that the anchor matters most for mild distortions. If V4 is confirmed, the ratio is offered as a check before use. What is not confirmed is stated as an open explanation. Limits known now: a lower plain SROCC in the mild half leaves more room for a gain, and the gains entering V4 were seen before (the ratios were not).
+
+**F14: two vision transformers.** DINOv2 ViT-S/14 and CLIP ViT-B/16 as backbones of our comparison network, trained on PIPAL with exactly the settings of f1-cx-usual (usual loss, no anchor; only the backbone differs), seeds 1 to 3. Nothing is tuned.
+- W1 (DINOv2), W2 (CLIP): anchored − plain, mean of all eight databases. Predicted: positive. Holm over the two, bootstrap over references, 5,000 draws. Secondary: the two groups of four databases.
+Reading: confirmed means that the anchor also helps networks with transformer backbones. Failure is reported and limits the claim to the networks where it helped.
+
+**Rules.** Each is scored once (`code/explain.py score13`, `score14`), no repetition because of a result. F13 does not wait for F14.
