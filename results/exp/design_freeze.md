@@ -1319,3 +1319,16 @@ Gain in the mild half +.057 to +.292, in the strong half −.009 to +.042. V4 pe
 - The placebo shows that the level of the image's own reference is needed.
 
 **Limits.** In the mild half the plain SROCC is far lower (.35 to .73 against .67 to .86), so there is more room for a gain. Two of the intervals on CID:IQ alone include 0. None of this explains the missing gain on LIVE Multiply Distorted beyond its double, hence strong, distortions, which is a guess.
+
+### 2027-01-02 — Results of the test F14 (scored once, by `code/explain.py` at commit b54606e)
+
+**Runs.** 6 of 6 at the first try; every stored setting equals that of f1-cx-usual except the backbone. All values, intervals and p values were computed again on another machine: identical.
+
+| | network (usual loss on PIPAL), anchored − plain | mean of eight databases [95% interval] | p (Holm) | per seed | without CID22 (not a test) | |
+|---|---|---|---|---|---|---|
+| W1 | DINOv2 ViT-S/14 | +.0649 [.0499, .0765] | .0008 | +.069, +.064, +.062 | +.029 | confirmed |
+| W2 | CLIP ViT-B/16 | +.0519 [.0379, .0638] | .0008 | +.046, +.051, +.059 | +.026 | confirmed |
+
+Per database (DINOv2 / CLIP): LIVE +.015 / +.012, CSIQ +.041 / +.039, TID2013 +.048 / +.040, KADID-10k +.039 / +.029, VCL@FER +.028 / +.028, LIVE Multiply Distorted +.001 / −.000, CID22 +.316 / +.232, CID:IQ +.033 / +.035. The intervals are above 0 for seven of the eight databases, for both networks.
+
+**Reading by the rules fixed before.** The anchor also helps networks with transformer backbones. The paper always gives the mean with and without CID22, and says that LIVE Multiply Distorted shows no gain with any network. This is no confirmation on unseen data, and it says nothing about the complete design. Both stay below HaarPSI on CID22 (.769 and .723 against .859).
