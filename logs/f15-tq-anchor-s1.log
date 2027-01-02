@@ -8,3 +8,21 @@ f15-tq-anchor-s1 (run 20270102-082944-68f6f9)
     step 3000/25704 loss 0.420 1223s
     step 3500/25704 loss 0.431 1422s
     step 4000/25704 loss 0.362 1616s
+    step 4500/25704 loss 0.285 1770s
+    step 5000/25704 loss 0.302 1874s
+    step 5500/25704 loss 0.078 1978s
+    step 6000/25704 loss 0.265 2082s
+    step 6500/25704 loss 0.221 2185s
+    step 7000/25704 loss 0.182 2289s
+    step 7500/25704 loss 0.219 2393s
+    step 8000/25704 loss 0.321 2497s
+    step 8500/25704 loss 0.147 2601s
+    step 9000/25704 loss 0.199 2705s
+    step 9500/25704 loss 0.190 2809s
+    step 10000/25704 loss 0.590 2912s
+    step 10500/25704 loss 0.247 3016s
+    step 11000/25704 loss 0.162 3120s
+    step 11500/25704 loss 0.155 3224s
+    step 12000/25704 loss 0.239 3328s
+    step 12500/25704 loss 0.113 3432s
+    step 13000/25704 loss 0.442 3536s
